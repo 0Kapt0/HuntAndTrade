@@ -57,6 +57,16 @@
                     "priority": 0
                 },
                 {
+                    "name": "Mount/Dismount",
+                    "type": "Button",
+                    "id": "27cb42c6-b397-42c3-b421-d9f43b3034b2",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
                     "name": "Jump",
                     "type": "Button",
                     "id": "f1ba0d36-48eb-4cd5-b651-1c94a6531f70",
@@ -405,6 +415,17 @@
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
                     "action": "Reload",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "db33aa35-2221-409a-bbed-f15cea001d9e",
+                    "path": "<Keyboard>/f",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Mount/Dismount",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
