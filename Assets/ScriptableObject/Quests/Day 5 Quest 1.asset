@@ -10,9 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 30473d6ef2e787f41b62df4bdde24bb6, type: 3}
-  m_Name: QuestDay2
+  m_Name: Day 5 Quest 1
   m_EditorClassIdentifier: Assembly-CSharp::QuestSO
-  animalsToHunt:
-  - huntedAnimal: 0
-    archieved: 0
-  timeToArchieve: 0
+  questId: 9
+  title: Deep in the Pines
+  description: 
+  objectives:
+  - animal: 7
+    count: 2
+  - animal: 5
+    count: 1
+  timeLimit: 420

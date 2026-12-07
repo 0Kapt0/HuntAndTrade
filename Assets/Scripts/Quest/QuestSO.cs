@@ -3,12 +3,15 @@ using UnityEngine;
 
 public enum HuntedAnimal
 {
-    Rabbit = 0,
-    Coyote = 1,
-    Buck = 2,
-    Fox = 3,
-    Raccoon = 4,
-    WildBoar = 5,
+    Rabbit,
+    Turkey,
+    Coyote,
+    Raccoon,
+    Badger,
+    Buck,
+    Fox,
+    WildBoar,
+    Elk
 }
 
 [System.Serializable]
