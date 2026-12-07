@@ -1,25 +1,19 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 10;
-    //[SerializeField] private float airMoveSpeed = 5;
-    //[SerializeField] private float rotationSpeed = 10;
-    //[SerializeField] private float additionalGravity = 10;
     [SerializeField] private float jumpForce = 10;
     [SerializeField] private float sensitivity = 100;
     [SerializeField] private Transform originTsfm;
-    [SerializeField] private LayerMask bouncingPadLayer;
 
     [Header("Headbob parameters")]
     [SerializeField] private AnimationCurve headbobCurve;
     [SerializeField] private float headbobAmp = 0.05f;
-    //[SerializeField] private float headbobFreq = 3f;
     [SerializeField] private float headbobTime = 0.5f;
 
 
-    private InputAction controls;
+    private Controls controls;
     private Camera mainCam;
     private Rigidbody rb;
     private CapsuleCollider coll;
@@ -42,7 +36,7 @@ public class PlayerController : MonoBehaviour
 
     void Awake()
     {
-        controls = new InputAction();
+        controls = new Controls();
 
         rb = GetComponent<Rigidbody>();
         coll = GetComponent<CapsuleCollider>();
@@ -53,12 +47,11 @@ public class PlayerController : MonoBehaviour
         moveY = Vector3.zero;
         jump = false;
         jumping = false;
-        onBouncingPad = false;
         //runTimer = 0;
         headbobTimer = 0;
         headHeight = mainCam.transform.localPosition.y;
-        upperLimit = Quaternion.Euler(-80, 0, 0);
-        bottomLimit = Quaternion.Euler(80, 0, 0);
+        upperLimit = Quaternion.Euler(-70, 0, 0);
+        bottomLimit = Quaternion.Euler(70, 0, 0);
     }
 
     private void OnEnable()
@@ -103,11 +96,18 @@ public class PlayerController : MonoBehaviour
     private void CheckGround()
     {
         grounded = false;
-        if (Physics.SphereCast(originTsfm.position, coll.radius, -transform.up, out RaycastHit hit, 2f, LayerMask.GetMask("Ground")))
+        if (Physics.SphereCast(originTsfm.position, coll.radius, -transform.up, out RaycastHit hit, 2f, LayerMask.GetMask("Ground", "BouncingPad")))
         {
             if (hit.distance <= (coll.height * 0.5f) - coll.radius + 0.1f)
             {
-                grounded = true;
+                if (hit.transform.gameObject.layer == LayerMask.NameToLayer("BouncingPad"))
+                {
+                    onBouncingPad = true;
+                }
+                else
+                {
+                    grounded = true;
+                }
             }
             else
             {
@@ -136,13 +136,6 @@ public class PlayerController : MonoBehaviour
 
     private void Look()
     {
-        //Vector2 mouseDelta = controls.Player.Look.ReadValue<Vector2>() * sensitivity;
-        //transform.rotation *= Quaternion.Euler(0, rotationSpeed * (mouseDelta.x / Screen.width) * Time.deltaTime, 0);
-
-        //if (!invertYAxis)
-        //    mouseDelta.y = -mouseDelta.y;
-
-        //mainCam.transform.rotation *= Quaternion.Euler(rotationSpeed * (Mathf.Clamp(mouseDelta.y, 80, -80) / Screen.height) * Time.deltaTime, 0, 0); 
         Vector2 lookInput = controls.Player.Look.ReadValue<Vector2>();
 
         transform.Rotate(Vector3.up * lookInput.x * sensitivity);
@@ -162,10 +155,6 @@ public class PlayerController : MonoBehaviour
                 if (grounded)
                 {
                     rb.AddForce(transform.up * jumpForce, ForceMode.Impulse);
-                }
-                else if (onBouncingPad)
-                {
-                    rb.AddForce(transform.up * jumpForce * bouncingPadMultiplier, ForceMode.Impulse);
                 }
 
                 jumping = true;
