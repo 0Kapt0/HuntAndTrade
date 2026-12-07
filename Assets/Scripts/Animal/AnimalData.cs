@@ -1,0 +1,17 @@
+using UnityEngine;
+
+[CreateAssetMenu(fileName = "New Animal Data", menuName = "Animal Data")]
+public class AnimalData : ScriptableObject
+{
+    [Header("Animal Info")]
+    public string animalName;
+
+    [Header("Animal Stats")]
+    public float triggerDistance;
+    public float reactionTime;
+    public float runSpeed;
+
+    [Header("Optional (only some animals)")]
+    public float closeTriggerDistance;
+    public float closeReactionTime;
+}
