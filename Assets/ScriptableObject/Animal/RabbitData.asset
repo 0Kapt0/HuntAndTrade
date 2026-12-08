@@ -16,5 +16,6 @@ MonoBehaviour:
   triggerDistance: 10
   reactionTime: 0.75
   runSpeed: 4
+  runDistance: 7
   closeTriggerDistance: 0
   closeReactionTime: 0

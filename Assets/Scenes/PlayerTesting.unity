@@ -238,16 +238,11 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 86.57197, y: 0, z: 69.8778}
-  m_LocalScale: {x: 3, y: 3, z: 3}
+  m_LocalScale: {x: 7, y: 7, z: 7}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!4 &1036319082 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 8263281457158439145, guid: c715d8e7e7ff7b04088af2c5c9a507bf, type: 3}
-  m_PrefabInstance: {fileID: 5693213008276258374}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1142376657 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3148040585978044526, guid: ee769706712df53499ae0c5c601bfa8e, type: 3}
@@ -287,7 +282,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AnimalBase
   currentState: 0
   animalData: {fileID: 11400000, guid: 2219544de5af457439c3fb7a30813f47, type: 2}
-  player: {fileID: 1036319082}
+  player: {fileID: 2141222676}
 --- !u!135 &1142855512
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -631,6 +626,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09880e45063d4da43affca3df47ece0b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HorseControl
+--- !u!4 &2141222676 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 723491374803269109, guid: ee769706712df53499ae0c5c601bfa8e, type: 3}
+  m_PrefabInstance: {fileID: 5330604580102216597}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &5330604580102216597
 PrefabInstance:
   m_ObjectHideFlags: 0
