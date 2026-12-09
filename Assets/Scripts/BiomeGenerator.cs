@@ -1,6 +1,6 @@
 using UnityEngine;
-using UnityEngine.Splines;
 
+[DefaultExecutionOrder(30)]
 public class BiomeGenerator : MonoBehaviour
 {
     [SerializeField] private float generationRadius = 0f; 
@@ -9,15 +9,15 @@ public class BiomeGenerator : MonoBehaviour
     [SerializeField] private BiomeConfig biome; // le biome que tu vas créer dans le projet
 
     private float posYElement = 20f;
+    public float offsetY = 0;
 
     private void Start()
     {
-
         Generation();
     }
 
     [ContextMenu("Generate All")]
-    private void Generation()
+    public void Generation()
     {
         if (randomSeed) seed = Random.Range(1, 9999);
 
@@ -61,13 +61,13 @@ public class BiomeGenerator : MonoBehaviour
                 if (Physics.Raycast(element.transform.position, Vector3.down, out RaycastHit hit, 200f))
                 {
                     // 4. On récupère la hauteur du terrain en World Space
-                    posYElement = hit.point.y;
+                    posYElement = hit.point.y - offsetY;
 
                     // 5. On place l'élément sur le terrain
                     element.transform.position = new Vector3(randomX, posYElement, randomZ);
                 }
 
-                Debug.DrawRay(element.transform.position, Vector3.down * 100f, Color.red, 20f);
+                //Debug.DrawRay(element.transform.position, Vector3.down * 100f, Color.red, 20f);
             }
         }
     }

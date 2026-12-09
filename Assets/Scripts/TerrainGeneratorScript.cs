@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class TerrainGeneratorScript : MonoBehaviour
@@ -20,7 +19,7 @@ public class TerrainGeneratorScript : MonoBehaviour
 
     public bool randOffset = false;
 
-    private void Start()
+    private void Awake()
     {
         if(randOffset)
         {
@@ -29,7 +28,7 @@ public class TerrainGeneratorScript : MonoBehaviour
         }
     }
 
-    private void Update()
+    private void Start()
     {
         Terrain terrain = GetComponent<Terrain>();
         terrain.terrainData = GenerateTerrain(terrain.terrainData);

@@ -1,7 +1,7 @@
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Splines;
 
+[DefaultExecutionOrder(20)]
 public class SplineFollowTerrain : MonoBehaviour
 {
     private SplineContainer splineContainer;
@@ -9,11 +9,17 @@ public class SplineFollowTerrain : MonoBehaviour
     public int index = 0;
     public bool debug = false;
 
+    public float offsetY = 0;
+
     private void Start()
     {
         splineContainer = GetComponent<SplineContainer>();
+        PlaceSplines();
+    }
 
-        if(debug)
+    public void PlaceSplines()
+    {
+        if (debug)
         {
             float length = SplineUtility.CalculateLength(splineContainer.Spline, splineContainer.transform.localToWorldMatrix);
 
@@ -34,11 +40,13 @@ public class SplineFollowTerrain : MonoBehaviour
             {
                 Vector3 groundLocalPosition = splineContainer.transform.InverseTransformPoint(hit.point); // pt d'impact monde en local 
 
-                knot.Position.y = groundLocalPosition.y + 0.1f;
+
+                knot.Position.y = groundLocalPosition.y + offsetY;
+                Debug.Log(knot.Position.y);
                 spline[i] = knot;
             }
 
-            if(debug)
+            if (debug)
             {
                 Debug.Log("index : " + index + knot.Position);
                 Debug.DrawRay(knotPosition, Vector3.down * 100f, Color.red, 5f);
