@@ -37,6 +37,16 @@
                     "priority": 0
                 },
                 {
+                    "name": "Aim",
+                    "type": "Button",
+                    "id": "92e22c63-f5b6-4ebd-aeaf-b12c24c06568",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
                     "name": "Reload",
                     "type": "Button",
                     "id": "3c41577f-e9ed-4c58-a6ab-cc49bfc8e064",
@@ -426,6 +436,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "Mount/Dismount",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "5cac2154-231c-44e7-8774-a6b83a17aaf3",
+                    "path": "<Mouse>/rightButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "Aim",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

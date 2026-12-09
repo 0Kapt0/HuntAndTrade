@@ -4,10 +4,8 @@ public class MountController : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private PlayerController player;
-    [SerializeField] private GameObject playerTransform;
-    [SerializeField] private GameObject horseTransform;
     [SerializeField] private HorseController horse;
-    [SerializeField] private GameObject horseCameraObject;
+    [SerializeField] private Transform saddlePoint;
 
     [Header("Settings")]
     [SerializeField] private bool startMounted = true;
@@ -23,6 +21,16 @@ public class MountController : MonoBehaviour
     {
         controls = new Controls();
         playerBody = player.GetComponent<Rigidbody>();
+
+        Collider[] playerColliders = player.GetComponentsInChildren<Collider>(true);
+        Collider[] horseColliders = horse.GetComponentsInChildren<Collider>(true);
+        foreach (Collider p in playerColliders)
+        {
+            foreach (Collider h in horseColliders)
+            {
+                Physics.IgnoreCollision(p, h, true);
+            }
+        }
     }
 
     private void OnEnable()
@@ -35,11 +43,6 @@ public class MountController : MonoBehaviour
         controls.Player.Disable();
     }
 
-    private void OnDestroy()
-    {
-        controls.Dispose();
-    }
-
     private void Start()
     {
         SetMounted(startMounted);
@@ -48,14 +51,18 @@ public class MountController : MonoBehaviour
     private void Update()
     {
         HandleMountInput();
-        updatePlayerPos();
+
+        if (isMounted)
+        {
+            player.SetMountedSpeedRatio(horse.SpeedRatio);
+        }
     }
 
-    private void updatePlayerPos()
+    private void LateUpdate()
     {
-        if (isMounted) 
+        if (isMounted)
         {
-            playerTransform.transform.position = horseTransform.transform.position;
+            player.transform.SetPositionAndRotation(saddlePoint.position, saddlePoint.rotation);
         }
     }
 
@@ -66,14 +73,8 @@ public class MountController : MonoBehaviour
             return;
         }
 
-        if (isMounted)
-        {
-            TryDismount();
-        }
-        else
-        {
-            TryMount();
-        }
+        if (isMounted) TryDismount();
+        else TryMount();
     }
 
     private void TryDismount()
@@ -83,7 +84,6 @@ public class MountController : MonoBehaviour
             return;
         }
 
-        PlacePlayerBesideHorse();
         SetMounted(false);
     }
 
@@ -94,9 +94,8 @@ public class MountController : MonoBehaviour
             return;
         }
 
-        float distanceToHorse = Vector3.Distance(player.transform.position, horse.transform.position);
-
-        if (distanceToHorse > mountDistance)
+        float distance = Vector3.Distance(player.transform.position, horse.transform.position);
+        if (distance > mountDistance)
         {
             return;
         }
@@ -104,28 +103,35 @@ public class MountController : MonoBehaviour
         SetMounted(true);
     }
 
-    private void PlacePlayerBesideHorse()
-    {
-        Vector3 position = horse.transform.position
-            + horse.transform.right * dismountSideDistance
-            + Vector3.up * dismountHeightOffset;
-
-        Quaternion rotation = Quaternion.Euler(0f, horseCameraObject.transform.eulerAngles.y, 0f);
-
-        player.transform.SetPositionAndRotation(position, rotation);
-    }
-
     private void SetMounted(bool mounted)
     {
         isMounted = mounted;
-
         horse.enabled = mounted;
-        horseCameraObject.SetActive(mounted);
-        player.gameObject.SetActive(!mounted);
 
-        if (!mounted)
+        if (mounted)
         {
             playerBody.linearVelocity = Vector3.zero;
+            playerBody.angularVelocity = Vector3.zero;
+            playerBody.interpolation = RigidbodyInterpolation.None;
+            playerBody.isKinematic = true;
+
+            player.SetMounted(true);
+
+            player.transform.SetPositionAndRotation(saddlePoint.position, saddlePoint.rotation);
+        }
+        else
+        {
+            player.SetMounted(false);
+
+            Vector3 position = horse.transform.position
+                + horse.transform.right * dismountSideDistance
+                + Vector3.up * dismountHeightOffset;
+            player.transform.position = position;
+
+            playerBody.isKinematic = false;
+            playerBody.interpolation = RigidbodyInterpolation.Interpolate;
+            playerBody.linearVelocity = Vector3.zero;
+            Physics.SyncTransforms();
         }
     }
 }

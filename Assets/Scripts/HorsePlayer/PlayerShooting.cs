@@ -1,5 +1,8 @@
 using UnityEngine;
 using System.Collections;
+using UnityEditor.Experimental.GraphView;
+using Unity.VectorGraphics;
+using System.Xml.Serialization;
 
 public class PlayerShooting : MonoBehaviour
 {
@@ -10,27 +13,68 @@ public class PlayerShooting : MonoBehaviour
     public float hitForce = 100f;
     public Transform gunEnd;
 
-    private Camera fpsCam;
+    [SerializeField] private LineRenderer laserLine;
+    [SerializeField] private Camera fpsCam;
+    [SerializeField] private AudioSource gunAudio;
+
+    [Header("Recoil")]
+    [SerializeField] private Transform cameraHolder;
+    [SerializeField] private PlayerController playerController;
+
+    private Vector2 currentRecoil;
+    private Vector2 targetRecoil;
+    private Quaternion baseRotation;
+
     private WaitForSeconds shotDuration = new WaitForSeconds(0.07f);
-    private AudioSource gunAudio;
-    private LineRenderer laserLine;
     private float nextFire;
     private Controls controls;
+    private float zoom;
 
-
-    void Start()
+    private void Awake()
     {
-        laserLine = GetComponent<LineRenderer>();
-        gunAudio = GetComponent<AudioSource>();
-        fpsCam = GetComponentInParent<Camera>();
         controls = new Controls();
+        zoom = 60;
+        baseRotation = cameraHolder.localRotation;
     }
 
+    private void OnEnable()
+    {
+        controls.Player.Enable();
+    }
+
+    private void OnDisable()
+    {
+        controls.Player.Disable();
+    }
 
     void Update()
     {
+        Shoot();
+        Aim();
+    }
+
+    private void Aim()
+    {
+        if(controls.Player.Aim.IsPressed())
+        {
+            zoom = zoom * 0.95f;
+            zoom = Mathf.Clamp(zoom, 30, 60);
+            fpsCam.fieldOfView = Mathf.Clamp(zoom, 30, 60);
+        }
+        else if (!controls.Player.Aim.IsPressed() && zoom != 60f)
+        {
+            zoom = zoom * 1.05f;
+            zoom = Mathf.Clamp(zoom, 30, 60);
+            fpsCam.fieldOfView = Mathf.Clamp(zoom, 30, 60);
+        }
+    }
+
+    private void Shoot()
+    {
         if (controls.Player.Attack.IsPressed() && Time.time > nextFire)
         {
+            Debug.Log("caca");
+            playerController.AddRecoil();
             nextFire = Time.time + fireRate;
             StartCoroutine(ShotEffect());
 
@@ -60,7 +104,6 @@ public class PlayerShooting : MonoBehaviour
             }
         }
     }
-
 
     private IEnumerator ShotEffect()
     {

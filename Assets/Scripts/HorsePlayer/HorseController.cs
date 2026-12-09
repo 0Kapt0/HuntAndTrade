@@ -3,41 +3,26 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody))]
 public class HorseController : MonoBehaviour
 {
-    [Header("Movement (GDD values)")]
+    [Header("Movement")]
     [SerializeField] private float maxForwardSpeed = 6f;
     [SerializeField] private float maxReverseSpeed = 2f;
     [SerializeField] private float accelerationDuration = 1.5f;
     [SerializeField] private float coastDuration = 1f;
     [SerializeField] private float brakeDeceleration = 8f;
 
-    [Header("Steering (degrees per second)")]
+    [Header("Steering")]
     [SerializeField] private float slowTurnSpeed = 120f;
     [SerializeField] private float fastTurnSpeed = 45f;
-
-    [Header("Look")]
-    [SerializeField] private Transform cameraTransform;
-    [SerializeField] private float lookSensitivity = 0.1f;
-    [SerializeField] private float maxPitchAngle = 80f;
-    [SerializeField] private float maxYawAngle = 150f;
-
-    [Header("Headbob parameters")]
-    [SerializeField]
-    private AnimationCurve headbobCurve = new AnimationCurve(new Keyframe(0f, 0f), new Keyframe(0.5f, 1f), new Keyframe(1f, 0f));
-    [SerializeField] private float headbobAmplitude = 0.05f;
-    [SerializeField] private float headbobDuration = 0.5f;
 
     private Controls controls;
     private Rigidbody body;
 
     private Vector2 moveInput;
     private float currentSpeed;
-    private float lookYaw;
-    private float lookPitch;
-    private float headbobTimer;
-    private float cameraBaseHeight;
     private float stunRemaining;
 
     public float CurrentSpeed => currentSpeed;
+    public float SpeedRatio => Mathf.Abs(currentSpeed) / maxForwardSpeed;
     public bool IsStopped => Mathf.Approximately(currentSpeed, 0f);
     public bool IsStunned => stunRemaining > 0f;
 
@@ -46,25 +31,19 @@ public class HorseController : MonoBehaviour
         controls = new Controls();
         body = GetComponent<Rigidbody>();
 
-        if (cameraTransform == null)
-        {
-            cameraTransform = GetComponentInChildren<Camera>(true).transform;
-        }
-
         body.freezeRotation = true;
         body.interpolation = RigidbodyInterpolation.Interpolate;
-        cameraBaseHeight = cameraTransform.localPosition.y;
     }
 
     private void OnEnable()
     {
         controls.Player.Enable();
-        LockCursor();
     }
 
     private void OnDisable()
     {
         controls.Player.Disable();
+        moveInput = Vector2.zero;
     }
 
     private void OnDestroy()
@@ -76,8 +55,6 @@ public class HorseController : MonoBehaviour
     {
         UpdateStunTimer();
         ReadInput();
-        UpdateLook();
-        UpdateHeadbob();
     }
 
     private void FixedUpdate()
@@ -94,12 +71,6 @@ public class HorseController : MonoBehaviour
         moveInput = Vector2.zero;
     }
 
-    private void LockCursor()
-    {
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
-    }
-
     private void UpdateStunTimer()
     {
         stunRemaining = Mathf.Max(0f, stunRemaining - Time.deltaTime);
@@ -108,27 +79,6 @@ public class HorseController : MonoBehaviour
     private void ReadInput()
     {
         moveInput = IsStunned ? Vector2.zero : controls.Player.Move.ReadValue<Vector2>();
-    }
-
-    private void UpdateLook()
-    {
-        Vector2 lookInput = controls.Player.Look.ReadValue<Vector2>();
-
-        lookYaw = Mathf.Clamp(lookYaw + lookInput.x * lookSensitivity, -maxYawAngle, maxYawAngle);
-        lookPitch = Mathf.Clamp(lookPitch - lookInput.y * lookSensitivity, -maxPitchAngle, maxPitchAngle);
-
-        cameraTransform.localRotation = Quaternion.Euler(lookPitch, lookYaw, 0f);
-    }
-
-    private void UpdateHeadbob()
-    {
-        float speedRatio = Mathf.Abs(currentSpeed) / maxForwardSpeed;
-        bool isMoving = speedRatio > 0.05f;
-
-        headbobTimer = isMoving ? (headbobTimer + Time.deltaTime * (0.5f + speedRatio)) % headbobDuration : 0f;
-
-        float offset = isMoving ? headbobCurve.Evaluate(headbobTimer / headbobDuration) * headbobAmplitude * speedRatio : 0f;
-        cameraTransform.localPosition = new Vector3(0f, cameraBaseHeight + offset, 0f);
     }
 
     private void UpdateSpeed()
@@ -156,8 +106,7 @@ public class HorseController : MonoBehaviour
 
     private void ApplySteering()
     {
-        float speedRatio = Mathf.Abs(currentSpeed) / maxForwardSpeed;
-        float turnSpeed = Mathf.Lerp(slowTurnSpeed, fastTurnSpeed, speedRatio);
+        float turnSpeed = Mathf.Lerp(slowTurnSpeed, fastTurnSpeed, SpeedRatio);
         float turnAngle = moveInput.x * turnSpeed * Time.fixedDeltaTime;
 
         body.MoveRotation(body.rotation * Quaternion.Euler(0f, turnAngle, 0f));
