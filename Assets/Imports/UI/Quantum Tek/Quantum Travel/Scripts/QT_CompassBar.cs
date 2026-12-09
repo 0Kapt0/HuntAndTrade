@@ -23,8 +23,8 @@ namespace QuantumTek.QuantumTravel
         public List<QT_MapMarker> Markers { get; set; } = new List<QT_MapMarker>();
 
         [Header("Compass Bar Variables")]
-        public Vector2 CompassSize = new Vector2(200, 25);
-        public Vector2 ShownCompassSize = new Vector2(100, 25);
+        public Vector2 CompassSize = new Vector2(500, 40);
+        public Vector2 ShownCompassSize = new Vector2(500, 40);
         public float MaxRenderDistance = 5;
         public float MarkerSize = 20;
         public float MinScale = 0.5f;
@@ -44,7 +44,7 @@ namespace QuantumTek.QuantumTravel
 
         private void Update()
         {
-            image.uvRect = new Rect(ReferenceObject.transform.localEulerAngles.y / 360, 0, 1, 1);
+            image.uvRect = new Rect(ReferenceObject.transform.eulerAngles.y / 360, 0, 1, 1);
 
             foreach (var marker in Markers)
             {
