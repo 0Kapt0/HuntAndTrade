@@ -15,8 +15,9 @@ public class AnimalBase : MonoBehaviour
     public AnimalData animalData;
     public Transform player;
 
-    private float alertTimer;               // seconds spent in the Alert state
-    private Vector3 moveStartPosition;      
+    protected float alertTimer;             // seconds spent in the Alert state
+    protected float reactionDelay;          // how long this animal waits before it runs
+    private Vector3 moveStartPosition;      // where the run began
     protected Vector3 fleeDirection;        // direction chosen once, when the run begins
 
     void Start()
@@ -26,11 +27,10 @@ public class AnimalBase : MonoBehaviour
 
     void Update()
     {
-        // IDLE: waiting for the player to come close
+        // IDLE: waiting for a trigger
         if (currentState == AnimalState.Idle)
         {
-            float distanceToPlayer = Vector3.Distance(transform.position, player.position);
-            if (distanceToPlayer <= animalData.triggerDistance)
+            if (CheckTrigger())
             {
                 currentState = AnimalState.Alert;
                 alertTimer = 0f;
@@ -41,8 +41,10 @@ public class AnimalBase : MonoBehaviour
         // ALERT: reaction time countdown
         if (currentState == AnimalState.Alert)
         {
+            WhileAlert();
+
             alertTimer += Time.deltaTime;
-            if (alertTimer >= animalData.reactionTime)
+            if (alertTimer >= reactionDelay)
             {
                 Vector3 away = transform.position - player.position;
                 away.y = 0f;
@@ -66,29 +68,48 @@ public class AnimalBase : MonoBehaviour
                 Debug.Log(animalData.animalName + " has stopped.");
             }
         }
+    }
 
+    protected float DistanceToPlayer()
+    {
+        return Vector3.Distance(transform.position, player.position);
+    }
+
+    // Default trigger: the player is closer than triggerDistance.
+    // Children can replace it with "override".
+    protected virtual bool CheckTrigger()
+    {
+        if (DistanceToPlayer() <= animalData.triggerDistance)
+        {
+            reactionDelay = animalData.reactionTime;
+            return true;
+        }
+        return false;
+    }
+
+    // Called every frame while Alert. Empty by default; children can use it.
+    protected virtual void WhileAlert()
+    {
 
     }
 
-    // Default movement: run straight. Children can replace it with "override".
+    // Default movement: run straight.
     protected virtual void Flee()
     {
         transform.position += fleeDirection * animalData.runSpeed * Time.deltaTime;
     }
 
-    // The rifle script calls this when a shot hits the animal.
     public void Hit()
     {
-        if (currentState == AnimalState.Down) return; // already down, ignore
+        if (currentState == AnimalState.Down) return;
 
         currentState = AnimalState.Down;
         Debug.Log(animalData.animalName + " is down!");
     }
 
-    // The player script calls this when pressing E within 2 m of a downed animal.
     public void Collect()
     {
-        if (currentState != AnimalState.Down) return; // only a downed animal can be collected
+        if (currentState != AnimalState.Down) return;
 
         Debug.Log(animalData.animalName + " collected!");
         Destroy(gameObject);
