@@ -48,7 +48,7 @@ public class BiomeGenerator : MonoBehaviour
         {
             for (int i = 0; i < biome.elements[j].elementGenerated.Length; i++) // on parcours les éléments générés et on leur donne une transform.position a chacun :)
             {
-                biome.elements[j].elementGenerated[i].transform.position = new Vector3(Random.Range(transform.position.x + (-generationRadius), transform.position.x + generationRadius), 1, Random.Range(transform.position.z + (-generationRadius), transform.position.z + generationRadius));
+                biome.elements[j].elementGenerated[i].transform.position = new Vector3(Random.Range(transform.position.x + (-generationRadius), transform.position.x + generationRadius), 0, Random.Range(transform.position.z + (-generationRadius), transform.position.z + generationRadius));
             }
         }
     }
