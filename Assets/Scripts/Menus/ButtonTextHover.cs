@@ -17,6 +17,13 @@ public class ButtonTextHover : MonoBehaviour
         }
     }
 
+    private void OnEnable()
+    {
+        buttonText.color = normalColor;
+        highlighted = false;
+        selected = false;
+    }
+
     public void OnPointerEnter()
     {
         highlighted = true;

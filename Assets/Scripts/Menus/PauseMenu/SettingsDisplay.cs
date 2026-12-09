@@ -6,10 +6,12 @@ public class SettingsDisplay : MonoBehaviour
 
     public void Show()
     {
+        Debug.Log("SettingsDisplay: Show");
         settingsMenu.SetActive(true);
     }
     public void Hide()
     {
+        Debug.Log("SettingsDisplay: Hide");
         settingsMenu.SetActive(false);
     }
 }
