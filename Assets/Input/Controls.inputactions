@@ -57,6 +57,16 @@
                     "priority": 0
                 },
                 {
+                    "name": "DrawHolster",
+                    "type": "Button",
+                    "id": "db27732d-84c7-4c41-a497-e8956d538f1b",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
                     "name": "Interact",
                     "type": "Button",
                     "id": "852140f2-7766-474d-8707-702459ba45f3",
@@ -447,6 +457,17 @@
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
                     "action": "Aim",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "91fa4f5e-a46b-4e86-bdb4-fd6728474afd",
+                    "path": "<Keyboard>/q",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "DrawHolster",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
