@@ -22,8 +22,7 @@ public class HorseController : MonoBehaviour
 
     [Header("Headbob parameters")]
     [SerializeField]
-    private AnimationCurve headbobCurve = new AnimationCurve(
-        new Keyframe(0f, 0f), new Keyframe(0.5f, 1f), new Keyframe(1f, 0f));
+    private AnimationCurve headbobCurve = new AnimationCurve(new Keyframe(0f, 0f), new Keyframe(0.5f, 1f), new Keyframe(1f, 0f));
     [SerializeField] private float headbobAmplitude = 0.05f;
     [SerializeField] private float headbobDuration = 0.5f;
 
@@ -45,7 +44,6 @@ public class HorseController : MonoBehaviour
     private void Awake()
     {
         controls = new Controls();
-
         body = GetComponent<Rigidbody>();
 
         if (cameraTransform == null)
