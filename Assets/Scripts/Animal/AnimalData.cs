@@ -5,6 +5,7 @@ public class AnimalData : ScriptableObject
 {
     [Header("Animal Info")]
     public string animalName;
+    public HuntedAnimal animalType;
 
     [Header("Animal Stats")]
     public float triggerDistance;
