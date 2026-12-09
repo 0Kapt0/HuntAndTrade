@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 [CreateAssetMenu(fileName = "New Animal Data", menuName = "Animal Data")]
 public class AnimalData : ScriptableObject
@@ -6,6 +7,8 @@ public class AnimalData : ScriptableObject
     [Header("Animal Info")]
     public string animalName;
     public HuntedAnimal animalType;
+    public GameObject animalPrefab;
+    public List<BiomeType> spawnBiomes;
 
     [Header("Animal Stats")]
     public float triggerDistance;
