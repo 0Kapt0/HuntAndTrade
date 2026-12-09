@@ -12,13 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f61754269d864848bbae94a367b05f1, type: 3}
   m_Name: BuckData
   m_EditorClassIdentifier: Assembly-CSharp::AnimalData
-  animalName: 
-  animalType: 0
+  animalName: Buck
+  animalType: 5
   animalPrefab: {fileID: 0}
-  spawnBiomes: 
-  triggerDistance: 0
-  reactionTime: 0
-  runSpeed: 0
-  runDistance: 0
+  spawnBiomes: 02000000
+  triggerDistance: 7
+  reactionTime: 1
+  runSpeed: 8
+  runDistance: 12
   closeTriggerDistance: 0
   closeReactionTime: 0
+  stunDuration: 2

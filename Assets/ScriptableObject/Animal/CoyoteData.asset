@@ -14,9 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AnimalData
   animalName: Coyote
   animalType: 2
+  animalPrefab: {fileID: 0}
+  spawnBiomes: 01000000
   triggerDistance: 9
   reactionTime: 1.5
   runSpeed: 8
   runDistance: 8
   closeTriggerDistance: 7
   closeReactionTime: 0.5
+  stunDuration: 0

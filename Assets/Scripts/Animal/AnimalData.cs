@@ -19,4 +19,5 @@ public class AnimalData : ScriptableObject
     [Header("Optional (only some animals)")]
     public float closeTriggerDistance;
     public float closeReactionTime;
+    public float stunDuration;
 }

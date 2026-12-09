@@ -46,9 +46,7 @@ public class AnimalBase : MonoBehaviour
             alertTimer += Time.deltaTime;
             if (alertTimer >= reactionDelay)
             {
-                Vector3 away = transform.position - player.position;
-                away.y = 0f;
-                fleeDirection = away.normalized;
+                fleeDirection = ChooseDirection();
 
                 moveStartPosition = transform.position;
                 currentState = AnimalState.Moving;
@@ -97,6 +95,14 @@ public class AnimalBase : MonoBehaviour
     protected virtual void Flee()
     {
         transform.position += fleeDirection * animalData.runSpeed * Time.deltaTime;
+    }
+
+    // Default: run away from the player, flat on the ground.
+    protected virtual Vector3 ChooseDirection()
+    {
+        Vector3 away = transform.position - player.position;
+        away.y = 0f;
+        return away.normalized;
     }
 
     public void Hit()
