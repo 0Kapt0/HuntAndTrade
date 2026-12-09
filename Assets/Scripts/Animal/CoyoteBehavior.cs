@@ -1,9 +1,8 @@
 using UnityEngine;
 
-public class Coyote : AnimalBase
+public class CoyoteBehavior : AnimalBase
 {
     // TEMPORARY: tick this box in the Inspector to test.
-    // Later your teammate's rifle script will provide this information.
     public bool rifleDrawn;
 
     protected override bool CheckTrigger()
