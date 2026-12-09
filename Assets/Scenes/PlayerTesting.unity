@@ -124,7 +124,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 298310803057939892, guid: c715d8e7e7ff7b04088af2c5c9a507bf, type: 3}
   m_PrefabInstance: {fileID: 5693213008276258374}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1896718991}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6a719250ee670d4459d4432d0324097f, type: 3}
@@ -388,6 +388,7 @@ GameObject:
   - component: {fileID: 1175875393}
   - component: {fileID: 1175875392}
   - component: {fileID: 1175875391}
+  - component: {fileID: 1175875395}
   m_Layer: 0
   m_Name: Cube
   m_TagString: Untagged
@@ -488,6 +489,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1175875395
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1175875390}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 343df6a3a6a932c45aee6ebce445a390, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShootableThing
+  currentHealth: 3
 --- !u!1 &1278025225
 GameObject:
   m_ObjectHideFlags: 0
@@ -615,12 +629,22 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &1896718991 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2938861613952409219, guid: c715d8e7e7ff7b04088af2c5c9a507bf, type: 3}
+  m_PrefabInstance: {fileID: 5693213008276258374}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1928177381 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3727817734613742472, guid: ee769706712df53499ae0c5c601bfa8e, type: 3}
+  m_PrefabInstance: {fileID: 5330604580102216597}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &2141222675 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6877710529956904227, guid: ee769706712df53499ae0c5c601bfa8e, type: 3}
   m_PrefabInstance: {fileID: 5330604580102216597}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1928177381}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 09880e45063d4da43affca3df47ece0b, type: 3}
@@ -645,7 +669,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 723491374803269109, guid: ee769706712df53499ae0c5c601bfa8e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.34
+      value: 3.6
       objectReference: {fileID: 0}
     - target: {fileID: 723491374803269109, guid: ee769706712df53499ae0c5c601bfa8e, type: 3}
       propertyPath: m_LocalPosition.z
@@ -679,9 +703,25 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2492812430024108140, guid: ee769706712df53499ae0c5c601bfa8e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 3046691547408992222, guid: ee769706712df53499ae0c5c601bfa8e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.31
+      objectReference: {fileID: 0}
     - target: {fileID: 3727817734613742472, guid: ee769706712df53499ae0c5c601bfa8e, type: 3}
       propertyPath: m_Name
       value: Horse
+      objectReference: {fileID: 0}
+    - target: {fileID: 6877710529956904227, guid: ee769706712df53499ae0c5c601bfa8e, type: 3}
+      propertyPath: headbobAmplitude
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8738868766572640607, guid: ee769706712df53499ae0c5c601bfa8e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.549
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -762,6 +802,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 478050940}
     - target: {fileID: 1597309116911299944, guid: fccb252fd01f67647ba5ac0eb65cb08e, type: 3}
+      propertyPath: horseTransform
+      value: 
+      objectReference: {fileID: 1928177381}
+    - target: {fileID: 1597309116911299944, guid: fccb252fd01f67647ba5ac0eb65cb08e, type: 3}
+      propertyPath: playerTransform
+      value: 
+      objectReference: {fileID: 1896718991}
+    - target: {fileID: 1597309116911299944, guid: fccb252fd01f67647ba5ac0eb65cb08e, type: 3}
       propertyPath: horseCameraObject
       value: 
       objectReference: {fileID: 1142376657}
@@ -820,8 +868,8 @@ SceneRoots:
   m_Roots:
   - {fileID: 1278025227}
   - {fileID: 914223868}
-  - {fileID: 5693213008276258374}
   - {fileID: 1175875394}
+  - {fileID: 5693213008276258374}
   - {fileID: 5330604580102216597}
   - {fileID: 6100957265059467690}
   - {fileID: 1142855515}

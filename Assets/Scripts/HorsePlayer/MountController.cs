@@ -4,6 +4,8 @@ public class MountController : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private PlayerController player;
+    [SerializeField] private GameObject playerTransform;
+    [SerializeField] private GameObject horseTransform;
     [SerializeField] private HorseController horse;
     [SerializeField] private GameObject horseCameraObject;
 
@@ -46,6 +48,15 @@ public class MountController : MonoBehaviour
     private void Update()
     {
         HandleMountInput();
+        updatePlayerPos();
+    }
+
+    private void updatePlayerPos()
+    {
+        if (isMounted) 
+        {
+            playerTransform.transform.position = horseTransform.transform.position;
+        }
     }
 
     private void HandleMountInput()
