@@ -6,7 +6,7 @@ public class BiomeGenerator : MonoBehaviour
     [SerializeField] private float generationRadius = 0f; 
     [SerializeField] private int seed = 1234;
     [SerializeField] private bool randomSeed = false;
-    [SerializeField] private BiomeConfig biome; // le biome que tu vas crÈer dans le projet
+    [SerializeField] private BiomeConfig biome; // le biome que tu vas cr√©er dans le projet
 
     private float posYElement = 20f;
 
@@ -27,7 +27,7 @@ public class BiomeGenerator : MonoBehaviour
 
         for (int i = 0; i < biome.elements.Length; i++) 
         {
-            biome.elements[i].elementGenerated = new GameObject[biome.elements[i].numbSpawn]; // ici, on sÈlectionne le tableau correpondant au type d'ÈlÈment (arbre, rocher etc) puis on crÈe un nouveau tableau avec le nombre de truc a faire spawn
+            biome.elements[i].elementGenerated = new GameObject[biome.elements[i].numbSpawn]; // ici, on s√©lectionne le tableau correpondant au type d'√©l√©ment (arbre, rocher etc) puis on cr√©e un nouveau tableau avec le nombre de truc a faire spawn
 
             //Init
             for (int j = 0; j < biome.elements[i].numbSpawn; j++) // on chope le tableau d'avant et on le rempli avec les prefab
@@ -43,7 +43,7 @@ public class BiomeGenerator : MonoBehaviour
             {
                 GameObject element = biome.elements[j].elementGenerated[i];
 
-                // 1. On dÈfinit une position X/Z alÈatoire
+                // 1. On d√©finit une position X/Z al√©atoire
                 float randomX = Random.Range(
                     transform.position.x - generationRadius,
                     transform.position.x + generationRadius
@@ -54,16 +54,16 @@ public class BiomeGenerator : MonoBehaviour
                     transform.position.z + generationRadius
                 );
 
-                // 2. On place temporairement l'ÈlÈment en hauteur
+                // 2. On place temporairement l'√©l√©ment en hauteur
                 element.transform.position = new Vector3(randomX, 100f, randomZ);
 
                 // 3. On lance le Raycast vers le bas
                 if (Physics.Raycast(element.transform.position, Vector3.down, out RaycastHit hit, 200f))
                 {
-                    // 4. On rÈcupËre la hauteur du terrain en World Space
+                    // 4. On r√©cup√®re la hauteur du terrain en World Space
                     posYElement = hit.point.y;
 
-                    // 5. On place l'ÈlÈment sur le terrain
+                    // 5. On place l'√©l√©ment sur le terrain
                     element.transform.position = new Vector3(randomX, posYElement, randomZ);
                 }
 
@@ -77,12 +77,12 @@ public class BiomeGenerator : MonoBehaviour
     {
         if(biome.elements != null)
         {
-            //Clear -> ici on vient juste parcourir les ÈlÈments de notre biome. (arbres, rochers, buissons etc)
+            //Clear -> ici on vient juste parcourir les √©l√©ments de notre biome. (arbres, rochers, buissons etc)
             for (int i = 0; i < biome.elements.Length; i++)
             {
-                if (biome.elements[i].elementGenerated != null) // on vÈrifie qu'il soit pas null
+                if (biome.elements[i].elementGenerated != null) // on v√©rifie qu'il soit pas null
                 {
-                    for (int j = 0; j < biome.elements[i].elementGenerated.Length; j++) // puis on parcours le nombre d'ÈlÈments gÈnÈrÈ par nos ÈlÈmÈnts et on les dÈtruits pour refresh lors d'une nouvelle gÈnÈration (jsp si c'est trËs clair ca mais tkt)
+                    for (int j = 0; j < biome.elements[i].elementGenerated.Length; j++) // puis on parcours le nombre d'√©l√©ments g√©n√©r√© par nos √©l√©m√©nts et on les d√©truits pour refresh lors d'une nouvelle g√©n√©ration (jsp si c'est tr√®s clair ca mais tkt)
                     {
                         //Destroy(biome.configs[i].intances[j]);
                         DestroyImmediate(biome.elements[i].elementGenerated[j]);
