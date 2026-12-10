@@ -48,8 +48,6 @@ public class PlayerController : MonoBehaviour
     private float mountedSpeedRatio;
 
     public bool IsStunned => stunRemaining > 0f;
-    public bool IsMounted => isMounted;
-    public float HorizontalSpeed => new Vector3(body.linearVelocity.x, 0f, body.linearVelocity.z).magnitude;
 
     private void Awake()
     {
