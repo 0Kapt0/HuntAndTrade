@@ -42,6 +42,11 @@ public class SplineFollowTerrain : MonoBehaviour
 
 
                 knot.Position.y = groundLocalPosition.y + offsetY;
+                var p = Quaternion.FromToRotation(Vector3.right, hit.normal); // clamp en degrés
+
+                knot.Rotation = Quaternion.Euler(0, 0, Mathf.Clamp(p.z, -15, 15));
+                Debug.Log(Mathf.Clamp(p.z, -15, 15));
+
                 spline[i] = knot;
             }
 

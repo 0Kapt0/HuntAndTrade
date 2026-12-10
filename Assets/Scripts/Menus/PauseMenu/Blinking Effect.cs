@@ -7,7 +7,7 @@ public class NewMonoBehaviourScript : MonoBehaviour
 {
     private TMP_Text pausedTitle;
 
-    [SerializeField] private float _blinkingTime = 1f;
+    [SerializeField] private float _blinkingTime = 0.5f;
 
     private bool _isVisible = true;
 

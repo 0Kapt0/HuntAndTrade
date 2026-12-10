@@ -134,6 +134,12 @@ public class PauseManager : MonoBehaviour
     {
         for (int index = 0; index < behavioursToPause.Length; index++)
         {
+            if (behavioursToPause[index] == null)
+            {
+                wasEnabledBeforePause[index] = false;
+                continue;
+            }
+
             wasEnabledBeforePause[index] = behavioursToPause[index].enabled;
             behavioursToPause[index].enabled = false;
         }
@@ -143,6 +149,11 @@ public class PauseManager : MonoBehaviour
     {
         for (int index = 0; index < behavioursToPause.Length; index++)
         {
+            if (behavioursToPause[index] == null)
+            {
+                continue;
+            }
+
             behavioursToPause[index].enabled = wasEnabledBeforePause[index];
         }
     }
