@@ -420,11 +420,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8761883613948039933, guid: ee769706712df53499ae0c5c601bfa8e, type: 3}
   m_PrefabInstance: {fileID: 1323873887}
   m_PrefabAsset: {fileID: 0}
---- !u!20 &1250393483 stripped
-Camera:
-  m_CorrespondingSourceObject: {fileID: 5637041724173068544, guid: c715d8e7e7ff7b04088af2c5c9a507bf, type: 3}
-  m_PrefabInstance: {fileID: 1851657267}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1278025225
 GameObject:
   m_ObjectHideFlags: 0
@@ -566,7 +561,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 723491374803269109, guid: ee769706712df53499ae0c5c601bfa8e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.85
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 723491374803269109, guid: ee769706712df53499ae0c5c601bfa8e, type: 3}
       propertyPath: m_LocalPosition.z
@@ -604,10 +599,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Horse
       objectReference: {fileID: 0}
-    - target: {fileID: 6877710529956904227, guid: ee769706712df53499ae0c5c601bfa8e, type: 3}
-      propertyPath: slowTurnSpeed
-      value: 50
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -643,22 +634,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 2319736326375405878, guid: c715d8e7e7ff7b04088af2c5c9a507bf, type: 3}
-      propertyPath: playerCamera
-      value: 
-      objectReference: {fileID: 1250393483}
-    - target: {fileID: 2668022792011204988, guid: c715d8e7e7ff7b04088af2c5c9a507bf, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0.378
-      objectReference: {fileID: 0}
-    - target: {fileID: 2668022792011204988, guid: c715d8e7e7ff7b04088af2c5c9a507bf, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0.189
-      objectReference: {fileID: 0}
-    - target: {fileID: 2668022792011204988, guid: c715d8e7e7ff7b04088af2c5c9a507bf, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0.682
-      objectReference: {fileID: 0}
     - target: {fileID: 2938861613952409219, guid: c715d8e7e7ff7b04088af2c5c9a507bf, type: 3}
       propertyPath: m_Name
       value: Player
@@ -669,11 +644,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8263281457158439145, guid: c715d8e7e7ff7b04088af2c5c9a507bf, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.04
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8263281457158439145, guid: c715d8e7e7ff7b04088af2c5c9a507bf, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 64.03322
+      value: 64.11
       objectReference: {fileID: 0}
     - target: {fileID: 8263281457158439145, guid: c715d8e7e7ff7b04088af2c5c9a507bf, type: 3}
       propertyPath: m_LocalRotation.w
