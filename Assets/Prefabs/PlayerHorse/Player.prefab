@@ -279,7 +279,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 54ebaea8c4d04904ebeb425831d496e5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RayCastDebug
-  _camera: {fileID: 0}
+  _camera: {fileID: 5637041724173068544}
   weaponRange: 9
 --- !u!1 &2922916691488904421
 GameObject:
@@ -323,8 +323,8 @@ GameObject:
   - component: {fileID: 8263281457158439145}
   - component: {fileID: 8748398165892177220}
   - component: {fileID: 5243875042500642591}
-  - component: {fileID: 7149725277047913885}
   - component: {fileID: 298310803057939892}
+  - component: {fileID: 7149725277047913885}
   - component: {fileID: 2319736326375405878}
   - component: {fileID: 7500160003526035548}
   - component: {fileID: 4203409947768989175}
@@ -351,6 +351,7 @@ Transform:
   - {fileID: 7933276417567946910}
   - {fileID: 8272331209632704122}
   - {fileID: 4647706803464447850}
+  - {fileID: 5931334123145575844}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!136 &8748398165892177220
@@ -403,7 +404,7 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 112
   m_CollisionDetection: 0
---- !u!114 &7149725277047913885
+--- !u!114 &298310803057939892
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -414,7 +415,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f3cd8552c8f42a645aa2dde4d12c57ee, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerShooting
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   walkSpeed: 3
   lookSensitivity: 0.1
   maxPitchAngle: 80
@@ -468,32 +469,32 @@ MonoBehaviour:
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 0.25785828
-      value: 0.99760056
-      inSlope: -0.17823379
-      outSlope: -0.17823379
+      time: 0.24386597
+      value: 0.9999771
+      inSlope: 0.24405557
+      outSlope: 0.24405557
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
-      outWeight: 0.37382016
+      outWeight: 0.26689786
     - serializedVersion: 3
-      time: 0.4656026
-      value: 0.48998195
-      inSlope: -1.2453969
-      outSlope: -1.2453969
+      time: 0.47699824
+      value: 0.48442948
+      inSlope: -0.71227574
+      outSlope: -0.71227574
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
-      outWeight: 0.16622375
+      outWeight: 0.23661345
     - serializedVersion: 3
-      time: 0.73902434
-      value: 0.71135074
-      inSlope: 0.040319484
-      outSlope: 0.040319484
+      time: 0.6932051
+      value: 0.78353834
+      inSlope: -0.14338937
+      outSlope: -0.14338937
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
-      outWeight: 0.27844602
+      outWeight: 0.198488
     - serializedVersion: 3
       time: 1
       value: 0
@@ -509,7 +510,7 @@ MonoBehaviour:
   mountedHeadbobAmplitude: 0.2
   mountedHeadbobDuration: 1
   mountedHeadbobMinSpeedRatio: 0.05
-  recoilAmount: 75
+  recoilAmount: 39
   recoilSpeed: 6
   returnSpeed: 2
   animator: {fileID: 7933276417574926478}
@@ -524,13 +525,13 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d285e1ef911ab0743ae3b8ada50258fc, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerShooting
   weaponData: {fileID: 11400000, guid: 185236b01f214544b9eb844de0ce5584, type: 2}
   weaponAmmo: {fileID: 7500160003526035548}
   gunEnd: {fileID: 5032675209255133541}
   laserLine: {fileID: 4860748222254384366}
   playerCamera: {fileID: 5637041724173068544}
-  playerController: {fileID: 7149725277047913885}
+  playerController: {fileID: 298310803057939892}
 --- !u!114 &2319736326375405878
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -543,7 +544,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6d90edd6d186ec2479f1d2f633d13be7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeaponViewModel
-  playerShooting: {fileID: 298310803057939892}
+  playerShooting: {fileID: 7149725277047913885}
   playerCamera: {fileID: 5637041724173068544}
   weaponModel: {fileID: 2668022792011204988}
   sightPoint: {fileID: 5542828565163128264}
@@ -618,7 +619,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f958713b5a4f28e4889daeecb43871e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerFootsteps
-  playerController: {fileID: 7149725277047913885}
+  playerController: {fileID: 298310803057939892}
   footstepSound: {fileID: 11400000, guid: 34c4436e2380e1f458f6e8683500a30a, type: 2}
   stepDistance: 1.5
   minimumSpeed: 0.1
