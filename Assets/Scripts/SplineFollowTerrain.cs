@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.Splines;
 
-[DefaultExecutionOrder(20)]
+[DefaultExecutionOrder(200)]
 public class SplineFollowTerrain : MonoBehaviour
 {
     private SplineContainer splineContainer;
@@ -42,7 +42,6 @@ public class SplineFollowTerrain : MonoBehaviour
 
 
                 knot.Position.y = groundLocalPosition.y + offsetY;
-                Debug.Log(knot.Position.y);
                 spline[i] = knot;
             }
 

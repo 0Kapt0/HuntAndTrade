@@ -1,18 +1,30 @@
 using UnityEngine;
 
+[System.Serializable]
+public class OctaveSettings
+{
+    public float frequency = 1f;
+    public float amplitude = 0.5f;
+}
+
 public class TerrainGeneratorScript : MonoBehaviour
 {
     [Header("Terrain")]
-    public int depth = 256;
-    public int width = 256;
-    public int height = 60;
-    public float scale = 20f;
+    public int depth = 512;
+    public int width = 512;
+    public int height = 40;
+
+    [Header("Noise")]
+    public OctaveSettings[] octaves;
+    public float scaleNoise = 20f;
 
     [Header("Flat Zone")]
     public float posX = 8f;
     public float posY = 2f;
     public float flatRadius = 30f;
     public float transitionRadius = 20f;
+    [Range(0f, 1f)]
+    public float baseHeight = 0.1f;
 
     public float offsetX = 9.5f;
     public float offsetY = 12.1f;
@@ -58,22 +70,30 @@ public class TerrainGeneratorScript : MonoBehaviour
 
         return heights;
     }
-
     float CalculateHeight(int x, int z)
     {
-        // Perlin Noise
-        float xCoord = (float)x / width * scale + offsetX;
-        float zCoord = (float)z / depth * scale + offsetY;
+        float total = 0f;
+        float maxAmplitude = 0f;
 
-        float noise = Mathf.PerlinNoise(xCoord, zCoord);
+        // Calcul des différentes octaves
+        for (int i = 0; i < octaves.Length; i++)
+        {
+            float xCoord = (float)x / width * scaleNoise * octaves[i].frequency + offsetX;
+            float zCoord = (float)z / depth * scaleNoise * octaves[i].frequency + offsetY;
 
-        // Distance par rapport au centre
-        float centerX = width / posX;
-        float centerZ = depth / posY;
+            float noise = Mathf.PerlinNoise(xCoord, zCoord);
 
+            total += noise * octaves[i].amplitude;
+            maxAmplitude += octaves[i].amplitude;
+        }
+
+        // Normalisation
+        float noiseHeight = maxAmplitude > 0f ? total / maxAmplitude : 0f;
+
+        // Calcul de la distance par rapport au centre
         float distance = Vector2.Distance(
             new Vector2(x, z),
-            new Vector2(centerX, centerZ)
+            new Vector2(width / posX, depth / posY)
         );
 
         // Calcul de l'influence du relief
@@ -85,9 +105,7 @@ public class TerrainGeneratorScript : MonoBehaviour
 
         influence = Mathf.SmoothStep(0f, 1f, influence);
 
-        // Hauteur finale normalisée
-        float baseHeight = 0.1f;
-
-        return baseHeight + noise * influence * 0.5f;
+        // Application de la zone plate
+        return Mathf.Lerp(baseHeight, noiseHeight, influence);
     }
 }

@@ -13,7 +13,7 @@ using UnityEngine;
 public struct Element
 {
     public GameObject prefab;
-    public int numbSpawn;
+    public float percentSpawn;
 
     [HideInInspector] public GameObject[] elementGenerated;
 }
@@ -22,5 +22,4 @@ public struct Element
 public class BiomeConfig : ScriptableObject 
 {
     public Element[] elements; // la config de l'élément qu'on veut faire pop
-    public GameObject map; // la disposition basique de la map avec l'herbe dessus 
 }

@@ -1,18 +1,31 @@
 using UnityEngine;
 
-[DefaultExecutionOrder(30)]
+[DefaultExecutionOrder(300)]
 public class BiomeGenerator : MonoBehaviour
 {
-    [SerializeField] private float generationRadius = 0f; 
     [SerializeField] private int seed = 1234;
     [SerializeField] private bool randomSeed = false;
     [SerializeField] private BiomeConfig biome; // le biome que tu vas créer dans le projet
 
-    private float posYElement = 20f;
-    public float offsetY = 0;
+    private Vector2 generationRadius = Vector2.zero;
+    private MeshRenderer meshRenderer;
+
+    public Bounds BiomeBounds => meshRenderer.bounds;
+    private float surface = 0;
+
+    private void Awake()
+    {
+        meshRenderer = GetComponentInChildren<MeshRenderer>();
+    }
 
     private void Start()
     {
+        Vector3 size = meshRenderer.bounds.size;
+        generationRadius.x = size.x / 2;
+        generationRadius.y = size.z / 2;
+
+        Mathf.RoundToInt(surface = generationRadius.x * generationRadius.y);
+
         Generation();
     }
 
@@ -27,12 +40,13 @@ public class BiomeGenerator : MonoBehaviour
 
         for (int i = 0; i < biome.elements.Length; i++) 
         {
-            biome.elements[i].elementGenerated = new GameObject[biome.elements[i].numbSpawn]; // ici, on sélectionne le tableau correpondant au type d'élément (arbre, rocher etc) puis on crée un nouveau tableau avec le nombre de truc a faire spawn
+            biome.elements[i].elementGenerated = new GameObject[(int)biome.elements[i].percentSpawn]; // ici, on sélectionne le tableau correpondant au type d'élément (arbre, rocher etc) puis on crée un nouveau tableau avec le nombre de truc a faire spawn
 
             //Init
-            for (int j = 0; j < biome.elements[i].numbSpawn; j++) // on chope le tableau d'avant et on le rempli avec les prefab
+            for (int j = 0; j < biome.elements[i].percentSpawn; j++) // on chope le tableau d'avant et on le rempli avec les prefab
             {
-                biome.elements[i].elementGenerated[j] = Instantiate(biome.elements[i].prefab); 
+                biome.elements[i].elementGenerated[j] = Instantiate(biome.elements[i].prefab);
+                Debug.Log(Mathf.RoundToInt(surface * (biome.elements[i].percentSpawn / 100)));
             }
         }
 
@@ -43,31 +57,36 @@ public class BiomeGenerator : MonoBehaviour
             {
                 GameObject element = biome.elements[j].elementGenerated[i];
 
-                // 1. On définit une position X/Z aléatoire
+                Vector3 biomeCenter = meshRenderer.bounds.center;
+
                 float randomX = Random.Range(
-                    transform.position.x - generationRadius,
-                    transform.position.x + generationRadius
+                    biomeCenter.x - generationRadius.x,
+                    biomeCenter.x + generationRadius.x
                 );
 
                 float randomZ = Random.Range(
-                    transform.position.z - generationRadius,
-                    transform.position.z + generationRadius
+                    biomeCenter.z - generationRadius.y,
+                    biomeCenter.z + generationRadius.y
                 );
 
-                // 2. On place temporairement l'élément en hauteur
+                // On place temporairement l'élément en hauteur
                 element.transform.position = new Vector3(randomX, 100f, randomZ);
 
-                // 3. On lance le Raycast vers le bas
+                // On lance le Raycast vers le bas
                 if (Physics.Raycast(element.transform.position, Vector3.down, out RaycastHit hit, 200f))
                 {
-                    // 4. On récupère la hauteur du terrain en World Space
-                    posYElement = hit.point.y - offsetY;
-
-                    // 5. On place l'élément sur le terrain
-                    element.transform.position = new Vector3(randomX, posYElement, randomZ);
+                    if (!hit.collider.CompareTag("Path"))
+                    {
+                        // Position autorisée après vérification
+                        element.transform.position = new Vector3(randomX, hit.point.y, randomZ);
+                        element.transform.rotation = Quaternion.FromToRotation(Vector3.up, hit.normal);
+                    }
+                    else
+                    {
+                        Debug.Log(element);
+                        Destroy(element);
+                    }
                 }
-
-                //Debug.DrawRay(element.transform.position, Vector3.down * 100f, Color.red, 20f);
             }
         }
     }
@@ -84,8 +103,8 @@ public class BiomeGenerator : MonoBehaviour
                 {
                     for (int j = 0; j < biome.elements[i].elementGenerated.Length; j++) // puis on parcours le nombre d'éléments généré par nos éléménts et on les détruits pour refresh lors d'une nouvelle génération (jsp si c'est très clair ca mais tkt)
                     {
-                        //Destroy(biome.configs[i].intances[j]);
-                        DestroyImmediate(biome.elements[i].elementGenerated[j]);
+                        Destroy(biome.elements[i].elementGenerated[j]);
+                        //DestroyImmediate(biome.elements[i].elementGenerated[j]);
                     }
                 }
             }
