@@ -13,6 +13,19 @@ public class HUD : MonoBehaviour
         Aiming
     }
 
+    //[Header("references")]
+    //public PlayerShooting playerShooting;
+    //public PlayerController playerController;
+    //public HorseController horseController;
+
+    //[Header("weapon")]
+    //public TMP_Text weaponNameText;
+    //public TMP_Text ammoText;
+
+    //[Header("status")]
+    //public GameObject playerStunnedIcon;
+    //public GameObject horseStunnedIcon;
+
     [Header("crosshair")]
     public Image crosshairPlayer;
     public RawImage crosshairHorse;
@@ -36,6 +49,8 @@ public class HUD : MonoBehaviour
     {
         Instance = this;
     }
+
+
 
     public void SetDay(int currentDay, int totalDays)
     {
