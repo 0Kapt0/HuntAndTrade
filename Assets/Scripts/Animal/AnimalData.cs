@@ -15,7 +15,8 @@ public class AnimalData : ScriptableObject
     public float reactionTime;
     public float runSpeed;
     public float runDistance;
-    
+    public float turnDistance;
+
     [Header("Optional (only some animals)")]
     public float closeTriggerDistance;
     public float closeReactionTime;

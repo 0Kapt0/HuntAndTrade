@@ -17,7 +17,7 @@ public class AnimalBase : MonoBehaviour
 
     protected float alertTimer;             // seconds spent in the Alert state
     protected float reactionDelay;          // how long this animal waits before it runs
-    private Vector3 moveStartPosition;      // where the run began
+    protected Vector3 moveStartPosition;      // where the run began
     protected Vector3 fleeDirection;        // direction chosen once, when the run begins
 
     void Start()
