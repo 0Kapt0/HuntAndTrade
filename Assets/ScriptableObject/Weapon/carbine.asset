@@ -18,10 +18,16 @@ MonoBehaviour:
   hitForce: 100
   fireInterval: 1.5
   drawDuration: 1.2
+  reloadDuration: 1.5
   magazineSize: 3
   startingReserveAmmo: 6
   maxReserveAmmo: 12
   defaultFieldOfView: 60
   aimFieldOfView: 30
   aimTransitionSpeed: 60
-  shotEffectDuration: 0.07
+  fireSound: {fileID: 0}
+  dryFireSound: {fileID: 0}
+  drawSound: {fileID: 0}
+  holsterSound: {fileID: 0}
+  reloadSound: {fileID: 0}
+  shotEffectDuration: 1

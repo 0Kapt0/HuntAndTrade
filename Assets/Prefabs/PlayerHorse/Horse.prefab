@@ -96,7 +96,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 3727817734613742472}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 09880e45063d4da43affca3df47ece0b, type: 3}
+  m_Script: {fileID: 11500000, guid: dd204dfc05271da49b3bc3040b031804, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HorseControl
   maxForwardSpeed: 6
@@ -183,7 +183,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: f1eeffae339a47b4fbc3952f03ebbb6f, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0

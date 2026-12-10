@@ -254,6 +254,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: =__AudioManager__=
       objectReference: {fileID: 0}
+    - target: {fileID: 9033758739019917636, guid: 12a71512065260244a5b798141aa586e, type: 3}
+      propertyPath: masterVolume
+      value: 0.253
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -641,7 +645,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1175875390}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 343df6a3a6a932c45aee6ebce445a390, type: 3}
+  m_Script: {fileID: 11500000, guid: b6638390ea5601d42af2e6d4644ba9c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShootableThing
   currentHealth: 3
@@ -834,15 +838,15 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ee769706712df53499ae0c5c601bfa8e, type: 3}
---- !u!114 &1504391594 stripped
+--- !u!114 &1609798018 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 298310803057939892, guid: c715d8e7e7ff7b04088af2c5c9a507bf, type: 3}
-  m_PrefabInstance: {fileID: 1851657267}
+  m_CorrespondingSourceObject: {fileID: 6877710529956904227, guid: ee769706712df53499ae0c5c601bfa8e, type: 3}
+  m_PrefabInstance: {fileID: 1323873887}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6a719250ee670d4459d4432d0324097f, type: 3}
+  m_Script: {fileID: 11500000, guid: dd204dfc05271da49b3bc3040b031804, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
 --- !u!1001 &1606164344
@@ -931,15 +935,26 @@ MonoBehaviour:
   bluffDistance: 1
 --- !u!114 &1609798018 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6877710529956904227, guid: ee769706712df53499ae0c5c601bfa8e, type: 3}
-  m_PrefabInstance: {fileID: 1323873887}
+  m_CorrespondingSourceObject: {fileID: 9033758739019917636, guid: 12a71512065260244a5b798141aa586e, type: 3}
+  m_PrefabInstance: {fileID: 317643119}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 09880e45063d4da43affca3df47ece0b, type: 3}
+  m_Script: {fileID: 11500000, guid: f1936512ef44b074aa881218f1dee1cb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HorseControl
+  m_EditorClassIdentifier: Assembly-CSharp::SoundManager
+--- !u!114 &1782321800 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7149725277047913885, guid: c715d8e7e7ff7b04088af2c5c9a507bf, type: 3}
+  m_PrefabInstance: {fileID: 1851657267}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3cd8552c8f42a645aa2dde4d12c57ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerShooting
 --- !u!1001 &1851657267
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1017,7 +1032,7 @@ PrefabInstance:
     - target: {fileID: 1597309116911299944, guid: fccb252fd01f67647ba5ac0eb65cb08e, type: 3}
       propertyPath: player
       value: 
-      objectReference: {fileID: 1504391594}
+      objectReference: {fileID: 1782321800}
     - target: {fileID: 1597309116911299944, guid: fccb252fd01f67647ba5ac0eb65cb08e, type: 3}
       propertyPath: saddlePoint
       value: 
@@ -1030,6 +1045,30 @@ PrefabInstance:
       propertyPath: m_Name
       value: =__GameManager__=
       objectReference: {fileID: 0}
+    - target: {fileID: 6414114055222959942, guid: fccb252fd01f67647ba5ac0eb65cb08e, type: 3}
+      propertyPath: pauseMenu
+      value: 
+      objectReference: {fileID: 1042116388939591600, guid: 2f60c5f2602574c4c88232336d52c851, type: 3}
+    - target: {fileID: 6414114055222959942, guid: fccb252fd01f67647ba5ac0eb65cb08e, type: 3}
+      propertyPath: pauseMenuPrefab
+      value: 
+      objectReference: {fileID: 8836683749244920093, guid: 7f4d3837411555745a0c7b522890481d, type: 3}
+    - target: {fileID: 6414114055222959942, guid: fccb252fd01f67647ba5ac0eb65cb08e, type: 3}
+      propertyPath: behavioursToPause.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6414114055222959942, guid: fccb252fd01f67647ba5ac0eb65cb08e, type: 3}
+      propertyPath: 'behavioursToPause.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1769352496}
+    - target: {fileID: 6414114055222959942, guid: fccb252fd01f67647ba5ac0eb65cb08e, type: 3}
+      propertyPath: 'behavioursToPause.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1782321800}
+    - target: {fileID: 6414114055222959942, guid: fccb252fd01f67647ba5ac0eb65cb08e, type: 3}
+      propertyPath: 'behavioursToPause.Array.data[2]'
+      value: 
+      objectReference: {fileID: 1609798018}
     - target: {fileID: 7033694508384753275, guid: fccb252fd01f67647ba5ac0eb65cb08e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 85.74868
