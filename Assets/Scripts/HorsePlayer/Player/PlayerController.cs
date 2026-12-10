@@ -30,6 +30,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float recoilSpeed = 10f;
     [SerializeField] private float returnSpeed = 5f;
 
+    [SerializeField] private Animator animator;
+
     private float currentRecoil;
     private float targetRecoil;
 
@@ -205,5 +207,8 @@ public class PlayerController : MonoBehaviour
 
         Vector3 targetVelocity = direction * walkSpeed;
         body.linearVelocity = new Vector3(targetVelocity.x, body.linearVelocity.y, targetVelocity.z);
+
+        float speed = new Vector3(targetVelocity.x, 0f, targetVelocity.z).magnitude;
+        animator.SetFloat("Speed", speed);
     }
 }
