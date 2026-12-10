@@ -596,18 +596,18 @@ PrefabInstance:
     - target: {fileID: 4056466434089631176, guid: 2f60c5f2602574c4c88232336d52c851, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 392648077191918956}
+      objectReference: {fileID: 4949202858978903594}
     - target: {fileID: 4056466434089631176, guid: 2f60c5f2602574c4c88232336d52c851, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 4056466434089631176, guid: 2f60c5f2602574c4c88232336d52c851, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: OnClick
+      value: Hide
       objectReference: {fileID: 0}
     - target: {fileID: 4056466434089631176, guid: 2f60c5f2602574c4c88232336d52c851, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: ClosePausedMenu, Assembly-CSharp
+      value: WindowDisplay, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 4056466434089631176, guid: 2f60c5f2602574c4c88232336d52c851, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -884,7 +884,7 @@ PrefabInstance:
       addedObject: {fileID: 5109346741187969619}
     - targetCorrespondingSourceObject: {fileID: 7530942934543498252, guid: 2f60c5f2602574c4c88232336d52c851, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 392648077191918956}
+      addedObject: {fileID: 4949202858978903594}
     - targetCorrespondingSourceObject: {fileID: 5738350720101828830, guid: 2f60c5f2602574c4c88232336d52c851, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5106327955088582198}
@@ -1066,11 +1066,6 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
---- !u!1 &2689507498218411602 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1851963745506489148, guid: 2f60c5f2602574c4c88232336d52c851, type: 3}
-  m_PrefabInstance: {fileID: 4386633473299719534}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &2938079282237032379 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1451940758821167829, guid: 2f60c5f2602574c4c88232336d52c851, type: 3}
@@ -1099,12 +1094,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76204405567950d459062ac45e444bdb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SettingsDisplay
-  settingsMenu: {fileID: 3106719207808156018}
---- !u!1 &3645141297851091678 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1042116388939591600, guid: 2f60c5f2602574c4c88232336d52c851, type: 3}
-  m_PrefabInstance: {fileID: 4386633473299719534}
-  m_PrefabAsset: {fileID: 0}
+  windowToDisplay: {fileID: 0}
 --- !u!1 &4166653017722733284 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 374536751566448522, guid: 2f60c5f2602574c4c88232336d52c851, type: 3}
@@ -1214,7 +1204,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76204405567950d459062ac45e444bdb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SettingsDisplay
-  settingsMenu: {fileID: 2689507498218411602}
+  windowToDisplay: {fileID: 0}
 --- !u!114 &4803170643722378100 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 9099586438696418842, guid: 2f60c5f2602574c4c88232336d52c851, type: 3}
@@ -1323,7 +1313,7 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
---- !u!114 &392648077191918956
+--- !u!114 &4949202858978903594
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1332,10 +1322,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 6080769161543145826}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fd951b92ff6476443b62ae9aa87c0afb, type: 3}
+  m_Script: {fileID: 11500000, guid: 76204405567950d459062ac45e444bdb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ClosePausedMenu
-  pausedMenu: {fileID: 3645141297851091678}
+  m_EditorClassIdentifier: Assembly-CSharp::WindowDisplay
+  windowToDisplay: {fileID: 0}
 --- !u!1 &7514089498224513201 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6099874393917519327, guid: 2f60c5f2602574c4c88232336d52c851, type: 3}
@@ -1353,7 +1343,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76204405567950d459062ac45e444bdb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SettingsDisplay
-  settingsMenu: {fileID: 2689507498218411602}
+  windowToDisplay: {fileID: 0}
 --- !u!1 &8305416668064574896 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5738350720101828830, guid: 2f60c5f2602574c4c88232336d52c851, type: 3}

@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7033694508384753275}
   - component: {fileID: 1597309116911299944}
+  - component: {fileID: 6414114055222959942}
   m_Layer: 0
   m_Name: =__GameManager__=
   m_TagString: Untagged
@@ -51,3 +52,18 @@ MonoBehaviour:
   mountDistance: 3
   dismountSideDistance: 1.5
   dismountHeightOffset: 0.2
+--- !u!114 &6414114055222959942
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3684079983733973883}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73efee4df6e68c046b62a4bad3b86880, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PauseManager
+  pauseMenuPrefab: {fileID: 1042116388939591600, guid: 2f60c5f2602574c4c88232336d52c851, type: 3}
+  mainMenuSceneName: MainMenu
+  behavioursToPause: []

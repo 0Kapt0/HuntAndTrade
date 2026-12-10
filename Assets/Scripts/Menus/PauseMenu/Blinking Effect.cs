@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using TMPro;
 using System.Collections;
@@ -5,27 +6,34 @@ using System.Collections;
 public class NewMonoBehaviourScript : MonoBehaviour
 {
     private TMP_Text pausedTitle;
-    [SerializeField] private int _blinkingTime = 1; //Seconds
-    bool _isVisible = true;
+
+    [SerializeField] private float _blinkingTime = 1f;
+
+    private bool _isVisible = true;
 
     private void Awake()
     {
         pausedTitle = GetComponent<TMP_Text>();
     }
+
     private void OnEnable()
     {
         StartCoroutine(Blink());
     }
-    void Update()
+
+    private void OnDisable()
     {
-        if (_isVisible) pausedTitle.alpha = 1f;
-        else pausedTitle.alpha = 0f;
+        StopAllCoroutines();
     }
 
-    public IEnumerator Blink()
+    private IEnumerator Blink()
     {
-        yield return new WaitForSeconds(_blinkingTime);
-        _isVisible = !_isVisible;
-        StartCoroutine(Blink());
+        while (true)
+        {
+            _isVisible = !_isVisible;
+            pausedTitle.alpha = _isVisible ? 1f : 0f;
+
+            yield return new WaitForSecondsRealtime(_blinkingTime);
+        }
     }
 }

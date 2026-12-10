@@ -13,5 +13,6 @@ public class WindowDisplay : MonoBehaviour
     {
         Debug.Log("WindowDisplay: Hide");
         windowToDisplay.SetActive(false);
+        PauseManager.Instance.Resume();
     }
 }

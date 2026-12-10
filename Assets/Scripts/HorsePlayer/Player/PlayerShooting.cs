@@ -31,6 +31,7 @@ public class PlayerShooting : MonoBehaviour
     private float reloadRemaining;
     private float nextFireTime;
     private float currentFieldOfView;
+    private bool isWaitingForAttackRelease;
 
     public WeaponState State => state;
     public bool IsAiming => state == WeaponState.Drawn && controls.Player.Aim.IsPressed();
@@ -48,6 +49,7 @@ public class PlayerShooting : MonoBehaviour
     private void OnEnable()
     {
         controls.Player.Enable();
+        isWaitingForAttackRelease = true;
     }
 
     private void OnDisable()
@@ -62,6 +64,10 @@ public class PlayerShooting : MonoBehaviour
 
     private void Update()
     {
+        if (PauseManager.IsPaused)
+        {
+            return;
+        }
         HandleDrawInput();
         UpdateDrawTimer();
         UpdateReloadTimer();
@@ -157,7 +163,19 @@ public class PlayerShooting : MonoBehaviour
 
     private void HandleFireInput()
     {
+        if (PauseManager.IsPaused)
+        {
+            isWaitingForAttackRelease = true;
+            return;
+        }
+
         if (!controls.Player.Attack.IsPressed())
+        {
+            isWaitingForAttackRelease = false;
+            return;
+        }
+
+        if (isWaitingForAttackRelease)
         {
             return;
         }
@@ -169,11 +187,23 @@ public class PlayerShooting : MonoBehaviour
 
         if (!weaponAmmo.TryConsumeRound())
         {
-            StartReload();
+            HandleEmptyMagazine();
             return;
         }
 
         Fire();
+    }
+
+    private void HandleEmptyMagazine()
+    {
+        if (weaponAmmo.CanReload)
+        {
+            StartReload();
+            return;
+        }
+
+        nextFireTime = Time.time + weaponData.FireInterval;
+        PlaySound(weaponData.DryFireSound);
     }
 
     private void ReloadWeapon()

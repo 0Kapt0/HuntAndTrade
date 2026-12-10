@@ -632,6 +632,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd204dfc05271da49b3bc3040b031804, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HorseControl
+--- !u!114 &1769352496 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9033758739019917636, guid: 12a71512065260244a5b798141aa586e, type: 3}
+  m_PrefabInstance: {fileID: 317643119}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1936512ef44b074aa881218f1dee1cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoundManager
 --- !u!114 &1782321800 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7149725277047913885, guid: c715d8e7e7ff7b04088af2c5c9a507bf, type: 3}
@@ -651,6 +662,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1021699730487495313, guid: c715d8e7e7ff7b04088af2c5c9a507bf, type: 3}
+      propertyPath: m_RenderPostProcessing
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2137783436587236917, guid: c715d8e7e7ff7b04088af2c5c9a507bf, type: 3}
       propertyPath: _camera
       value: 
@@ -748,6 +763,30 @@ PrefabInstance:
       propertyPath: m_Name
       value: =__GameManager__=
       objectReference: {fileID: 0}
+    - target: {fileID: 6414114055222959942, guid: fccb252fd01f67647ba5ac0eb65cb08e, type: 3}
+      propertyPath: pauseMenu
+      value: 
+      objectReference: {fileID: 1042116388939591600, guid: 2f60c5f2602574c4c88232336d52c851, type: 3}
+    - target: {fileID: 6414114055222959942, guid: fccb252fd01f67647ba5ac0eb65cb08e, type: 3}
+      propertyPath: pauseMenuPrefab
+      value: 
+      objectReference: {fileID: 8836683749244920093, guid: 7f4d3837411555745a0c7b522890481d, type: 3}
+    - target: {fileID: 6414114055222959942, guid: fccb252fd01f67647ba5ac0eb65cb08e, type: 3}
+      propertyPath: behavioursToPause.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6414114055222959942, guid: fccb252fd01f67647ba5ac0eb65cb08e, type: 3}
+      propertyPath: 'behavioursToPause.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1769352496}
+    - target: {fileID: 6414114055222959942, guid: fccb252fd01f67647ba5ac0eb65cb08e, type: 3}
+      propertyPath: 'behavioursToPause.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1782321800}
+    - target: {fileID: 6414114055222959942, guid: fccb252fd01f67647ba5ac0eb65cb08e, type: 3}
+      propertyPath: 'behavioursToPause.Array.data[2]'
+      value: 
+      objectReference: {fileID: 1609798018}
     - target: {fileID: 7033694508384753275, guid: fccb252fd01f67647ba5ac0eb65cb08e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 85.74868
