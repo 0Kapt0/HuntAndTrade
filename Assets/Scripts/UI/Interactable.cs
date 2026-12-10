@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Interactable : MonoBehaviour
 {
-    public string actionText;
+    [SerializeField] private string actionText;
     
     public void ShowAction()
     {
