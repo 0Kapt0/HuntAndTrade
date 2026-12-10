@@ -651,6 +651,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2137783436587236917, guid: c715d8e7e7ff7b04088af2c5c9a507bf, type: 3}
+      propertyPath: _camera
+      value: 
+      objectReference: {fileID: 1250393483}
     - target: {fileID: 2319736326375405878, guid: c715d8e7e7ff7b04088af2c5c9a507bf, type: 3}
       propertyPath: playerCamera
       value: 
