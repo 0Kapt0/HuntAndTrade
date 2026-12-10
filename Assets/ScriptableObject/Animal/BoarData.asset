@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f61754269d864848bbae94a367b05f1, type: 3}
   m_Name: BoarData
   m_EditorClassIdentifier: Assembly-CSharp::AnimalData
-  animalName: 
-  animalType: 0
+  animalName: Boar
+  animalType: 7
   animalPrefab: {fileID: 0}
-  spawnBiomes: 
+  spawnBiomes: 02000000
   triggerDistance: 8
   reactionTime: 0.6
   runSpeed: 6

@@ -15,7 +15,7 @@ MonoBehaviour:
   animalName: Fox
   animalType: 6
   animalPrefab: {fileID: 0}
-  spawnBiomes: 
+  spawnBiomes: 00000000
   triggerDistance: 11
   reactionTime: 0.8
   runSpeed: 7
