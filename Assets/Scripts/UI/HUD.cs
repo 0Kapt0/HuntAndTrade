@@ -1,0 +1,319 @@
+using UnityEngine;
+using UnityEngine.UI;
+using TMPro;
+
+public class HUD : MonoBehaviour
+{
+    public static HUD Instance;
+
+    public enum CrosshairState
+    {
+        PlayerUnequipped,
+        PlayerEquipped,
+        Aiming
+    }
+
+    [Header("references")]
+    [SerializeField] private PlayerShooting playerShooting;
+    [SerializeField] private PlayerController playerController;
+    [SerializeField] private HorseController horseController;
+    [SerializeField] private QuestManager questManager;
+
+    [Header("weapon")]
+    [SerializeField] private TMP_Text weaponNameText;
+    [SerializeField] private TMP_Text ammoText;
+
+    [Header("status")]
+    [SerializeField] private GameObject playerStunnedIcon;
+    [SerializeField] private GameObject horseStunnedIcon;
+
+    [Header("crosshair")]
+    [SerializeField] private Image crosshairPlayer;
+    [SerializeField] private RawImage crosshairHorse;
+    [SerializeField] private RawImage crosshairFocus;
+
+    [Header("quests")]
+    [SerializeField] private TMP_Text questTitle1;
+    [SerializeField] private TMP_Text animal1;
+    [SerializeField] private TMP_Text questTitle2;
+    [SerializeField] private TMP_Text animal2;
+    [SerializeField] private TMP_Text daysLeft;
+
+    [Header("action")]
+    [SerializeField] private Image backgroundAction;
+    [SerializeField] private TMP_Text action;
+
+    [Header("stealth")]
+    [SerializeField] private RawImage eye;
+
+    private RuntimeQuestData observedQuest;
+    private int currentDay = 1;
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+    }
+
+    private void RefreshAmmo(int magazineAmmo, int reserveAmmo)
+    {
+        if (ammoText != null)
+        {
+            ammoText.text = magazineAmmo + " / " + reserveAmmo;
+        }
+    }
+
+    private void UpdateCrosshair()
+    {
+        if (playerShooting == null)
+            return;
+
+        if (playerShooting.IsAiming)
+        {
+            SetCrosshair(CrosshairState.Aiming);
+        }
+        else if (playerShooting.State != WeaponState.Holstered)
+        {
+            SetCrosshair(CrosshairState.PlayerEquipped);
+        }
+        else
+        {
+            SetCrosshair(CrosshairState.PlayerUnequipped);
+        }
+    }
+
+    private void RefreshWeaponState(WeaponState weaponState)
+    {
+        if (weaponNameText != null && playerShooting != null && playerShooting.Data != null)
+        {
+            weaponNameText.text = weaponState == WeaponState.Holstered ? "" : playerShooting.Data.DisplayName;
+        }
+
+        UpdateCrosshair();
+    }
+
+    private QuestSO GetQuestForDay(int day, int slotIndex)
+    {
+        int index = (day -1) * 2 + slotIndex;
+
+        if (index < 0 || index >= questManager.AllQuests.Count)
+            return null;
+
+        return questManager.AllQuests[index];
+    }
+
+    private string FormatQuestProgress(QuestSO questSO)
+    {
+        if (questManager.CurrentQuest != null && questManager.CurrentQuest.Definition == questSO)
+        {
+            var activeObj = questManager.CurrentQuest.Objectives[0];
+            return activeObj.Animal + ": " + activeObj.Current + "/" + activeObj.Required;
+        }
+
+        var baseObj = questSO.Objectives[0];
+
+        if (questManager.IsCompleted(questSO))
+            return baseObj.Animal + ": " + baseObj.Count + "/" + baseObj.Count;
+
+        return baseObj.Animal + ": 0 / " + baseObj.Count;
+    }
+
+    private void RefreshQuestUI()
+    {
+        QuestSO quest1 = GetQuestForDay(currentDay, 0);
+        QuestSO quest2 = GetQuestForDay(currentDay, 1);
+
+        string title1 = quest1 != null ? quest1.Title : "";
+        string progress1 = FormatQuestProgress(quest1);
+
+        string title2 = quest2 != null ? quest2.Title : "";
+        string progress2 = FormatQuestProgress(quest2);
+
+        SetQuests(title1, progress1, title2, progress2);
+    }
+
+    private void HandleObjectiveProgressed(RuntimeQuestData quest, RuntimeObjective objective)
+    {
+        RefreshQuestUI();
+    }
+
+    private void UnsubscribeObjectiveEvents()
+    {
+        if (observedQuest != null)
+        {
+            observedQuest.ObjectiveProgressed -= HandleObjectiveProgressed;
+            observedQuest = null;
+        }
+    }
+
+    private void HandleQuestChanged(RuntimeQuestData quest)
+    {
+        UnsubscribeObjectiveEvents();
+        observedQuest = quest;
+
+        if (observedQuest != null)
+        {
+            observedQuest.ObjectiveProgressed += HandleObjectiveProgressed;
+        }
+
+        RefreshQuestUI();
+    }
+
+    private void HandleQuestFinished(RuntimeQuestData quest)
+    {
+        if (observedQuest == quest)
+        {
+            UnsubscribeObjectiveEvents();
+        }
+
+        RefreshQuestUI();
+    }
+
+    private void OnEnable()
+    {
+        if (playerShooting != null)
+        {
+            playerShooting.StateChanged += RefreshWeaponState;
+
+            if (playerShooting.Ammo != null)
+            {
+                playerShooting.Ammo.AmmoChanged += RefreshAmmo;
+            }
+        }
+
+        if (questManager != null)
+        {
+            questManager.QuestStarted += HandleQuestChanged;
+            questManager.QuestCompleted += HandleQuestFinished;
+            questManager.QuestFailed += HandleQuestFinished;
+            questManager.QuestAbandoned += HandleQuestFinished;
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (playerShooting != null)
+        {
+            playerShooting.StateChanged -= RefreshWeaponState;
+
+            if (playerShooting.Ammo != null)
+            {
+                playerShooting.Ammo.AmmoChanged -= RefreshAmmo;
+            }
+        }
+
+        if (questManager != null)
+        {
+            questManager.QuestStarted -= HandleQuestChanged;
+            questManager.QuestCompleted -= HandleQuestFinished;
+            questManager.QuestFailed -= HandleQuestFinished;
+            questManager.QuestAbandoned -= HandleQuestFinished;
+        }
+
+        UnsubscribeObjectiveEvents();
+    }
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    private void Start()
+    {
+        SetAction("");
+        RefreshAll();
+    }
+
+    private void UpdateStatusIcon()
+    {
+        if (playerStunnedIcon != null && playerController != null)
+        {
+            playerStunnedIcon.SetActive(playerController.IsStunned);
+        }
+
+        if (horseStunnedIcon != null && horseController != null)
+        {
+            horseStunnedIcon.SetActive(horseController.IsStunned);
+        }
+    }
+
+    private void RefreshAll()
+    {
+        if (playerShooting != null)
+        {
+            RefreshWeaponState(playerShooting.State);
+
+            if (playerShooting.Ammo != null)
+            {
+                RefreshAmmo(playerShooting.Ammo.MagazineAmmo, playerShooting.Ammo.ReserveAmmo);
+            }
+        }
+
+        if (questManager != null)
+        {
+            HandleQuestChanged(questManager.CurrentQuest);
+        }
+        else
+        {
+            SetQuests("", "", "", "");
+        }
+
+        UpdateStatusIcon();
+    }
+
+    public void SetDay(int day, int totalDays)
+    {
+        currentDay = day;
+
+        if (daysLeft != null)
+            daysLeft.text = "Day " + currentDay + " / " + totalDays;
+
+        RefreshQuestUI();
+    }
+
+    public void SetQuests(string title1, string progress1, string title2, string progress2)
+    {
+        if (questTitle1 != null)
+            questTitle1.text = title1;
+
+        if (animal1 != null)
+            animal1.text = progress1;
+
+        if (questTitle2 != null)
+            questTitle2.text = title2;
+
+        if (animal2 != null)
+            animal2.text = progress2;
+    }
+
+    public void SetAction(string text)
+    {
+        bool hasAction = !string.IsNullOrWhiteSpace(text);
+
+        if (action != null)
+            action.text = hasAction ? text : "";
+
+        if (backgroundAction != null)
+            backgroundAction.gameObject.SetActive(hasAction);
+    }
+
+    public void SetCrosshair(CrosshairState state)
+    {
+        if (crosshairPlayer != null)
+            crosshairPlayer.gameObject.SetActive(state == CrosshairState.PlayerUnequipped);
+
+        if (crosshairHorse != null)
+            crosshairHorse.gameObject.SetActive(state == CrosshairState.PlayerEquipped);
+
+        if (crosshairFocus != null)
+            crosshairFocus.gameObject.SetActive(state == CrosshairState.Aiming);
+    }
+
+    // Update is called once per frame
+    private void Update()
+    {
+        UpdateCrosshair();
+        UpdateStatusIcon();
+    }
+}
