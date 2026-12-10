@@ -32,6 +32,37 @@ Transform:
   - {fileID: 2003664224856147079}
   m_Father: {fileID: 8263281457158439145}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &765496049484378283
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5542828565163128264}
+  m_Layer: 0
+  m_Name: SightPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5542828565163128264
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 765496049484378283}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.02, y: 0.68, z: 0.274}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2668022792011204988}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2597357556049896495
 GameObject:
   m_ObjectHideFlags: 0
@@ -66,6 +97,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5032675209255133541}
+  - {fileID: 5542828565163128264}
   m_Father: {fileID: 2003664224856147079}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &854796686253777606
@@ -244,10 +276,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 2597357556049896495}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bdac5f96e6287664e9db177040db417c, type: 3}
+  m_Script: {fileID: 11500000, guid: 54ebaea8c4d04904ebeb425831d496e5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RayCastDebug
-  _camera: {fileID: 5637041724173068544}
+  _camera: {fileID: 0}
   weaponRange: 9
 --- !u!1 &2922916691488904421
 GameObject:
@@ -293,8 +325,11 @@ GameObject:
   - component: {fileID: 6294978227652023378}
   - component: {fileID: 5112745604743050492}
   - component: {fileID: 5243875042500642591}
-  - component: {fileID: 298310803057939892}
   - component: {fileID: 7149725277047913885}
+  - component: {fileID: 298310803057939892}
+  - component: {fileID: 2319736326375405878}
+  - component: {fileID: 7500160003526035548}
+  - component: {fileID: 4203409947768989175}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -426,7 +461,7 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 112
   m_CollisionDetection: 0
---- !u!114 &298310803057939892
+--- !u!114 &7149725277047913885
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -435,9 +470,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 2938861613952409219}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6a719250ee670d4459d4432d0324097f, type: 3}
+  m_Script: {fileID: 11500000, guid: f3cd8552c8f42a645aa2dde4d12c57ee, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerShooting
   walkSpeed: 3
   lookSensitivity: 0.1
   maxPitchAngle: 80
@@ -491,32 +526,32 @@ MonoBehaviour:
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 0.25286865
-      value: 1.0047607
-      inSlope: 0.07023085
-      outSlope: 0.07023085
+      time: 0.25785828
+      value: 0.99760056
+      inSlope: -0.17823379
+      outSlope: -0.17823379
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
-      outWeight: 0.31543592
+      outWeight: 0.37382016
     - serializedVersion: 3
-      time: 0.46787587
-      value: 0.45475796
-      inSlope: -1.9595797
-      outSlope: -1.9595797
+      time: 0.4656026
+      value: 0.48998195
+      inSlope: -1.2453969
+      outSlope: -1.2453969
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
-      outWeight: 0.33333334
+      outWeight: 0.16622375
     - serializedVersion: 3
-      time: 0.67831206
-      value: 0.7181904
-      inSlope: 0.056493275
-      outSlope: 0.056493275
+      time: 0.73902434
+      value: 0.71135074
+      inSlope: 0.040319484
+      outSlope: 0.040319484
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
-      outWeight: 0.17818548
+      outWeight: 0.27844602
     - serializedVersion: 3
       time: 1
       value: 0
@@ -535,7 +570,7 @@ MonoBehaviour:
   recoilAmount: 75
   recoilSpeed: 6
   returnSpeed: 2
---- !u!114 &7149725277047913885
+--- !u!114 &298310803057939892
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -544,19 +579,106 @@ MonoBehaviour:
   m_GameObject: {fileID: 2938861613952409219}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0eb0cb367c24fd344b0f7ea6a5ff2c3c, type: 3}
+  m_Script: {fileID: 11500000, guid: d285e1ef911ab0743ae3b8ada50258fc, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerShooting
-  gunDamage: 1
-  fireRate: 0.25
-  weaponRange: 50
-  hitForce: 100
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  weaponData: {fileID: 11400000, guid: 185236b01f214544b9eb844de0ce5584, type: 2}
+  weaponAmmo: {fileID: 7500160003526035548}
   gunEnd: {fileID: 5032675209255133541}
   laserLine: {fileID: 4860748222254384366}
-  fpsCam: {fileID: 5637041724173068544}
-  gunAudio: {fileID: 0}
-  cameraHolder: {fileID: 8272331209632704122}
-  playerController: {fileID: 298310803057939892}
+  playerCamera: {fileID: 5637041724173068544}
+  playerController: {fileID: 7149725277047913885}
+--- !u!114 &2319736326375405878
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2938861613952409219}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d90edd6d186ec2479f1d2f633d13be7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponViewModel
+  playerShooting: {fileID: 298310803057939892}
+  playerCamera: {fileID: 5637041724173068544}
+  weaponModel: {fileID: 2668022792011204988}
+  sightPoint: {fileID: 5542828565163128264}
+  holsteredOffset: {x: 0, y: -0.6, z: 0}
+  aimExtraOffset: {x: 0, y: 0, z: 0}
+  aimTransitionDuration: 0.6
+  reloadOffset: {x: 0, y: -0.25, z: 0}
+  reloadRotation: {x: 35, y: 0, z: -15}
+  reloadCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.2
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.8
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &7500160003526035548
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2938861613952409219}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9324fcfea5055742959e54a7639e04c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponAmmo
+--- !u!114 &4203409947768989175
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2938861613952409219}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f958713b5a4f28e4889daeecb43871e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerFootsteps
+  playerController: {fileID: 7149725277047913885}
+  footstepSound: {fileID: 11400000, guid: 34c4436e2380e1f458f6e8683500a30a, type: 2}
+  stepDistance: 1.5
+  minimumSpeed: 0.1
 --- !u!1 &3398046511797883593
 GameObject:
   m_ObjectHideFlags: 0
@@ -720,7 +842,7 @@ Transform:
   m_GameObject: {fileID: 5304221234098343270}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0.52}
+  m_LocalPosition: {x: 0.378, y: -0.189, z: 0.682}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

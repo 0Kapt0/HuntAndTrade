@@ -41,12 +41,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 3684079983733973883}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 17319c27932c252449b0f552e7dfbc45, type: 3}
+  m_Script: {fileID: 11500000, guid: 6ba558da33a80d64699ff57414e91267, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MountController
   player: {fileID: 0}
   horse: {fileID: 0}
-  horseCameraObject: {fileID: 0}
+  saddlePoint: {fileID: 0}
   startMounted: 1
   mountDistance: 3
   dismountSideDistance: 1.5
