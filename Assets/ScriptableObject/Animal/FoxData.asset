@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AnimalData
   animalName: Fox
   animalType: 6
-  animalPrefab: {fileID: 0}
+  animalPrefab: {fileID: 4904971307289563652, guid: 6fe78c962756a80449b32356cda2360f, type: 3}
   spawnBiomes: 00000000
   triggerDistance: 11
   reactionTime: 0.8

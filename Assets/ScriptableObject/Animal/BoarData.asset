@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AnimalData
   animalName: Boar
   animalType: 7
-  animalPrefab: {fileID: 0}
+  animalPrefab: {fileID: 5835263067501941079, guid: e0af197c17d18314fa13484ea63b8e54, type: 3}
   spawnBiomes: 02000000
   triggerDistance: 8
   reactionTime: 0.6

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AnimalData
   animalName: 'Elk   '
   animalType: 8
-  animalPrefab: {fileID: 0}
+  animalPrefab: {fileID: 7326928075601540164, guid: 34897454e552a684792a287b177afa05, type: 3}
   spawnBiomes: 02000000
   triggerDistance: 12
   reactionTime: 1.4

@@ -14,12 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AnimalData
   animalName: Rabbit
   animalType: 0
-  animalPrefab: {fileID: 0}
+  animalPrefab: {fileID: 8627528160679030843, guid: 7afd3f860f2adc04f8a930a4ddc67e48, type: 3}
   spawnBiomes: 00000000
   triggerDistance: 10
   reactionTime: 0.75
   runSpeed: 4
   runDistance: 7
+  turnDistance: 0
   closeTriggerDistance: 0
   closeReactionTime: 0
   stunDuration: 0
