@@ -196,7 +196,7 @@ GameObject:
   - component: {fileID: 6546253103594655843}
   - component: {fileID: 6664877009116415438}
   - component: {fileID: 743101503301931631}
-  - component: {fileID: 8163561835960888715}
+  - component: {fileID: 4896017990178784316}
   m_Layer: 6
   m_Name: Trail_Scrub
   m_TagString: Path
@@ -921,8 +921,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SplineFollowTerrain
   index: 1
   debug: 0
-  offsetY: 0.3
---- !u!65 &8163561835960888715
+  offsetY: 0.02
+--- !u!65 &4896017990178784316
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -935,7 +935,7 @@ BoxCollider:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
@@ -1446,7 +1446,7 @@ GameObject:
   - component: {fileID: 7086863987191038795}
   - component: {fileID: 7603079046277686194}
   - component: {fileID: 2018568032582672773}
-  - component: {fileID: 4352827276823965395}
+  - component: {fileID: 109067419122935784}
   m_Layer: 6
   m_Name: TrailMeadow
   m_TagString: Path
@@ -2111,8 +2111,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SplineFollowTerrain
   index: 0
   debug: 0
-  offsetY: 0.05
---- !u!65 &4352827276823965395
+  offsetY: 0.02
+--- !u!65 &109067419122935784
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2125,7 +2125,7 @@ BoxCollider:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
@@ -2456,7 +2456,7 @@ GameObject:
   - component: {fileID: 7986592738279251570}
   - component: {fileID: 3989790537992435888}
   - component: {fileID: 6304450820759972733}
-  - component: {fileID: 4052763053767995620}
+  - component: {fileID: 7277726037417430357}
   m_Layer: 6
   m_Name: TrailPineForest
   m_TagString: Path
@@ -3301,8 +3301,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SplineFollowTerrain
   index: 2
   debug: 0
-  offsetY: 0.3
---- !u!65 &4052763053767995620
+  offsetY: 0.02
+--- !u!65 &7277726037417430357
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -3315,7 +3315,7 @@ BoxCollider:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
