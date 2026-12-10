@@ -560,6 +560,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7428021942093899989, guid: 9c0f96b4eec641c40bbf37fae54209cf, type: 3}
+      propertyPath: _blinkingTime
+      value: 0.5
+      objectReference: {fileID: 0}
     - target: {fileID: 8100954918070954851, guid: 9c0f96b4eec641c40bbf37fae54209cf, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
