@@ -328,6 +328,7 @@ GameObject:
   - component: {fileID: 2319736326375405878}
   - component: {fileID: 7500160003526035548}
   - component: {fileID: 4203409947768989175}
+  - component: {fileID: 2526637100671636788}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -623,6 +624,19 @@ MonoBehaviour:
   footstepSound: {fileID: 11400000, guid: 34c4436e2380e1f458f6e8683500a30a, type: 2}
   stepDistance: 1.5
   minimumSpeed: 0.1
+--- !u!114 &2526637100671636788
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2938861613952409219}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8cd079535c66d444285c085774f3b43f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::QuantumTek.QuantumTravel.QT_MapObject
+  Data: {fileID: 0}
 --- !u!1 &3398046511797883593
 GameObject:
   m_ObjectHideFlags: 0

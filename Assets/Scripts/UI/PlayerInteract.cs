@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -7,6 +8,8 @@ public class PlayerInteract : MonoBehaviour
     [SerializeField] private Camera raycastCamera;
     [SerializeField] private float interactDistance = 3f;
     [SerializeField] private LayerMask interactableMask = ~0;
+
+    [SerializeField] private MountController mountController;
 
     private Interactable currentInteractable;
 
@@ -41,7 +44,7 @@ public class PlayerInteract : MonoBehaviour
         Ray ray = new Ray(raycastCamera.transform.position, raycastCamera.transform.forward);
         Interactable hitInteractable = null;
 
-        if (Physics.Raycast(ray, out RaycastHit hit, interactDistance, interactableMask, QueryTriggerInteraction.Ignore))
+        if (Physics.Raycast(ray, out RaycastHit hit, interactDistance, interactableMask, QueryTriggerInteraction.Collide))
             hitInteractable = hit.collider.GetComponentInParent<Interactable>();
 
         if (hitInteractable == currentInteractable)
@@ -59,6 +62,11 @@ public class PlayerInteract : MonoBehaviour
     // Update is called once per frame
     private void Update()
     {
+        if (mountController.isMounted)
+        {
+            ClearCurrentInteractable();
+            return;
+        }
         CheckInteractable();
     }
 }

@@ -15,7 +15,7 @@ public class MountController : MonoBehaviour
 
     private Controls controls;
     private Rigidbody playerBody;
-    private bool isMounted;
+    public bool isMounted;
 
     private void Awake()
     {
