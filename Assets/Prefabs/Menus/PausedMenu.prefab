@@ -936,7 +936,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76204405567950d459062ac45e444bdb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SettingsDisplay
-  settingsMenu: {fileID: 5657175919705895255}
+  windowToDisplay: {fileID: 5657175919705895255}
 --- !u!1 &4334384985746065478 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 374536751566448522, guid: 2f60c5f2602574c4c88232336d52c851, type: 3}
@@ -1046,7 +1046,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76204405567950d459062ac45e444bdb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SettingsDisplay
-  settingsMenu: {fileID: 2352906676736941296}
+  windowToDisplay: {fileID: 2352906676736941296}
 --- !u!114 &5142111015091704278 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 9099586438696418842, guid: 2f60c5f2602574c4c88232336d52c851, type: 3}
@@ -1185,7 +1185,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76204405567950d459062ac45e444bdb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SettingsDisplay
-  settingsMenu: {fileID: 2352906676736941296}
+  windowToDisplay: {fileID: 2352906676736941296}
 --- !u!1 &8554302226084587282 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5738350720101828830, guid: 2f60c5f2602574c4c88232336d52c851, type: 3}
@@ -1442,6 +1442,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Controls
       objectReference: {fileID: 0}
+    - target: {fileID: 4470383914061043469, guid: 54dd5a54fc192dd428766404b0b4091e, type: 3}
+      propertyPath: windowToDisplay
+      value: 
+      objectReference: {fileID: 5657175919705895255}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
