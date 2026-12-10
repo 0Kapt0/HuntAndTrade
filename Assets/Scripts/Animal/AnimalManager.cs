@@ -13,7 +13,8 @@ public class AnimalManager : MonoBehaviour
     [SerializeField] private QuestManager questManager;
     [SerializeField] private List<AnimalData> animalsDataList;
     [SerializeField] private List<Biomes> biomeList;
-
+    [SerializeField] private Transform player;
+    
     private readonly Dictionary<HuntedAnimal, AnimalData> animalsByType = new Dictionary<HuntedAnimal, AnimalData>();
     private readonly List<Transform> candidatePoints = new List<Transform>();
 

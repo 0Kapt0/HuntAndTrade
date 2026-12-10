@@ -2,10 +2,26 @@ using UnityEngine;
 
 public class Badger : AnimalBase
 {
-    public Transform rocks;             // marker placed at the rocks
-    public float bluffDistance = 1f;    // how far it steps toward you
+    public Transform rocks;
+    public Transform roamCenter;
+    public float bluffDistance = 1f;
     private bool bluffDone;
 
+    protected override void Start()
+    {
+        base.Start();
+
+        if (rocks == null) rocks = FindMarker("BadgerRocks");
+        if (roamCenter == null) roamCenter = FindMarker("BadgerRoamCenter");
+    }
+
+    protected override Vector3 GetRoamCenter()
+    {
+        return roamCenter != null ? roamCenter.position : base.GetRoamCenter();
+    }
+
+    
+    
     protected override void Flee()
     {
         // PHASE 1: the bluff, a short step toward the player
