@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f61754269d864848bbae94a367b05f1, type: 3}
+  m_Name: BadgerData
+  m_EditorClassIdentifier: Assembly-CSharp::AnimalData
+  animalName: Badger
+  animalType: 4
+  animalPrefab: {fileID: 1634054603263239349, guid: 8cb29876e1ad9df448f4a9e5e0393ece, type: 3}
+  spawnBiomes: 01000000
+  triggerDistance: 6
+  reactionTime: 0.9
+  runSpeed: 3
+  runDistance: 50
+  turnDistance: 0
+  closeTriggerDistance: 0
+  closeReactionTime: 0
+  stunDuration: 0
