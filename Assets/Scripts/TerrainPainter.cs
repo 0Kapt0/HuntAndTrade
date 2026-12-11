@@ -9,6 +9,8 @@ public class TerrainPainter : MonoBehaviour
     {
         public BiomeGenerator biomeGenerator;
         public int grassLayerIndex;
+
+        public int groundLayerIndex;
         public float transitionDistance = 10f;
     }
 
@@ -16,6 +18,7 @@ public class TerrainPainter : MonoBehaviour
 
     [SerializeField] private BiomeZone[] biomeZones;
     [SerializeField] private int freeGrassLayerIndex = 0;
+    [SerializeField] private int freeGroundLayerIndex = 0;
     [SerializeField] private int grassDensity = 8;
 
     private void Awake()
@@ -25,20 +28,20 @@ public class TerrainPainter : MonoBehaviour
 
     float GetPointWeight(Vector3 point, BiomeZone zone)
     {
-        // Récupération des dimensions du biome
+        // Rï¿½cupï¿½ration des dimensions du biome
         Bounds bounds = zone.biomeGenerator.BiomeBounds;
 
         // Distance par rapport au centre du biome
         float distanceX = Mathf.Abs(point.x - bounds.center.x);
         float distanceZ = Mathf.Abs(point.z - bounds.center.z);
 
-        // Distance à l'extérieur des limites du biome
+        // Distance ï¿½ l'extï¿½rieur des limites du biome
         float outsideX = Mathf.Max(0f, distanceX - bounds.extents.x);
         float outsideZ = Mathf.Max(0f, distanceZ - bounds.extents.z);
 
         float outsideDistance = new Vector2(outsideX, outsideZ).magnitude;
 
-        // À l'intérieur du biome
+        // ï¿½ l'intï¿½rieur du biome
         if (outsideDistance <= 0f)
             return 1f;
 
@@ -84,6 +87,10 @@ public class TerrainPainter : MonoBehaviour
     [ContextMenu("Paint Grass")]
     void PaintGrass()
     {
+        if (terrain == null)
+        {
+            terrain = GetComponent<Terrain>();
+        }
         Physics.SyncTransforms();
 
         TerrainData data = terrain.terrainData;
@@ -136,26 +143,83 @@ public class TerrainPainter : MonoBehaviour
         data.SetDetailLayer(0, 0, freeGrassLayerIndex, freeGrassMap);
     }
 
-    [ContextMenu("Clear Grass")]
-    void ClearGrass()
+    [ContextMenu("Paint Ground")]
+    void PaintGround()
+    {
+        if (terrain == null)
+        {
+            terrain = GetComponent<Terrain>();
+        }
+        TerrainData data = terrain.terrainData;
+        int res = data.alphamapResolution;
+        int layers = data.alphamapLayers;
+
+        float[,,] map = new float[res, res, layers];
+
+        for (int z = 0; z < res; z++)
+        {
+            for (int x = 0; x < res; x++)
+            {
+                Vector3 point = CellToWorldPoint(x, z, res);
+                float total = 0f;
+
+                foreach (BiomeZone zone in biomeZones)
+                {
+                    float weight = GetPointWeight(point, zone);
+                    map[z, x, zone.groundLayerIndex] += weight;
+                    total += weight;
+                }
+
+                map[z, x, freeGroundLayerIndex] += Mathf.Clamp01(1f - total);
+
+                float sum = 0f;
+                for (int l = 0; l < layers; l++)
+                {
+                    sum += map[z, x, l];
+                }
+
+                if (sum > 0f)
+                {
+                    for (int l = 0; l < layers; l++)
+                    {
+                        map[z, x, l] /= sum;
+                    }
+                }
+            }
+        }
+
+        data.SetAlphamaps(0, 0, map);
+    }
+
+    [ContextMenu("Clear All")]
+    void ClearAll()
     {
         TerrainData data = terrain.terrainData;
-        int res = data.detailResolution;
 
-        for (int i = 0; i < data.detailPrototypes.Length; i++)
+        int res = data.detailResolution;
+        int layers = data.detailPrototypes.Length;
+
+        for (int l = 0; l < layers; l++)
         {
             int[,] emptyMap = new int[res, res];
-            data.SetDetailLayer(0, 0, i, emptyMap);
+            data.SetDetailLayer(0, 0, l, emptyMap);
         }
+
+        res = data.alphamapResolution;
+        layers = data.alphamapLayers;
+
+        float[,,] emptyAlphamap = new float[res, res, layers];
+        data.SetAlphamaps(0, 0, emptyAlphamap);
     }
 
     private void Start()
     {
+        PaintGround();
         PaintGrass();
     }
 
     private void OnApplicationQuit()
     {
-        ClearGrass();
+        ClearAll();
     }
 }

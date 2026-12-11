@@ -1424,14 +1424,8 @@ MonoBehaviour:
   - biomeGenerator: {fileID: 1526070250104340092}
     grassLayerIndex: 1
     transitionDistance: 20
-  - biomeGenerator: {fileID: 4485122071883275479}
-    grassLayerIndex: 2
-    transitionDistance: 20
-  - biomeGenerator: {fileID: 1900263144947147631}
-    grassLayerIndex: 3
-    transitionDistance: 20
   freeGrassLayerIndex: 0
-  grassDensity: 600
+  grassDensity: 1500
 --- !u!1 &7091518105641524000
 GameObject:
   m_ObjectHideFlags: 0
@@ -2213,6 +2207,7 @@ MonoBehaviour:
   seed: 1234
   randomSeed: 1
   biome: {fileID: 11400000, guid: 7bc6bde9eccb4304cbc130fb9d334641, type: 2}
+  maxAttempts: 10
 --- !u!1 &7974913527996294133
 GameObject:
   m_ObjectHideFlags: 0
@@ -2261,6 +2256,7 @@ MonoBehaviour:
   seed: 1234
   randomSeed: 1
   biome: {fileID: 11400000, guid: 551ddad4456f7af45b98e528920840ef, type: 2}
+  maxAttempts: 10
 --- !u!1 &8401727936655444745
 GameObject:
   m_ObjectHideFlags: 0
@@ -3371,6 +3367,7 @@ MonoBehaviour:
   seed: 1234
   randomSeed: 1
   biome: {fileID: 11400000, guid: ab189deee49e2e64c920b9565627eb94, type: 2}
+  maxAttempts: 10
 --- !u!1001 &2213897001304533269
 PrefabInstance:
   m_ObjectHideFlags: 0

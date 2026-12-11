@@ -1,5 +1,7 @@
 using UnityEngine;
 
+using System.Collections.Generic;
+
 [DefaultExecutionOrder(300)]
 public class BiomeGenerator : MonoBehaviour
 {
@@ -7,11 +9,15 @@ public class BiomeGenerator : MonoBehaviour
     [SerializeField] private bool randomSeed = false;
     [SerializeField] private BiomeConfig biome; // le biome que tu vas créer dans le projet
 
+    [SerializeField] private int maxAttempts = 10;
     private Vector2 generationRadius = Vector2.zero;
     private MeshRenderer meshRenderer;
 
     public Bounds BiomeBounds => meshRenderer.bounds;
     private float surface = 0;
+
+    private List<Vector3> placedPositions = new List<Vector3>();
+    private List<float> placedRadii = new List<float>();
 
     private void Awake()
     {
@@ -29,6 +35,20 @@ public class BiomeGenerator : MonoBehaviour
         Generation();
     }
 
+        bool IsFree(Vector3 position, float radius)
+    {
+        for (int i = 0; i < placedPositions.Count; i++)
+        {
+            float distance = Vector3.Distance(position, placedPositions[i]);
+
+            if (distance < radius + placedRadii[i])
+            {
+                return false;
+            }
+        }
+        return true;
+    }
+
     [ContextMenu("Generate All")]
     public void Generation()
     {
@@ -37,6 +57,10 @@ public class BiomeGenerator : MonoBehaviour
         Random.InitState(seed);
 
         Clear();
+
+        placedPositions.Clear();
+        
+        placedRadii.Clear();
 
         for (int i = 0; i < biome.elements.Length; i++) 
         {
@@ -57,35 +81,49 @@ public class BiomeGenerator : MonoBehaviour
             {
                 GameObject element = biome.elements[j].elementGenerated[i];
 
-                Vector3 biomeCenter = meshRenderer.bounds.center;
+                float radius = biome.elements[j].radius;
+               
 
-                float randomX = Random.Range(
-                    biomeCenter.x - generationRadius.x,
-                    biomeCenter.x + generationRadius.x
-                );
+                bool placed = false;
 
-                float randomZ = Random.Range(
-                    biomeCenter.z - generationRadius.y,
-                    biomeCenter.z + generationRadius.y
-                );
-
-                // On place temporairement l'élément en hauteur
-                element.transform.position = new Vector3(randomX, 100f, randomZ);
-
-                // On lance le Raycast vers le bas
-                if (Physics.Raycast(element.transform.position, Vector3.down, out RaycastHit hit, 200f))
+                for (int attempt = 0; attempt < maxAttempts; attempt++)
                 {
-                    if (!hit.collider.CompareTag("Path"))
+                    Vector3 biomeCenter = meshRenderer.bounds.center;
+
+                    float randomX = Random.Range(biomeCenter.x - generationRadius.x, biomeCenter.x + generationRadius.x);
+                    float randomZ = Random.Range(biomeCenter.z - generationRadius.y, biomeCenter.z + generationRadius.y);
+
+                    Vector3 rayStart = new Vector3(randomX, 100f, randomZ);
+
+                    if (!Physics.Raycast(rayStart, Vector3.down, out RaycastHit hit, 200f))
                     {
-                        // Position autorisée après vérification
-                        element.transform.position = new Vector3(randomX, hit.point.y, randomZ);
-                        element.transform.rotation = Quaternion.FromToRotation(Vector3.up, hit.normal);
+                        continue;
                     }
-                    else
+
+                    if (hit.collider.GetComponent<Terrain>() == null)
                     {
-                        Debug.Log(element);
-                        Destroy(element);
+                        continue;
                     }
+
+                    Vector3 position = hit.point;
+
+                    if (!IsFree(position, radius))
+                    {
+                        continue;
+                    }
+
+                    element.transform.position = position;
+                    element.transform.rotation = Quaternion.FromToRotation(Vector3.up, hit.normal);
+
+                    placedPositions.Add(position);
+                    placedRadii.Add(radius);
+                    placed = true;
+                    break;
+                }
+
+                if (!placed)
+                {
+                    Destroy(element);
                 }
             }
         }
