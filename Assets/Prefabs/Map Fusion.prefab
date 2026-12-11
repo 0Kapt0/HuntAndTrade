@@ -921,7 +921,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SplineFollowTerrain
   index: 1
   debug: 0
-  offsetY: 0.02
+  offsetY: 0.25
 --- !u!65 &4896017990178784316
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -970,7 +970,7 @@ Transform:
   m_GameObject: {fileID: 4309187282510468092}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0, y: 0.01, z: 61.9}
+  m_LocalPosition: {x: -0, y: 0.01, z: 57.1}
   m_LocalScale: {x: 200, y: 0.0005, z: 250}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1060,7 +1060,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 150, y: 0.0005, z: 200}
+  m_LocalScale: {x: 100, y: 0.0005, z: 150}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5265144476298154395}
@@ -1182,13 +1182,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5787588704903723826}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 41.3, y: -16.6, z: 72.2}
+  m_LocalRotation: {x: -0, y: 0.04627928, z: -0, w: 0.9989286}
+  m_LocalPosition: {x: 41.300003, y: -16.6, z: 72.2}
   m_LocalScale: {x: 120, y: 0.0005, z: 300}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1140211971243161670}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 5.305, z: 0}
 --- !u!33 &9115236092225332984
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -1423,15 +1423,15 @@ MonoBehaviour:
   biomeZones:
   - biomeGenerator: {fileID: 1526070250104340092}
     grassLayerIndex: 1
-    transitionDistance: 30
+    transitionDistance: 20
   - biomeGenerator: {fileID: 4485122071883275479}
     grassLayerIndex: 2
-    transitionDistance: 30
+    transitionDistance: 20
   - biomeGenerator: {fileID: 1900263144947147631}
     grassLayerIndex: 3
-    transitionDistance: 30
+    transitionDistance: 20
   freeGrassLayerIndex: 0
-  grassDensity: 800
+  grassDensity: 600
 --- !u!1 &7091518105641524000
 GameObject:
   m_ObjectHideFlags: 0
@@ -2111,7 +2111,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SplineFollowTerrain
   index: 0
   debug: 0
-  offsetY: 0.02
+  offsetY: 0.25
 --- !u!65 &109067419122935784
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2238,14 +2238,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7974913527996294133}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -144.7, y: -7.4, z: 139.2}
+  m_LocalRotation: {x: -0, y: -0.20439294, z: -0, w: 0.978889}
+  m_LocalPosition: {x: -137.6, y: -7.4, z: 132.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1370572842282319307}
   m_Father: {fileID: 7231186216767504399}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -23.588, z: 0}
 --- !u!114 &4485122071883275479
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3301,7 +3301,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SplineFollowTerrain
   index: 2
   debug: 0
-  offsetY: 0.02
+  offsetY: 0.25
 --- !u!65 &7277726037417430357
 BoxCollider:
   m_ObjectHideFlags: 0
