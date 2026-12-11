@@ -8,7 +8,7 @@ public class SoundManager : MonoBehaviour
     [SerializeField] private int poolSize = 16;
 
     [Header("Volume")]
-    [SerializeField, Range(0f, 1f)] private float masterVolume = 1f;
+    [SerializeField, Range(0f, 1f)] public static float masterVolume = 0.5f;
 
     private AudioSource[] audioSources;
     private int nextSourceIndex;
