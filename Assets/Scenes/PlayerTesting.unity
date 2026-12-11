@@ -137,11 +137,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3239252782486549639, guid: ec980e97827f9184bab9be1fc53a9ed2, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0
+      value: 1.17
       objectReference: {fileID: 0}
     - target: {fileID: 3239252782486549639, guid: ec980e97827f9184bab9be1fc53a9ed2, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 66.59658
+      value: 70.41
       objectReference: {fileID: 0}
     - target: {fileID: 3239252782486549639, guid: ec980e97827f9184bab9be1fc53a9ed2, type: 3}
       propertyPath: m_LocalRotation.w
@@ -842,7 +842,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6a719250ee670d4459d4432d0324097f, type: 3}
+  m_Script: {fileID: 11500000, guid: f3cd8552c8f42a645aa2dde4d12c57ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
 --- !u!1001 &1606164344
@@ -937,7 +937,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 09880e45063d4da43affca3df47ece0b, type: 3}
+  m_Script: {fileID: 11500000, guid: dd204dfc05271da49b3bc3040b031804, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HorseControl
 --- !u!1001 &1851657267
