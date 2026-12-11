@@ -174,7 +174,7 @@ public class AnimalBase : MonoBehaviour
     
     protected virtual bool CheckTrigger()
     {
-        if (DistanceToPlayer() <= animalData.triggerDistance)
+        if (DistanceToPlayer() <= animalData.StandingtriggerDistance)
         {
             reactionDelay = animalData.reactionTime;
             return true;
