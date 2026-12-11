@@ -1168,6 +1168,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ClosePausedMenu
   windowToClose: {fileID: 8563379021001868675}
+  doResume: 1
 --- !u!1 &7904750211667876371 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6099874393917519327, guid: 2f60c5f2602574c4c88232336d52c851, type: 3}
