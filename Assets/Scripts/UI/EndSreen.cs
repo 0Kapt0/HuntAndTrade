@@ -73,8 +73,8 @@ public class EndScreen : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
-    //public void BackToMenu()
-    //{
-    //    SceneManager.LoadScene("");
-    //}
+    public void BackToMenu()
+    {
+        SceneManager.LoadScene("MainMenu");
+    }
 }

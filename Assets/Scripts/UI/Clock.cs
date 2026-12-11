@@ -11,7 +11,7 @@ public class Clock : MonoBehaviour
     [SerializeField] private TMP_Text timeText;
 
     [Header("cycle")]
-    [SerializeField] private float dayDuration = 60f;
+    [SerializeField] private float dayDuration = 600f;
     [SerializeField] private bool isRunning = true;
     [SerializeField] private float startHour = 6f;
     [SerializeField] private float endHour = 22f;

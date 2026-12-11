@@ -9,7 +9,7 @@ public class PlayerInteract : MonoBehaviour
     [SerializeField] private float interactDistance = 3f;
     [SerializeField] private LayerMask interactableMask = ~0;
 
-    [SerializeField] private MountController mountController;
+    [SerializeField] private PlayerController playerController;
 
     private Interactable currentInteractable;
 
@@ -62,7 +62,7 @@ public class PlayerInteract : MonoBehaviour
     // Update is called once per frame
     private void Update()
     {
-        if (mountController.isMounted)
+        if (playerController != null && playerController.IsMounted)
         {
             ClearCurrentInteractable();
             return;

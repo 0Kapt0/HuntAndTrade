@@ -43,9 +43,6 @@ public class HUD : MonoBehaviour
     [SerializeField] private Image backgroundAction;
     [SerializeField] private TMP_Text action;
 
-    [Header("stealth")]
-    [SerializeField] private RawImage eye;
-
     private RuntimeQuestData observedQuest;
     private int currentDay = 1;
 
