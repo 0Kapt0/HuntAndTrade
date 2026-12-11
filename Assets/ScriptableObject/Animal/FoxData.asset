@@ -21,6 +21,10 @@ MonoBehaviour:
   runSpeed: 7
   runDistance: 4
   turnDistance: 4
+  roamRadius: 0
+  walkSpeed: 0
+  roamPauseTime: 0
   closeTriggerDistance: 0
   closeReactionTime: 0
   stunDuration: 0
+  isLarge: 1
