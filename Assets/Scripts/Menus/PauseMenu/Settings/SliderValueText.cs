@@ -11,11 +11,11 @@ public class SliderValueText : MonoBehaviour
 
     void Awake()
     {
-        if (valueText == null) valueText = GetComponent<TMP_Text>();
+        if (valueText == null) valueText = GetComponentInChildren<TMP_Text>();
         sliderValueF = sliderValue.value;
     }
 
-    void Update()
+    public void UpdateValue()
     {
         sliderValueF = sliderValue.value;
         valueTextString = (int)sliderValueF + "%";
