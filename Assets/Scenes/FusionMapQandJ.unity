@@ -135,13 +135,53 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 4099364227819593185, guid: 24cf6e3fb22ad8948a28f1bddd8e2022, type: 3}
+      propertyPath: m_TagString
+      value: Outpost
+      objectReference: {fileID: 0}
+    - target: {fileID: 5060002972470899443, guid: 24cf6e3fb22ad8948a28f1bddd8e2022, type: 3}
+      propertyPath: terrainGenerator
+      value: 
+      objectReference: {fileID: 849777893}
+    - target: {fileID: 5060002972470899443, guid: 24cf6e3fb22ad8948a28f1bddd8e2022, type: 3}
+      propertyPath: biomeZones.Array.data[1].biome
+      value: 
+      objectReference: {fileID: 11400000, guid: 551ddad4456f7af45b98e528920840ef, type: 2}
+    - target: {fileID: 5060002972470899443, guid: 24cf6e3fb22ad8948a28f1bddd8e2022, type: 3}
+      propertyPath: biomeZones.Array.data[0].grassLayerIndex
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5060002972470899443, guid: 24cf6e3fb22ad8948a28f1bddd8e2022, type: 3}
+      propertyPath: biomeZones.Array.data[1].grassLayerIndex
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5060002972470899443, guid: 24cf6e3fb22ad8948a28f1bddd8e2022, type: 3}
+      propertyPath: biomeZones.Array.data[2].grassLayerIndex
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5216364179225453636, guid: 24cf6e3fb22ad8948a28f1bddd8e2022, type: 3}
+      propertyPath: m_TagString
+      value: Outpost
+      objectReference: {fileID: 0}
     - target: {fileID: 5744846660364923642, guid: 24cf6e3fb22ad8948a28f1bddd8e2022, type: 3}
       propertyPath: m_Name
       value: Map Fusion
       objectReference: {fileID: 0}
+    - target: {fileID: 6341435418076293060, guid: 24cf6e3fb22ad8948a28f1bddd8e2022, type: 3}
+      propertyPath: m_TagString
+      value: Outpost
+      objectReference: {fileID: 0}
+    - target: {fileID: 6535602808128406775, guid: 24cf6e3fb22ad8948a28f1bddd8e2022, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6878227185648015213, guid: 24cf6e3fb22ad8948a28f1bddd8e2022, type: 3}
       propertyPath: m_Mesh
       value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7424114893729400767, guid: 24cf6e3fb22ad8948a28f1bddd8e2022, type: 3}
+      propertyPath: m_TagString
+      value: Outpost
       objectReference: {fileID: 0}
     - target: {fileID: 7724273205642688616, guid: 24cf6e3fb22ad8948a28f1bddd8e2022, type: 3}
       propertyPath: m_LocalPosition.x
@@ -191,6 +231,17 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 24cf6e3fb22ad8948a28f1bddd8e2022, type: 3}
+--- !u!114 &849777893 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2581479683754273392, guid: 24cf6e3fb22ad8948a28f1bddd8e2022, type: 3}
+  m_PrefabInstance: {fileID: 615670044}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 713b492ad4b371745a3aabc4c7b3a85e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TerrainGeneratorScript
 --- !u!1 &899196730
 GameObject:
   m_ObjectHideFlags: 0
@@ -277,8 +328,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 899196730}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.15764031, y: 0.4748622, z: -0.08689652, w: 0.8614548}
-  m_LocalPosition: {x: 176.55255, y: -21.269815, z: 142.54034}
+  m_LocalRotation: {x: 0.12292342, y: 0.34485823, z: -0.045608975, w: 0.92945284}
+  m_LocalPosition: {x: -110.528625, y: 75.9191, z: -106.06549}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

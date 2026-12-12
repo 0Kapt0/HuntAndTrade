@@ -10,6 +10,8 @@ public class OctaveSettings
 public class TerrainGeneratorScript : MonoBehaviour
 {
     [Header("Terrain")]
+    public Terrain terrain { get; private set; }
+    [HideInInspector] public TerrainCollider terrainCollider;
     public int depth = 512;
     public int width = 512;
     public int height = 40;
@@ -42,7 +44,8 @@ public class TerrainGeneratorScript : MonoBehaviour
 
     private void Start()
     {
-        Terrain terrain = GetComponent<Terrain>();
+        terrainCollider = GetComponent<TerrainCollider>();
+        terrain = GetComponent<Terrain>();
         terrain.terrainData = GenerateTerrain(terrain.terrainData);
     }
 
@@ -70,6 +73,7 @@ public class TerrainGeneratorScript : MonoBehaviour
 
         return heights;
     }
+
     float CalculateHeight(int x, int z)
     {
         float total = 0f;
@@ -78,8 +82,8 @@ public class TerrainGeneratorScript : MonoBehaviour
         // Calcul des différentes octaves
         for (int i = 0; i < octaves.Length; i++)
         {
-            float xCoord = (float)x / width * scaleNoise * octaves[i].frequency + offsetX;
-            float zCoord = (float)z / depth * scaleNoise * octaves[i].frequency + offsetY;
+            float xCoord = (float)x / width * scaleNoise * octaves[i].frequency;
+            float zCoord = (float)z / depth * scaleNoise * octaves[i].frequency;
 
             float noise = Mathf.PerlinNoise(xCoord, zCoord);
 

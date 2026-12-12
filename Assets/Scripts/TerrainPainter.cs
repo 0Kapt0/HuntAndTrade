@@ -1,4 +1,5 @@
 
+using Unity.VisualScripting;
 using UnityEngine;
 
 [DefaultExecutionOrder(400)]
@@ -7,150 +8,117 @@ public class TerrainPainter : MonoBehaviour
     [System.Serializable]
     public class BiomeZone
     {
-        public BiomeGenerator biomeGenerator;
+        public BiomeConfig biome;
         public int grassLayerIndex;
-        public float transitionDistance = 10f;
     }
 
-    private Terrain terrain;
-
+    [Header("Biome")]
+    [SerializeField] private BiomeGenerator biomeGenerator;
     [SerializeField] private BiomeZone[] biomeZones;
-    [SerializeField] private int freeGrassLayerIndex = 0;
+
+    [Header("Grass")]
     [SerializeField] private int grassDensity = 8;
 
-    private void Awake()
+    public TerrainGeneratorScript terrainGenerator;
+    private int terrainResolution = 0;
+    private TerrainData terrainData;
+
+    // Transforme les coordonnées d'une cellule de la grille du Terrain en coordonnées monde (position au centre de la cellule).
+    private Vector3 CellToWorldPoint(int x, int z, int resolution)
     {
-        terrain = GetComponent<Terrain>();
+        Vector3 size = terrainData.size;
+
+        float worldX = terrainGenerator.terrain.transform.position.x + ((x + 0.5f) / resolution) * size.x;
+
+        float worldZ = terrainGenerator.terrain.transform.position.z + ((z + 0.5f) / resolution) * size.z;
+
+        return new Vector3(worldX, 0f, worldZ); // Coordonnées monde
     }
 
-    float GetPointWeight(Vector3 point, BiomeZone zone)
+    // (Vérification temporaire) Sert a verif si un objet est deja présent avec un raycast simple ? à remplacer par ton code Jaurès :)
+    private bool HasObject(Vector3 point)
     {
-        // Récupération des dimensions du biome
-        Bounds bounds = zone.biomeGenerator.BiomeBounds;
-
-        // Distance par rapport au centre du biome
-        float distanceX = Mathf.Abs(point.x - bounds.center.x);
-        float distanceZ = Mathf.Abs(point.z - bounds.center.z);
-
-        // Distance à l'extérieur des limites du biome
-        float outsideX = Mathf.Max(0f, distanceX - bounds.extents.x);
-        float outsideZ = Mathf.Max(0f, distanceZ - bounds.extents.z);
-
-        float outsideDistance = new Vector2(outsideX, outsideZ).magnitude;
-
-        // À l'intérieur du biome
-        if (outsideDistance <= 0f)
-            return 1f;
-
-        // Pas de transition
-        if (zone.transitionDistance <= 0f)
-            return 0f;
-
-        // Transition progressive
-        float t = Mathf.InverseLerp(0f, zone.transitionDistance, outsideDistance);
-
-        return Mathf.SmoothStep(1f, 0f, t);
-    }
-
-    Vector3 CellToWorldPoint(int x, int z, int resolution)
-    {
-        Vector3 size = terrain.terrainData.size;
-
-        float worldX = terrain.transform.position.x +
-            ((x + 0.5f) / resolution) * size.x;
-
-        float worldZ = terrain.transform.position.z +
-            ((z + 0.5f) / resolution) * size.z;
-
-        return new Vector3(worldX, 0f, worldZ);
-    }
-
-    bool HasObject(Vector3 point)
-    {
-        float startY = terrain.transform.position.y +
-                       terrain.terrainData.size.y + 10f;
+        float startY = terrainGenerator.terrain.transform.position.y + terrainData.size.y + 10f;
 
         Vector3 start = new Vector3(point.x, startY, point.z);
 
-        if (Physics.Raycast(start, Vector3.down, out RaycastHit hit, terrain.terrainData.size.y + 20f))
+        if (Physics.Raycast(start, Vector3.down, out RaycastHit hit, terrainData.size.y + 20f))
         {
-            if (hit.collider.gameObject != terrain.gameObject)
+            // Si le premier objet touché n'est pas le Terrain
+            // on considère que la cellule est occupée.
+            if (hit.collider != terrainGenerator.terrainCollider)
                 return true;
+
+            Debug.DrawRay(start, Vector3.down * (terrainData.size.y + 20f), Color.red);
         }
 
         return false;
     }
 
-    [ContextMenu("Paint Grass")]
-    void PaintGrass()
+
+    private void PaintGrass()
     {
-        Physics.SyncTransforms();
+        if (biomeGenerator == null || biomeZones == null)
+            return;
 
-        TerrainData data = terrain.terrainData;
-        int res = data.detailResolution;
+        Physics.SyncTransforms(); // permet de synchro les colliders avec leurs nouvelles pos, super important !
 
-        float[,] totalWeight = new float[res, res];
+        // Un tableau de peinture pour chaque biome
+        int[][,] grassMaps = new int[biomeZones.Length][,];
 
-        foreach (BiomeZone zone in biomeZones)
+        for (int i = 0; i < biomeZones.Length; i++)
         {
-            int[,] grassMap = new int[res, res];
-
-            for (int z = 0; z < res; z++)
-            {
-                for (int x = 0; x < res; x++)
-                {
-                    Vector3 point = CellToWorldPoint(x, z, res);
-
-                    float weight = GetPointWeight(point, zone);
-
-                    grassMap[z, x] = Mathf.RoundToInt(weight * grassDensity);
-
-                    if (HasObject(point))
-                        grassMap[z, x] = 0;
-
-                    totalWeight[z, x] += weight;
-                }
-            }
-
-            data.SetDetailLayer(0, 0, zone.grassLayerIndex, grassMap);
+            grassMaps[i] = new int[terrainResolution, terrainResolution];
         }
 
-        // Herbe libre
-        int[,] freeGrassMap = new int[res, res];
-
-        for (int z = 0; z < res; z++)
+        // Parcourir chaque cellule du Terrain
+        for (int z = 0; z < terrainResolution; z++)
         {
-            for (int x = 0; x < res; x++)
+            for (int x = 0; x < terrainResolution; x++)
             {
-                Vector3 point = CellToWorldPoint(x, z, res);
+                Vector3 point = CellToWorldPoint(x, z, terrainResolution);
 
+                // Vérifier si un objet occupe cette cellule
                 if (HasObject(point))
                     continue;
 
-                float weight = Mathf.Clamp01(1f - totalWeight[z, x]);
+                // Récupérer le biome correspondant
+                BiomeConfig currentBiome = biomeGenerator.GetBiomeAtWorldPosition(point);
 
-                freeGrassMap[z, x] = Mathf.RoundToInt(weight * grassDensity);
+                // Trouver la couche d'herbe correspondante
+                // A mon avis ca devrait être ici que tu dois peindre le sol Jaurès ;)
+                for (int i = 0; i < biomeZones.Length; i++)
+                {
+                    if (biomeZones[i].biome == currentBiome)
+                    {
+                        grassMaps[i][z, x] = grassDensity;
+                        break;
+                    }
+                }
             }
         }
 
-        data.SetDetailLayer(0, 0, freeGrassLayerIndex, freeGrassMap);
+        // Appliquer les couches d'herbe
+        for (int i = 0; i < biomeZones.Length; i++)
+        {
+            terrainData.SetDetailLayer(0, 0, biomeZones[i].grassLayerIndex, grassMaps[i]); // on prend le layerIndex par exemple (3) puis on prend la texture 3 dans les herbes dispo dans le terrain 
+        }
     }
 
-    [ContextMenu("Clear Grass")]
-    void ClearGrass()
+    private void ClearGrass()
     {
-        TerrainData data = terrain.terrainData;
-        int res = data.detailResolution;
-
-        for (int i = 0; i < data.detailPrototypes.Length; i++)
+        for (int i = 0; i < terrainData.detailPrototypes.Length; i++)
         {
-            int[,] emptyMap = new int[res, res];
-            data.SetDetailLayer(0, 0, i, emptyMap);
+            int[,] emptyMap = new int[terrainResolution, terrainResolution];
+
+            terrainData.SetDetailLayer(0, 0, i, emptyMap);
         }
     }
 
     private void Start()
     {
+        terrainData = terrainGenerator.terrain.terrainData;
+        terrainResolution = terrainGenerator.terrain.terrainData.detailResolution;
         PaintGrass();
     }
 
