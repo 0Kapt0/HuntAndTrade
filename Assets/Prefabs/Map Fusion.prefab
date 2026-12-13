@@ -1126,13 +1126,13 @@ MonoBehaviour:
   biomeGenerator: {fileID: 1526070250104340092}
   biomeZones:
   - biome: {fileID: 11400000, guid: ab189deee49e2e64c920b9565627eb94, type: 2}
+    grassLayerIndex: 0
+  - biome: {fileID: 11400000, guid: 551ddad4456f7af45b98e528920840ef, type: 2}
     grassLayerIndex: 1
-  - biome: {fileID: 11400000, guid: 10c6c33a43e0a8644ac5cf9d9d4639d1, type: 2}
-    grassLayerIndex: 2
   - biome: {fileID: 11400000, guid: 7bc6bde9eccb4304cbc130fb9d334641, type: 2}
-    grassLayerIndex: 3
+    grassLayerIndex: 2
   grassDensity: 600
-  terrainGenerator: {fileID: 0}
+  terrainGenerator: {fileID: 2581479683754273392}
 --- !u!1 &6535602808128406775
 GameObject:
   m_ObjectHideFlags: 0
@@ -1159,7 +1159,7 @@ Transform:
   m_GameObject: {fileID: 6535602808128406775}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -10}
+  m_LocalPosition: {x: 0, y: 27.41, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1180,7 +1180,7 @@ SphereCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
