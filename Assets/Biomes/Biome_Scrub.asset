@@ -14,8 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BiomeConfig
   elements:
   - prefab: {fileID: 1887909896868874, guid: 05a0c8e6b527de943bd4968427568c0b, type: 3}
-    percentSpawn: 20
-    radius: 1.5
+    percentSpawn: 0.2
     elementGenerated:
     - {fileID: 0}
     - {fileID: 0}
@@ -38,8 +37,7 @@ MonoBehaviour:
     - {fileID: 0}
     - {fileID: 0}
   - prefab: {fileID: 1922298883792106, guid: 9e68dc0bb41cce34a95d570210337d0d, type: 3}
-    percentSpawn: 20
-    radius: 1.5
+    percentSpawn: 0.2
     elementGenerated:
     - {fileID: 0}
     - {fileID: 0}
@@ -62,8 +60,7 @@ MonoBehaviour:
     - {fileID: 0}
     - {fileID: 0}
   - prefab: {fileID: 1537403651828954, guid: da6e746bf48e71d4da849aab5105c27a, type: 3}
-    percentSpawn: 20
-    radius: 1.5
+    percentSpawn: 0.2
     elementGenerated:
     - {fileID: 0}
     - {fileID: 0}
@@ -86,8 +83,7 @@ MonoBehaviour:
     - {fileID: 0}
     - {fileID: 0}
   - prefab: {fileID: 1777024775841178, guid: 123ecdc0880ca01448a9da2643565fdb, type: 3}
-    percentSpawn: 20
-    radius: 1.5
+    percentSpawn: 0.2
     elementGenerated:
     - {fileID: 0}
     - {fileID: 0}
@@ -110,8 +106,7 @@ MonoBehaviour:
     - {fileID: 0}
     - {fileID: 0}
   - prefab: {fileID: 1888538174412404, guid: d5f182fff81e5f14c9e5131b13844a7e, type: 3}
-    percentSpawn: 20
-    radius: 1.5
+    percentSpawn: 0.2
     elementGenerated:
     - {fileID: 0}
     - {fileID: 0}
@@ -134,8 +129,7 @@ MonoBehaviour:
     - {fileID: 0}
     - {fileID: 0}
   - prefab: {fileID: 1809325437756002, guid: 3fa438ca35fecfb4185d1e1a79c06df5, type: 3}
-    percentSpawn: 20
-    radius: 1.5
+    percentSpawn: 0.2
     elementGenerated:
     - {fileID: 0}
     - {fileID: 0}
@@ -158,8 +152,7 @@ MonoBehaviour:
     - {fileID: 0}
     - {fileID: 0}
   - prefab: {fileID: 1650564086231400, guid: b4e6d6bd408e67241b9076b75cc1a6c6, type: 3}
-    percentSpawn: 20
-    radius: 1.5
+    percentSpawn: 0.2
     elementGenerated:
     - {fileID: 0}
     - {fileID: 0}
@@ -182,8 +175,7 @@ MonoBehaviour:
     - {fileID: 0}
     - {fileID: 0}
   - prefab: {fileID: 1435720716808372, guid: bf59775796a7bc841bd1f268ef13c565, type: 3}
-    percentSpawn: 20
-    radius: 1.5
+    percentSpawn: 0.2
     elementGenerated:
     - {fileID: 0}
     - {fileID: 0}
@@ -206,8 +198,7 @@ MonoBehaviour:
     - {fileID: 0}
     - {fileID: 0}
   - prefab: {fileID: 1560743160219946, guid: d0875601fc479f34e81d2c44a5d3ed2b, type: 3}
-    percentSpawn: 20
-    radius: 1.5
+    percentSpawn: 0.2
     elementGenerated:
     - {fileID: 0}
     - {fileID: 0}
@@ -230,8 +221,7 @@ MonoBehaviour:
     - {fileID: 0}
     - {fileID: 0}
   - prefab: {fileID: 1791331725749018, guid: 1e16f83b9a44c6e47a9a869eb4184f98, type: 3}
-    percentSpawn: 20
-    radius: 1
+    percentSpawn: 0.2
     elementGenerated:
     - {fileID: 0}
     - {fileID: 0}
@@ -254,8 +244,7 @@ MonoBehaviour:
     - {fileID: 0}
     - {fileID: 0}
   - prefab: {fileID: 1498478766008014, guid: 2e3a851fb51f05946afa4156d0078cae, type: 3}
-    percentSpawn: 20
-    radius: 1.5
+    percentSpawn: 0.2
     elementGenerated:
     - {fileID: 0}
     - {fileID: 0}
@@ -278,8 +267,7 @@ MonoBehaviour:
     - {fileID: 0}
     - {fileID: 0}
   - prefab: {fileID: 1445815111663670, guid: e2504e573c8c3ca4087cc20025bdcd03, type: 3}
-    percentSpawn: 10
-    radius: 2
+    percentSpawn: 0.1
     elementGenerated:
     - {fileID: 0}
     - {fileID: 0}
@@ -292,14 +280,12 @@ MonoBehaviour:
     - {fileID: 0}
     - {fileID: 0}
   - prefab: {fileID: 1044860746762504, guid: d17cbb77ffadd914aaed38b8e3c3037d, type: 3}
-    percentSpawn: 2
-    radius: 2
+    percentSpawn: 0.02
     elementGenerated:
     - {fileID: 0}
     - {fileID: 0}
   - prefab: {fileID: 1149965740689168, guid: 610309a373c4b7f46b12627b75a32511, type: 3}
-    percentSpawn: 15
-    radius: 0.5
+    percentSpawn: 0.15
     elementGenerated:
     - {fileID: 0}
     - {fileID: 0}
@@ -317,8 +303,7 @@ MonoBehaviour:
     - {fileID: 0}
     - {fileID: 0}
   - prefab: {fileID: 1110011207016522, guid: e0f3b694b78c7104abefad3e5d939821, type: 3}
-    percentSpawn: 15
-    radius: 0.5
+    percentSpawn: 0.15
     elementGenerated:
     - {fileID: 0}
     - {fileID: 0}
@@ -336,8 +321,7 @@ MonoBehaviour:
     - {fileID: 0}
     - {fileID: 0}
   - prefab: {fileID: 1545060122265892, guid: c6651a3332db35b4aa67d830bc61152f, type: 3}
-    percentSpawn: 15
-    radius: 0.5
+    percentSpawn: 0.15
     elementGenerated:
     - {fileID: 0}
     - {fileID: 0}
@@ -355,8 +339,7 @@ MonoBehaviour:
     - {fileID: 0}
     - {fileID: 0}
   - prefab: {fileID: 1193348567003356, guid: 9f9ddff3c7b21614d9fc2821677a2fb0, type: 3}
-    percentSpawn: 15
-    radius: 0.7
+    percentSpawn: 0.15
     elementGenerated:
     - {fileID: 0}
     - {fileID: 0}
@@ -374,8 +357,7 @@ MonoBehaviour:
     - {fileID: 0}
     - {fileID: 0}
   - prefab: {fileID: 1741742903729000, guid: fe6cc77126dfa374883d81c5f9425ff1, type: 3}
-    percentSpawn: 15
-    radius: 0.5
+    percentSpawn: 0.15
     elementGenerated:
     - {fileID: 0}
     - {fileID: 0}
@@ -393,59 +375,8 @@ MonoBehaviour:
     - {fileID: 0}
     - {fileID: 0}
   - prefab: {fileID: 1479789811620544, guid: 11a8fca005aee104a87aa970da6ba9f7, type: 3}
-    percentSpawn: 80
-    radius: 1
+    percentSpawn: 0.3
     elementGenerated:
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
     - {fileID: 0}
     - {fileID: 0}
     - {fileID: 0}
@@ -477,59 +408,8 @@ MonoBehaviour:
     - {fileID: 0}
     - {fileID: 0}
   - prefab: {fileID: 1818209262835300, guid: 27359732a6cf128469a884754abfa7ae, type: 3}
-    percentSpawn: 80
-    radius: 1
+    percentSpawn: 0.3
     elementGenerated:
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
     - {fileID: 0}
     - {fileID: 0}
     - {fileID: 0}
@@ -561,59 +441,8 @@ MonoBehaviour:
     - {fileID: 0}
     - {fileID: 0}
   - prefab: {fileID: 1793986438166388, guid: 7872fa5d1c5d9104b95158ff7e52074c, type: 3}
-    percentSpawn: 80
-    radius: 1
+    percentSpawn: 0.3
     elementGenerated:
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
     - {fileID: 0}
     - {fileID: 0}
     - {fileID: 0}
@@ -645,8 +474,7 @@ MonoBehaviour:
     - {fileID: 0}
     - {fileID: 0}
   - prefab: {fileID: 1031225388075684, guid: dac69029d8cec4b41b5f41bba35472b0, type: 3}
-    percentSpawn: 50
-    radius: 1
+    percentSpawn: 0.1
     elementGenerated:
     - {fileID: 0}
     - {fileID: 0}
@@ -658,49 +486,8 @@ MonoBehaviour:
     - {fileID: 0}
     - {fileID: 0}
     - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
   - prefab: {fileID: 1608521351013368, guid: f36791e04fe916942a60757651385b46, type: 3}
-    percentSpawn: 10
-    radius: 1.5
+    percentSpawn: 0.1
     elementGenerated:
     - {fileID: 0}
     - {fileID: 0}
