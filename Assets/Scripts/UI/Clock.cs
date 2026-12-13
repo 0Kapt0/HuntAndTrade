@@ -1,7 +1,6 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using static UnityEngine.Tilemaps.TilemapRenderer;
 
 public class Clock : MonoBehaviour
 {
@@ -19,7 +18,6 @@ public class Clock : MonoBehaviour
 
     [Header("questsTimer")]
     [SerializeField] private QuestManager questManager;
-    [SerializeField] private float[] questDurations = { 4, 3, 4, 4, 4, 3, 5, 4, 5, 4, 5, 4 };
 
     [Header("days")]
     [SerializeField] private int totalDays = 6;
@@ -27,68 +25,13 @@ public class Clock : MonoBehaviour
 
     private float elapsed;
     private int currentDay;
-    public float timeLeft => dayDuration - elapsed;
-    public float questTimeLeft;
-    public bool isQuestRunning;
-
-    private void StartQuest(RuntimeQuestData quest)
-    {
-        for (int i = 0; i < questManager.AllQuests.Count && i < questDurations.Length; i++)
-        {
-            if (questManager.AllQuests[i] == quest.Definition)
-            {
-                questTimeLeft = questDurations[i] * 60f;
-                isQuestRunning = true;
-                return;
-            }
-        }
-    }
-
-    private void StopQuest(RuntimeQuestData quest)
-    {
-        isQuestRunning = false;
-    }
-
-    private void UpdateQuest()
-    {
-        if (!isQuestRunning)
-            return;
-
-        questTimeLeft = Mathf.Max(0f, questTimeLeft - Time.deltaTime);
-
-        if (questTimeLeft <= 0f)
-            isQuestRunning = false;
-    }
-
-    private void OnEnable()
-    {
-        if (questManager == null)
-            return;
-
-        questManager.QuestStarted += StartQuest;
-        questManager.QuestCompleted += StopQuest;
-        questManager.QuestFailed += StopQuest;
-        questManager.QuestAbandoned += StopQuest;
-    }
-
-    private void OnDisable()
-    {
-        if (questManager == null)
-            return;
-
-        questManager.QuestStarted -= StartQuest;
-        questManager.QuestCompleted -= StopQuest;
-        questManager.QuestFailed -= StopQuest;
-        questManager.QuestAbandoned -= StopQuest;
-    }
 
     private float GetHour()
     {
         if (dayDuration <= 0)
             return startHour;
 
-        float progress = elapsed / dayDuration;
-        return Mathf.Lerp(startHour, endHour, progress);
+        return Mathf.Lerp(startHour, endHour, elapsed / dayDuration);
     }
 
     private void UpdateClockVisual()
@@ -127,25 +70,22 @@ public class Clock : MonoBehaviour
             HUD.Instance.SetDay(currentDay, totalDays);
     }
 
-    private void StartDay(float duration)
+    private void StartDay()
     {
-        dayDuration = Mathf.Max(1f, duration);
+        dayDuration = Mathf.Max(1f, dayDuration);
         elapsed = 0f;
         isRunning = true;
-    }
-    private bool IsDayFinished()
-    {
-        return elapsed >= dayDuration;
     }
 
     private void EndDay()
     {
-        isQuestRunning = false;
+        if (questManager != null)
+            questManager.AbandonCurrentQuest();
 
         if (currentDay < totalDays)
         {
             currentDay++;
-            StartDay(dayDuration);
+            StartDay();
             UpdateDayText();
         }
         else
@@ -161,28 +101,24 @@ public class Clock : MonoBehaviour
     private void Start()
     {
         currentDay = 1;
-        StartDay(dayDuration);
+        StartDay();
 
+        UpdateDayText();
         UpdateClockVisual();
         UpdateTimeText();
-        UpdateDayText();
     }
 
     // Update is called once per frame
     private void Update()
     {
-        UpdateQuest();
 
-        if (isRunning && elapsed < dayDuration)
+        if (isRunning)
         {
-            elapsed += Time.deltaTime;
+            elapsed = Mathf.Min(elapsed + Time.deltaTime, dayDuration);
 
-            if (elapsed > dayDuration)
-                elapsed = dayDuration;
+            if (elapsed >= dayDuration)
+                EndDay();
         }
-
-        if (isRunning && IsDayFinished())
-            EndDay();
 
         UpdateClockVisual();
         UpdateTimeText();

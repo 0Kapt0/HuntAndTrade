@@ -34,6 +34,7 @@ public class HUD : MonoBehaviour
     [SerializeField] private RawImage crosshairFocus;
 
     [Header("quests")]
+    [SerializeField] private GameObject questPanel;
     [SerializeField] private TMP_Text questTitle1;
     [SerializeField] private TMP_Text animal1;
     [SerializeField] private TMP_Text questTitle2;
@@ -46,6 +47,16 @@ public class HUD : MonoBehaviour
 
     private RuntimeQuestData observedQuest;
     private int currentDay = 1;
+    private readonly System.Collections.Generic.HashSet<QuestSO> failedQuests = new();
+
+    private void ToggleQuestPanel()
+    {
+        if (questPanel == null || Keyboard.current == null)
+            return;
+
+        if (Keyboard.current.tabKey.wasPressedThisFrame)
+            questPanel.SetActive(!questPanel.activeSelf);
+    }
 
     private void Awake()
     {
@@ -108,6 +119,27 @@ public class HUD : MonoBehaviour
         return questManager.AllQuests[index];
     }
 
+    private string FormatQuestTitle(QuestSO questSO)
+    {
+        if (questSO == null)
+            return "";
+
+        if (questManager.IsCompleted(questSO))
+            return questSO.Title + "    Done";
+
+        if (failedQuests.Contains(questSO))
+            return questSO.Title + "    Failed";
+
+        if (!questSO.HasTimeLimit)
+            return questSO.Title;
+
+        bool current = questManager.CurrentQuest != null && questManager.CurrentQuest.Definition == questSO;
+        float seconds = current ? questManager.CurrentQuest.TimeRemaining : questSO.TimeLimit;
+        int total = Mathf.CeilToInt(seconds);
+
+        return questSO.Title + "    " + (total / 60) + ":" + (total % 60).ToString("00");
+    }
+
     private string FormatQuestProgress(QuestSO questSO)
     {
         if (questSO == null)
@@ -136,13 +168,7 @@ public class HUD : MonoBehaviour
         QuestSO quest1 = GetQuestForDay(currentDay, 0);
         QuestSO quest2 = GetQuestForDay(currentDay, 1);
 
-        string title1 = quest1 != null ? quest1.Title : "";
-        string progress1 = FormatQuestProgress(quest1);
-
-        string title2 = quest2 != null ? quest2.Title : "";
-        string progress2 = FormatQuestProgress(quest2);
-
-        SetQuests(title1, progress1, title2, progress2);
+        SetQuests(FormatQuestTitle(quest1), FormatQuestProgress(quest1), FormatQuestTitle(quest2), FormatQuestProgress(quest2));
     }
 
     private void HandleObjectiveProgressed(RuntimeQuestData quest, RuntimeObjective objective)
@@ -174,6 +200,9 @@ public class HUD : MonoBehaviour
 
     private void HandleQuestFinished(RuntimeQuestData quest)
     {
+        if (quest.State == QuestState.Failed)
+            failedQuests.Add(quest.Definition);
+
         if (observedQuest == quest)
         {
             UnsubscribeObjectiveEvents();
@@ -229,6 +258,9 @@ public class HUD : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
     {
+        if (questPanel != null)
+            questPanel.SetActive(false);
+
         SetAction("");
         RefreshAll();
     }
@@ -323,5 +355,9 @@ public class HUD : MonoBehaviour
     {
         UpdateCrosshair();
         UpdateStatusIcon();
+        ToggleQuestPanel();
+
+        if (questManager != null)
+            RefreshQuestUI();
     }
 }
