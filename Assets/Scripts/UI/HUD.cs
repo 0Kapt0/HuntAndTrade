@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.InputSystem;
 using TMPro;
 
 public class HUD : MonoBehaviour
@@ -86,6 +87,9 @@ public class HUD : MonoBehaviour
 
     private void RefreshWeaponState(WeaponState weaponState)
     {
+        if (ammoText != null)
+            ammoText.gameObject.SetActive(weaponState != WeaponState.Holstered);
+
         if (weaponNameText != null && playerShooting != null && playerShooting.Data != null)
         {
             weaponNameText.text = weaponState == WeaponState.Holstered ? "" : playerShooting.Data.DisplayName;
@@ -106,18 +110,25 @@ public class HUD : MonoBehaviour
 
     private string FormatQuestProgress(QuestSO questSO)
     {
+        if (questSO == null)
+            return "";
+
+        string text = "";
+
         if (questManager.CurrentQuest != null && questManager.CurrentQuest.Definition == questSO)
         {
-            var activeObj = questManager.CurrentQuest.Objectives[0];
-            return activeObj.Animal + ": " + activeObj.Current + "/" + activeObj.Required;
+            foreach (var obj in questManager.CurrentQuest.Objectives)
+                text += "- " + obj.Animal + " " + obj.Current + " / " + obj.Required + "\n";
+        }
+        else
+        {
+            bool done = questManager.IsCompleted(questSO);
+
+            foreach (var obj in questSO.Objectives)
+                text += "- " + obj.Animal + " " + (done ? obj.Count : 0) + " / " + obj.Count + "\n";
         }
 
-        var baseObj = questSO.Objectives[0];
-
-        if (questManager.IsCompleted(questSO))
-            return baseObj.Animal + ": " + baseObj.Count + "/" + baseObj.Count;
-
-        return baseObj.Animal + ": 0 / " + baseObj.Count;
+        return text.TrimEnd();
     }
 
     private void RefreshQuestUI()

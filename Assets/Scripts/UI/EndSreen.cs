@@ -17,7 +17,8 @@ public class EndScreen : MonoBehaviour
     [SerializeField] private TMP_Text winQuestsText;
 
     [Header("rules")]
-    [SerializeField] private int questsToWin = 6;
+    [SerializeField] private int questsToWin = 9;
+    [SerializeField] private int totalQuests = 12;
     [SerializeField] private string menuSceneName = "MainMenu";
 
     private int questsCompleted;
@@ -51,7 +52,7 @@ public class EndScreen : MonoBehaviour
 
     public void ShowResult()
     {
-        string text = "Quests completed: " + questsCompleted + " / " + questsToWin;
+        string text = "Quests completed: " + questsCompleted + " / " + totalQuests;
 
         if (questsCompleted >= questsToWin)
         {

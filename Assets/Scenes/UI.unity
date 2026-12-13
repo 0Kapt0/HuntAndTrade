@@ -838,6 +838,14 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1050603741705562776, guid: 15049cf338cd9e54cbb44322bb14eeac, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1050603741705562776, guid: 15049cf338cd9e54cbb44322bb14eeac, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1050603741705562776, guid: 15049cf338cd9e54cbb44322bb14eeac, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -851,6 +859,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1400951838348216747, guid: 15049cf338cd9e54cbb44322bb14eeac, type: 3}
       propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1400951838348216747, guid: 15049cf338cd9e54cbb44322bb14eeac, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1400951838348216747, guid: 15049cf338cd9e54cbb44322bb14eeac, type: 3}
+      propertyPath: m_SizeDelta.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1400951838348216747, guid: 15049cf338cd9e54cbb44322bb14eeac, type: 3}
@@ -949,6 +965,10 @@ PrefabInstance:
       propertyPath: raycastCamera
       value: 
       objectReference: {fileID: 313638194}
+    - target: {fileID: 5563304229528508367, guid: 15049cf338cd9e54cbb44322bb14eeac, type: 3}
+      propertyPath: playerController
+      value: 
+      objectReference: {fileID: 1378130772}
     - target: {fileID: 5912574271956283433, guid: 15049cf338cd9e54cbb44322bb14eeac, type: 3}
       propertyPath: questManager
       value: 
@@ -959,6 +979,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7759537260316956965, guid: 15049cf338cd9e54cbb44322bb14eeac, type: 3}
       propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7759537260316956965, guid: 15049cf338cd9e54cbb44322bb14eeac, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7759537260316956965, guid: 15049cf338cd9e54cbb44322bb14eeac, type: 3}
+      propertyPath: m_SizeDelta.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7759537260316956965, guid: 15049cf338cd9e54cbb44322bb14eeac, type: 3}
@@ -982,6 +1010,14 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8682618532975873580, guid: 15049cf338cd9e54cbb44322bb14eeac, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8682618532975873580, guid: 15049cf338cd9e54cbb44322bb14eeac, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8682618532975873580, guid: 15049cf338cd9e54cbb44322bb14eeac, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -995,6 +1031,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8872391583546902793, guid: 15049cf338cd9e54cbb44322bb14eeac, type: 3}
       propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8872391583546902793, guid: 15049cf338cd9e54cbb44322bb14eeac, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8872391583546902793, guid: 15049cf338cd9e54cbb44322bb14eeac, type: 3}
+      propertyPath: m_SizeDelta.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8872391583546902793, guid: 15049cf338cd9e54cbb44322bb14eeac, type: 3}
