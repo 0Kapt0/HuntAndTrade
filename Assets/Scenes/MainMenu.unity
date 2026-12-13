@@ -178,8 +178,63 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2938861613952409219, guid: 92f0eb4da0dd5e84e8dc0d6081e669f5, type: 3}
+      insertIndex: 1
+      addedObject: {fileID: 9591135}
+    - targetCorrespondingSourceObject: {fileID: 2938861613952409219, guid: 92f0eb4da0dd5e84e8dc0d6081e669f5, type: 3}
+      insertIndex: 2
+      addedObject: {fileID: 9591134}
   m_SourcePrefab: {fileID: 100100000, guid: 92f0eb4da0dd5e84e8dc0d6081e669f5, type: 3}
+--- !u!1 &9591133 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2938861613952409219, guid: 92f0eb4da0dd5e84e8dc0d6081e669f5, type: 3}
+  m_PrefabInstance: {fileID: 9591132}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &9591134
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9591133}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7554acb2ad7d1eb4e8330194cdb95bf5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButcherScript
+  animator: {fileID: 9591135}
+  dialogueList:
+  - dialogue: Howdy there partner, what type of quests you got for me today?
+    playerDialogue: 1
+  - dialogue: Morning. Bring me two rabbits from the Meadow in four minutes. The
+      outlaw is picking them up for lunch.
+    playerDialogue: 0
+  - dialogue: "You bet, I\u2019ll start in the Meadow."
+    playerDialogue: 1
+  loopDialogue: You do not have unlimited, I advise you to start hunting.
+--- !u!95 &9591135
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9591133}
+  m_Enabled: 1
+  m_Avatar: {fileID: 9000000, guid: fd7d68a65822e4a44a9ef78850e64cfc, type: 3}
+  m_Controller: {fileID: 9100000, guid: 780b5d1643e39e3428c8c6b3d5083d7c, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1001 &13707346
 PrefabInstance:
   m_ObjectHideFlags: 0

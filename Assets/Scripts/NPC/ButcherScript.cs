@@ -6,6 +6,7 @@ using System;
 public struct Dialogue
 {
     [TextArea] public string dialogue;
+    public bool playerDialogue;
 }
 
 public class ButcherScript : MonoBehaviour
@@ -14,6 +15,7 @@ public class ButcherScript : MonoBehaviour
     [SerializeField] private Animator animator;
 
     [SerializeField] private List<Dialogue> dialogueList;
+    [SerializeField, TextArea] private string loopDialogue;
 
     private int dialogueIndex = 0;
 
