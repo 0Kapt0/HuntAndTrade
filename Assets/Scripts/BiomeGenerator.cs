@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 [DefaultExecutionOrder(300)]
 public class BiomeGenerator : MonoBehaviour
@@ -19,8 +20,15 @@ public class BiomeGenerator : MonoBehaviour
     public float offsetY = 12.1f;
     public bool randOffset = false;
 
+    [Header("Espacement")]
+    [SerializeField] private int maxAttempts = 20; // nombre d'essais pour trouver une place libre
+
     private Vector3 sizeTerrain;
     private float surface = 0;
+
+    // Objets déjà posés (tous biomes confondus) : la case i de chaque liste décrit le même objet
+    private List<Vector3> placedPositions = new List<Vector3>();
+    private List<float> placedRadii = new List<float>();
 
     private void Awake()
     {
@@ -47,6 +55,9 @@ public class BiomeGenerator : MonoBehaviour
         Random.InitState(seed);
 
         Clear();
+
+        placedPositions.Clear();
+        placedRadii.Clear();
 
         biomeMap = new BiomeConfig[width, depth];
 
@@ -142,49 +153,70 @@ public class BiomeGenerator : MonoBehaviour
             {
                 for (int i = 0; i < currentBiome.elements[j].elementGenerated.Length; i++)
                 {
-                    GameObject element = currentBiome.elements[j].elementGenerated[i]; 
+                    GameObject element = currentBiome.elements[j].elementGenerated[i];
 
                     if (element == null) continue;
 
-                    Vector3 center = transform.position;
+                    float radius = currentBiome.elements[j].radius;
+                    bool placed = false;
 
-                    // Calcule une position aléatoire en X et Z dans les limites du Terrain.
-                    float randomX = Random.Range(center.x - sizeTerrain.x / 2, center.x + sizeTerrain.x / 2);
-                    float randomZ = Random.Range(center.z - sizeTerrain.z / 2, center.z + sizeTerrain.z / 2);
-
-                    BiomeConfig selectedBiome = GetBiomeAtWorldPosition(new Vector3(randomX, 0f, randomZ)); // Récupère le biome présent à la position aléatoire générée.
-
-                    if (selectedBiome != currentBiome) // on fait le tri pour éviter d'avoir des rocher du biome sable dans la prairie par exemple
+                    // On tente plusieurs positions : dès qu'une condition échoue, "continue" passe à l'essai suivant
+                    for (int attempt = 0; attempt < maxAttempts; attempt++)
                     {
+                        Vector3 center = transform.position;
+
+                        // Calcule une position aléatoire en X et Z dans les limites du Terrain.
+                        float randomX = Random.Range(center.x - sizeTerrain.x / 2, center.x + sizeTerrain.x / 2);
+                        float randomZ = Random.Range(center.z - sizeTerrain.z / 2, center.z + sizeTerrain.z / 2);
+
+                        // 1. Le point doit être dans le bon biome (pas de rocher du désert dans la prairie)
+                        if (GetBiomeAtWorldPosition(new Vector3(randomX, 0f, randomZ)) != currentBiome)
+                            continue;
+
+                        // 2. Le rayon doit toucher quelque chose
+                        Vector3 rayStart = new Vector3(randomX, 100f, randomZ);
+
+                        if (!Physics.Raycast(rayStart, Vector3.down, out RaycastHit hit, 200f))
+                            continue;
+
+                        // 3. Ce qu'il touche doit être le terrain (pas un chemin, l'outpost ou un autre objet)
+                        if (hit.collider != terrainGeneratorScript.terrainCollider)
+                            continue;
+
+                        // 4. Aucun objet déjà posé ne doit être trop près
+                        if (!IsFree(hit.point, radius))
+                            continue;
+
+                        // Toutes les conditions sont bonnes : on pose l'objet et on le retient
+                        element.transform.position = hit.point;
+                        element.transform.rotation = Quaternion.FromToRotation(Vector3.up, hit.normal);
+
+                        placedPositions.Add(hit.point);
+                        placedRadii.Add(radius);
+                        placed = true;
+                        break;
+                    }
+
+                    // Aucune place trouvée après tous les essais : la zone est trop pleine pour cet objet
+                    if (!placed)
                         Destroy(element);
-                        continue;
-                    }
-
-                    // On place temporairement l'élément en hauteur pour ensuite lancer le raycast et le placer
-                    element.transform.position = new Vector3(randomX, 100f, randomZ);
-
-                    // On lance le Raycast vers le bas
-                    if (Physics.Raycast(element.transform.position, Vector3.down, out RaycastHit hit, 200f))
-                    {
-                        if (hit.collider.CompareTag("Path") || hit.collider.CompareTag("Outpost")) // si ca touche l'outpost ou un chemin c'est ciao
-                        {
-                            Destroy(element);
-                        }
-                        else
-                        {
-                            // Position autorisée après vérification
-                            element.transform.position = hit.point;
-                            element.transform.rotation = Quaternion.FromToRotation(Vector3.up, hit.normal);
-
-                        }
-                    }
-                    else // si ca touche rien c'est ciao aussi
-                    {
-                        Destroy(element);
-                    }
                 }
             }
         }
+    }
+
+    // Vrai si aucun objet déjà posé ne touche le cercle (position, radius)
+    private bool IsFree(Vector3 position, float radius)
+    {
+        for (int i = 0; i < placedPositions.Count; i++)
+        {
+            float distance = Vector3.Distance(position, placedPositions[i]);
+
+            // Deux objets se touchent si la distance entre eux est plus petite que la somme de leurs rayons
+            if (distance < radius + placedRadii[i])
+                return false;
+        }
+        return true;
     }
 
     private void Clear()

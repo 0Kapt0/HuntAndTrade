@@ -10,6 +10,7 @@ public class TerrainPainter : MonoBehaviour
     {
         public BiomeConfig biome;
         public int grassLayerIndex;
+        public int groundLayerIndex; // index de la texture du sol (Terrain Layer) de ce biome
     }
 
     [Header("Biome")]
@@ -19,11 +20,14 @@ public class TerrainPainter : MonoBehaviour
     [Header("Grass")]
     [SerializeField] private int grassDensity = 8;
 
+    [Header("Transition")]
+    [SerializeField] private float transitionDistance = 5f; // plus c'est grand, plus le d√©grad√© entre deux biomes est large
+
     public TerrainGeneratorScript terrainGenerator;
     private int terrainResolution = 0;
     private TerrainData terrainData;
 
-    // Transforme les coordonnÈes d'une cellule de la grille du Terrain en coordonnÈes monde (position au centre de la cellule).
+    // Transforme les coordonn√©es d'une cellule de la grille du Terrain en coordonn√©es monde (position au centre de la cellule).
     private Vector3 CellToWorldPoint(int x, int z, int resolution)
     {
         Vector3 size = terrainData.size;
@@ -32,10 +36,10 @@ public class TerrainPainter : MonoBehaviour
 
         float worldZ = terrainGenerator.terrain.transform.position.z + ((z + 0.5f) / resolution) * size.z;
 
-        return new Vector3(worldX, 0f, worldZ); // CoordonnÈes monde
+        return new Vector3(worldX, 0f, worldZ); // Coordonn√©es monde
     }
 
-    // (VÈrification temporaire) Sert a verif si un objet est deja prÈsent avec un raycast simple ? ‡ remplacer par ton code JaurËs :)
+    // (V√©rification temporaire) Sert a verif si un objet est deja pr√©sent avec un raycast simple ? √† remplacer par ton code Jaur√®s :)
     private bool HasObject(Vector3 point)
     {
         float startY = terrainGenerator.terrain.transform.position.y + terrainData.size.y + 10f;
@@ -44,8 +48,8 @@ public class TerrainPainter : MonoBehaviour
 
         if (Physics.Raycast(start, Vector3.down, out RaycastHit hit, terrainData.size.y + 20f))
         {
-            // Si le premier objet touchÈ n'est pas le Terrain
-            // on considËre que la cellule est occupÈe.
+            // Si le premier objet touch√© n'est pas le Terrain
+            // on consid√®re que la cellule est occup√©e.
             if (hit.collider != terrainGenerator.terrainCollider)
                 return true;
 
@@ -53,6 +57,34 @@ public class TerrainPainter : MonoBehaviour
         }
 
         return false;
+    }
+
+    // Renvoie la part de chaque biome autour d'un point (entre 0 et 1), dans l'ordre de biomeZones.
+    // On regarde le biome au point et √† 8 points autour (carr√© de 3x3) :
+    // 9 r√©ponses "Pine" sur 9 = 100% Pine, 5 "Pine" et 4 "Scrub" = 55% Pine et 45% Scrub.
+    private float[] GetBiomeWeights(Vector3 point)
+    {
+        float[] weights = new float[biomeZones.Length];
+
+        for (int dz = -1; dz <= 1; dz++)
+        {
+            for (int dx = -1; dx <= 1; dx++)
+            {
+                Vector3 samplePoint = point + new Vector3(dx, 0f, dz) * transitionDistance;
+                BiomeConfig biome = biomeGenerator.GetBiomeAtWorldPosition(samplePoint);
+
+                for (int i = 0; i < biomeZones.Length; i++)
+                {
+                    if (biomeZones[i].biome == biome)
+                    {
+                        weights[i] += 1f / 9f;
+                        break;
+                    }
+                }
+            }
+        }
+
+        return weights;
     }
 
 
@@ -78,22 +110,16 @@ public class TerrainPainter : MonoBehaviour
             {
                 Vector3 point = CellToWorldPoint(x, z, terrainResolution);
 
-                // VÈrifier si un objet occupe cette cellule
+                // V√©rifier si un objet occupe cette cellule
                 if (HasObject(point))
                     continue;
 
-                // RÈcupÈrer le biome correspondant
-                BiomeConfig currentBiome = biomeGenerator.GetBiomeAtWorldPosition(point);
+                // Part de chaque biome autour de la cellule : chaque herbe pousse selon sa part (d√©grad√© aux fronti√®res)
+                float[] weights = GetBiomeWeights(point);
 
-                // Trouver la couche d'herbe correspondante
-                // A mon avis ca devrait Ítre ici que tu dois peindre le sol JaurËs ;)
                 for (int i = 0; i < biomeZones.Length; i++)
                 {
-                    if (biomeZones[i].biome == currentBiome)
-                    {
-                        grassMaps[i][z, x] = grassDensity;
-                        break;
-                    }
+                    grassMaps[i][z, x] = Mathf.RoundToInt(weights[i] * grassDensity);
                 }
             }
         }
@@ -103,6 +129,53 @@ public class TerrainPainter : MonoBehaviour
         {
             terrainData.SetDetailLayer(0, 0, biomeZones[i].grassLayerIndex, grassMaps[i]); // on prend le layerIndex par exemple (3) puis on prend la texture 3 dans les herbes dispo dans le terrain 
         }
+    }
+
+    // Peint la texture du sol de chaque biome, avec le m√™me d√©grad√© que l'herbe
+    private void PaintGround()
+    {
+        if (biomeGenerator == null || biomeZones == null)
+            return;
+
+        int resolution = terrainData.alphamapResolution;
+        int layers = terrainData.alphamapLayers;
+
+        // Pour chaque cellule : un pourcentage par texture de sol [ligne, colonne, texture]
+        float[,,] groundMap = new float[resolution, resolution, layers];
+
+        for (int z = 0; z < resolution; z++)
+        {
+            for (int x = 0; x < resolution; x++)
+            {
+                Vector3 point = CellToWorldPoint(x, z, resolution);
+                float[] weights = GetBiomeWeights(point);
+                float total = 0f;
+
+                for (int i = 0; i < biomeZones.Length; i++)
+                {
+                    int layer = biomeZones[i].groundLayerIndex;
+
+                    if (layer < layers)
+                    {
+                        groundMap[z, x, layer] += weights[i];
+                        total += weights[i];
+                    }
+                }
+
+                // Unity veut que les pourcentages d'une cellule fassent 100% au total
+                if (total > 0f)
+                {
+                    for (int l = 0; l < layers; l++)
+                        groundMap[z, x, l] /= total;
+                }
+                else
+                {
+                    groundMap[z, x, 0] = 1f; // hors biome (bord du terrain) : premi√®re texture
+                }
+            }
+        }
+
+        terrainData.SetAlphamaps(0, 0, groundMap);
     }
 
     private void ClearGrass()
@@ -119,6 +192,7 @@ public class TerrainPainter : MonoBehaviour
     {
         terrainData = terrainGenerator.terrain.terrainData;
         terrainResolution = terrainGenerator.terrain.terrainData.detailResolution;
+        PaintGround();
         PaintGrass();
     }
 

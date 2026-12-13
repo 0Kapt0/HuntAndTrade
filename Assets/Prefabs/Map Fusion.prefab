@@ -1041,7 +1041,7 @@ Terrain:
   m_StaticShadowCaster: 0
   m_IgnoreQualitySettings: 0
   m_ReflectionProbeUsage: 1
-  m_MaterialTemplate: {fileID: 2100000, guid: b635a8976224c5a4fad12d705bcf5e00, type: 2}
+  m_MaterialTemplate: {fileID: 2100000, guid: 59065abb8dedcdc4daa9238ba3627418, type: 2}
   m_BakeLightProbesForTrees: 1
   m_PreserveTreePrototypeLayers: 0
   m_DeringLightProbesForTrees: 1
@@ -1127,11 +1127,15 @@ MonoBehaviour:
   biomeZones:
   - biome: {fileID: 11400000, guid: ab189deee49e2e64c920b9565627eb94, type: 2}
     grassLayerIndex: 0
+    groundLayerIndex: 0
   - biome: {fileID: 11400000, guid: 551ddad4456f7af45b98e528920840ef, type: 2}
     grassLayerIndex: 1
+    groundLayerIndex: 0
   - biome: {fileID: 11400000, guid: 7bc6bde9eccb4304cbc130fb9d334641, type: 2}
     grassLayerIndex: 2
+    groundLayerIndex: 0
   grassDensity: 600
+  transitionDistance: 5
   terrainGenerator: {fileID: 2581479683754273392}
 --- !u!1 &6535602808128406775
 GameObject:
@@ -3038,6 +3042,7 @@ MonoBehaviour:
   offsetX: 9.5
   offsetY: 12.1
   randOffset: 1
+  maxAttempts: 20
 --- !u!1001 &2213897001304533269
 PrefabInstance:
   m_ObjectHideFlags: 0
