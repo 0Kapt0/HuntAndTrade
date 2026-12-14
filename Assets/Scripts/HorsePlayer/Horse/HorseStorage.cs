@@ -5,11 +5,11 @@ using static UnityEditor.Experimental.GraphView.Port;
 
 public class HorseStorage : MonoBehaviour, IInteractable
 {
-    [Header("Sacoche (petits animaux, cachés)")]
+    [Header("Sacoche (small Animals, not Visibles)")]
     public int pouchCapacity = 4;
     public Transform pouchAnchor;
 
-    [Header("Dos (gros animaux, visibles)")]
+    [Header("Back (Big Animals, visibles)")]
     public Transform[] backSlots;
 
     private readonly List<AnimalBase> pouch = new List<AnimalBase>();
@@ -27,10 +27,10 @@ public class HorseStorage : MonoBehaviour, IInteractable
         if (player.Carry.HasCarried)
         {
             AnimalBase a = player.Carry.Carried;
-            if (!HasRoomFor(a)) return "Plein";
-            return a.animalData.isLarge ? "Poser sur le cheval" : "Ranger dans la sacoche";
+            if (!HasRoomFor(a)) return "Full";
+            return a.animalData.isLarge ? "[E] Place on the horse" : "[E] Pack into the bag";
         }
-        return "Reprendre l'animal";
+        return "[E] Take back the animal";
     }
 
     public void Interact(PlayerInteractor player)
