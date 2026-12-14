@@ -15,6 +15,16 @@ MonoBehaviour:
   questId: 2
   title: Tall Grass
   description: 
+  offerDialogues:
+  - dialogue: Hey there, Got you the rabbits, these little turds were not easy to
+      catch.
+    playerDialogue: 1
+  - dialogue: Thanks for the rabbits. I need a turkey from the Meadow in three minutes.
+      The cook needs time to get it in the oven.
+    playerDialogue: 0
+  - dialogue: "Yeah sure, I\u2019ll head back to the Meadow."
+    playerDialogue: 1
+  biome: 0
   objectives:
   - animal: 1
     count: 1

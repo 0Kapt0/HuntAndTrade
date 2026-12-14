@@ -15,6 +15,15 @@ MonoBehaviour:
   questId: 4
   title: Rock Dwellers
   description: 
+  offerDialogues:
+  - dialogue: Got ya those coyotes, Almost took a hand of me.
+    playerDialogue: 1
+  - dialogue: Now bring me a raccoon and a badger from Scrub Trail in four minutes.
+      The trader collecting those hides is already on his route.
+    playerDialogue: 0
+  - dialogue: "Ahhh those smelly animals, I\u2019ll look around the rocks."
+    playerDialogue: 1
+  biome: 0
   objectives:
   - animal: 3
     count: 1
