@@ -7,11 +7,7 @@ public class AnimalInteractable : MonoBehaviour, IInteractable
 
     void Awake() => animal = GetComponent<AnimalBase>();
 
-    public bool CanInteract(PlayerInteractor player)
-        => animal.CanBeCollected && !player.Carry.HasCarried;
-
+    public bool CanInteract(PlayerInteractor player) => animal.CanBeCollected && !player.Carry.HasCarried;
     public string GetPrompt(PlayerInteractor player) => "Pick Up : E " + animal.animalData.animalName;
-
-    public void Interact(PlayerInteractor player)
-        => player.Carry.Carry(animal);
+    public void Interact(PlayerInteractor player) => player.Carry.Carry(animal);
 }
