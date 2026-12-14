@@ -31,8 +31,16 @@ public class AnimalBase : MonoBehaviour
     private bool hasRoamTarget;
     private float roamPauseTimer;
 
+    private Vector3 originalScale;
+    private Renderer[] renderers;
+
+    public bool CanBeCollected => currentState == AnimalState.Down;
+
     protected virtual void Start()
     {
+        originalScale = transform.lossyScale;
+        renderers = GetComponentsInChildren<Renderer>();
+
         if (player == null)
         {
             GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
@@ -58,6 +66,8 @@ public class AnimalBase : MonoBehaviour
 
     void Update()
     {
+        if (currentState == AnimalState.Down) return;
+
         // IDLE: roam around, and wait for a trigger
         if (currentState == AnimalState.Idle)
         {
@@ -219,6 +229,39 @@ public class AnimalBase : MonoBehaviour
         Vector3 away = transform.position - player.position;
         away.y = 0f;
         return away.normalized;
+    }
+
+    public void AttachTo(Transform parent)
+    {
+        transform.SetParent(parent);
+        transform.localPosition = Vector3.zero;
+        transform.localRotation = Quaternion.identity;
+
+        Vector3 p = parent.lossyScale;
+        transform.localScale = new Vector3(
+            originalScale.x / p.x,
+            originalScale.y / p.y,
+            originalScale.z / p.z);
+    }
+
+    public void Detach()
+    {
+        transform.SetParent(null);
+        transform.localScale = originalScale;
+    }
+
+    public void SetVisible(bool visible)
+    {
+        foreach (Renderer r in renderers) r.enabled = visible;
+    }
+
+    public void SetPhysicsEnabled(bool enabled)
+    {
+        foreach (Collider c in GetComponentsInChildren<Collider>())
+            c.enabled = enabled;
+
+        Rigidbody rb = GetComponent<Rigidbody>();
+        if (rb != null) rb.isKinematic = !enabled;
     }
 
     public void Hit()

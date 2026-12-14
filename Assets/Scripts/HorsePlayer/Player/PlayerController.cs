@@ -7,7 +7,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float walkSpeed = 3f;
 
     [Header("Look")]
-    [SerializeField] private float lookSensitivity = 0.1f;
+    [SerializeField] public static float lookSensitivity = 0.2f;
     [SerializeField] private float maxPitchAngle = 80f;
     [SerializeField] private float maxMountedYawAngle = 150f;
 
@@ -152,22 +152,25 @@ public class PlayerController : MonoBehaviour
     {
         Vector2 lookInput = controls.Player.Look.ReadValue<Vector2>();
 
+        targetRecoil = Mathf.MoveTowards(targetRecoil, 0f, returnSpeed * Time.deltaTime);
+        currentRecoil = Mathf.Lerp(currentRecoil, targetRecoil, 1f - Mathf.Exp(-recoilSpeed * Time.deltaTime));
+
         pitch -= lookInput.y * lookSensitivity;
         pitch = Mathf.Clamp(pitch, -maxPitchAngle, maxPitchAngle);
 
-        targetRecoil = Mathf.Lerp(targetRecoil, 0f, returnSpeed * Time.deltaTime);
-        currentRecoil = Mathf.Lerp(currentRecoil, targetRecoil, recoilSpeed * Time.deltaTime);
-
         if (isMounted)
         {
-            mountedYaw = Mathf.Clamp(mountedYaw + lookInput.x * lookSensitivity, -maxMountedYawAngle, maxMountedYawAngle);
-            cameraTransform.localRotation = Quaternion.Euler(pitch - currentRecoil, mountedYaw, 0f);
+            mountedYaw += lookInput.x * lookSensitivity;
+            mountedYaw = Mathf.Clamp(mountedYaw, -maxMountedYawAngle, maxMountedYawAngle);
         }
         else
         {
-            transform.Rotate(Vector3.up * lookInput.x * lookSensitivity);
-            cameraTransform.localRotation = Quaternion.Euler(pitch - currentRecoil, 0f, 0f);
+            body.MoveRotation(body.rotation * Quaternion.Euler(0f, lookInput.x * lookSensitivity, 0f));
         }
+
+        float yaw = isMounted ? mountedYaw : 0f;
+
+        cameraTransform.localRotation = Quaternion.Euler(pitch - currentRecoil, yaw, 0f);
     }
 
     private void UpdateHeadbob()

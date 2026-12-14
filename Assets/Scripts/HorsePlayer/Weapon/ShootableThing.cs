@@ -1,5 +1,4 @@
 using UnityEngine;
-using System.Collections;
 
 public class ShootableThing : MonoBehaviour
 {
@@ -11,7 +10,12 @@ public class ShootableThing : MonoBehaviour
 
         if (currentHealth <= 0)
         {
-            gameObject.SetActive(false);
+            Die();
         }
+    }
+
+    protected virtual void Die()
+    {
+        gameObject.SetActive(false);
     }
 }

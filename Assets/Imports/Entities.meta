@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/Resources/Ambience.meta
+guid: 223a83cbbd0277746ae53689970851e5
+========
 guid: bd02d219b720231409bd23d4d9c02586
+>>>>>>>> main:Assets/Imports/Entities.meta
 folderAsset: yes
 DefaultImporter:
   externalObjects: {}
