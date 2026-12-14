@@ -16,6 +16,14 @@ public class Clock : MonoBehaviour
     [SerializeField] private float startHour = 6f;
     [SerializeField] private float endHour = 22f;
 
+    [Header("lightning")]
+    [SerializeField] private Light sun;
+    [SerializeField] private Light moon;
+    [SerializeField] private float sunIntensity = 1f;
+    [SerializeField] private float moonIntensity = 0.25f;
+    [SerializeField] private float sunriseHour = 6f;
+    [SerializeField] private float lightYaw = -30f;
+
     [Header("questsTimer")]
     [SerializeField] private QuestManager questManager;
 
@@ -41,6 +49,23 @@ public class Clock : MonoBehaviour
 
         float zAngle = 270f - GetHour() * 15f;
         dayNightCircle.rectTransform.localEulerAngles = new Vector3(0, 0, zAngle);
+    }
+
+    private void UpdateLightning()
+    {
+        if (sun == null || moon == null)
+            return;
+
+        float sunAngle = (GetHour() - sunriseHour) * 15f;
+
+        sun.transform.rotation = Quaternion.Euler(sunAngle, lightYaw, 0f);
+        moon.transform.rotation = Quaternion.Euler(sunAngle + 180f, lightYaw, 0f);
+
+        float sunHeight = -sun.transform.forward.y;
+        float moonHeight = -moon.transform.forward.y;
+
+        sun.intensity = sunIntensity * Mathf.Clamp01(sunHeight * 4f);
+        moon.intensity = moonIntensity * Mathf.Clamp01(moonHeight * 4f);
     }
 
     private void UpdateTimeText()
@@ -106,6 +131,7 @@ public class Clock : MonoBehaviour
         UpdateDayText();
         UpdateClockVisual();
         UpdateTimeText();
+        UpdateLightning();
     }
 
     // Update is called once per frame
@@ -122,5 +148,6 @@ public class Clock : MonoBehaviour
 
         UpdateClockVisual();
         UpdateTimeText();
+        UpdateLightning();
     }
 }

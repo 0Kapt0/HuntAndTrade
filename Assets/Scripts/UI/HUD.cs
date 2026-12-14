@@ -23,6 +23,11 @@ public class HUD : MonoBehaviour
     [Header("weapon")]
     [SerializeField] private TMP_Text weaponNameText;
     [SerializeField] private TMP_Text ammoText;
+    [SerializeField] private GameObject weaponIcon;
+    [SerializeField] private GameObject ammoIcon;
+    [SerializeField] private GameObject keyIcon1;
+    [SerializeField] private GameObject keyIcon2;
+    [SerializeField] private GameObject nameIcon;
 
     [Header("status")]
     [SerializeField] private GameObject playerStunnedIcon;
@@ -40,6 +45,7 @@ public class HUD : MonoBehaviour
     [SerializeField] private TMP_Text questTitle2;
     [SerializeField] private TMP_Text animal2;
     [SerializeField] private TMP_Text daysLeft;
+    [SerializeField] private GameObject infoPanel;
 
     [Header("action")]
     [SerializeField] private Image backgroundAction;
@@ -55,7 +61,10 @@ public class HUD : MonoBehaviour
             return;
 
         if (Keyboard.current.tabKey.wasPressedThisFrame)
+        {
             questPanel.SetActive(!questPanel.activeSelf);
+            infoPanel.SetActive(!infoPanel.activeSelf);
+        }
     }
 
     private void Awake()
@@ -101,22 +110,27 @@ public class HUD : MonoBehaviour
         if (ammoText != null)
             ammoText.gameObject.SetActive(weaponState != WeaponState.Holstered);
 
+        if (weaponIcon  != null)
+            weaponIcon.gameObject.SetActive(weaponState != WeaponState.Holstered);
+
+        if (ammoIcon != null)
+            ammoIcon.gameObject.SetActive(weaponState != WeaponState.Holstered);
+
+        if (keyIcon1 != null)
+            keyIcon1.gameObject.SetActive(weaponState != WeaponState.Holstered);
+
+        if (keyIcon2 != null)
+            keyIcon2.gameObject.SetActive(weaponState != WeaponState.Holstered);
+
+        if (nameIcon != null)
+            nameIcon.gameObject.SetActive(weaponState != WeaponState.Holstered);
+
         if (weaponNameText != null && playerShooting != null && playerShooting.Data != null)
         {
             weaponNameText.text = weaponState == WeaponState.Holstered ? "" : playerShooting.Data.DisplayName;
         }
 
         UpdateCrosshair();
-    }
-
-    private QuestSO GetQuestForDay(int day, int slotIndex)
-    {
-        int index = (day -1) * 2 + slotIndex;
-
-        if (index < 0 || index >= questManager.AllQuests.Count)
-            return null;
-
-        return questManager.AllQuests[index];
     }
 
     private string FormatQuestTitle(QuestSO questSO)
@@ -165,10 +179,9 @@ public class HUD : MonoBehaviour
 
     private void RefreshQuestUI()
     {
-        QuestSO quest1 = GetQuestForDay(currentDay, 0);
-        QuestSO quest2 = GetQuestForDay(currentDay, 1);
+        QuestSO current = questManager != null ? questManager.CurrentQuest?.Definition : null;
 
-        SetQuests(FormatQuestTitle(quest1), FormatQuestProgress(quest1), FormatQuestTitle(quest2), FormatQuestProgress(quest2));
+        SetQuests(FormatQuestTitle(current), FormatQuestProgress(current), "", "");
     }
 
     private void HandleObjectiveProgressed(RuntimeQuestData quest, RuntimeObjective objective)
@@ -259,7 +272,10 @@ public class HUD : MonoBehaviour
     private void Start()
     {
         if (questPanel != null)
+        {
             questPanel.SetActive(false);
+            infoPanel.SetActive(true);
+        }
 
         SetAction("");
         RefreshAll();
@@ -353,7 +369,6 @@ public class HUD : MonoBehaviour
     // Update is called once per frame
     private void Update()
     {
-        UpdateCrosshair();
         UpdateStatusIcon();
         ToggleQuestPanel();
 
