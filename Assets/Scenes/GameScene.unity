@@ -119,17 +119,6 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!114 &218791585 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: -7340769117641352475, guid: 6fe78c962756a80449b32356cda2360f, type: 3}
-  m_PrefabInstance: {fileID: 2065623693}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 539560935}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a3e23f5e894142b49a2eae6579e6b314, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Fox
 --- !u!4 &218791586 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8395687464326372666, guid: 6fe78c962756a80449b32356cda2360f, type: 3}
@@ -909,17 +898,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d285e1ef911ab0743ae3b8ada50258fc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerShooting
---- !u!114 &1112833390 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2526637100671636788, guid: c715d8e7e7ff7b04088af2c5c9a507bf, type: 3}
-  m_PrefabInstance: {fileID: 1112833387}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1408759527}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8cd079535c66d444285c085774f3b43f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::QuantumTek.QuantumTravel.QT_MapObject
 --- !u!114 &1169365132 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1597309116911299944, guid: fccb252fd01f67647ba5ac0eb65cb08e, type: 3}
@@ -983,7 +961,7 @@ PrefabInstance:
     - target: {fileID: 2450487097074555048, guid: 15049cf338cd9e54cbb44322bb14eeac, type: 3}
       propertyPath: ReferenceObject
       value: 
-      objectReference: {fileID: 1112833390}
+      objectReference: {fileID: 0}
     - target: {fileID: 3258008261628466888, guid: 15049cf338cd9e54cbb44322bb14eeac, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -1375,17 +1353,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 1507223671344762635, guid: 15049cf338cd9e54cbb44322bb14eeac, type: 3}
   m_PrefabInstance: {fileID: 1323331059}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1778818975 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3010680423236137662, guid: 7afd3f860f2adc04f8a930a4ddc67e48, type: 3}
-  m_PrefabInstance: {fileID: 1951413659}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1419133532}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 933e08c48d20b754095bc08240eb18b9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AnimalBase
 --- !u!4 &1778818976 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6034619993435428749, guid: 7afd3f860f2adc04f8a930a4ddc67e48, type: 3}
@@ -1511,11 +1478,11 @@ PrefabInstance:
     - target: {fileID: 6414114055222959942, guid: fccb252fd01f67647ba5ac0eb65cb08e, type: 3}
       propertyPath: 'behavioursToPause.Array.data[2]'
       value: 
-      objectReference: {fileID: 1778818975}
+      objectReference: {fileID: 0}
     - target: {fileID: 6414114055222959942, guid: fccb252fd01f67647ba5ac0eb65cb08e, type: 3}
       propertyPath: 'behavioursToPause.Array.data[3]'
       value: 
-      objectReference: {fileID: 218791585}
+      objectReference: {fileID: 0}
     - target: {fileID: 7033694508384753275, guid: fccb252fd01f67647ba5ac0eb65cb08e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 85.74868
