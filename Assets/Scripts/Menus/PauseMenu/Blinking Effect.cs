@@ -18,12 +18,15 @@ public class NewMonoBehaviourScript : MonoBehaviour
 
     private void OnEnable()
     {
+        pausedTitle.alpha = 1f;
         StartCoroutine(Blink());
     }
 
     private void OnDisable()
     {
         StopAllCoroutines();
+        pausedTitle.alpha = 1f;
+        _isVisible = false;
     }
 
     private IEnumerator Blink()
