@@ -78,6 +78,7 @@ StyleCopReport.xml
 *_h.h
 *.ilk
 *.obj
+!/Assets/Imports/Entities/*.obj
 *.iobj
 *.pch
 *.pdb
