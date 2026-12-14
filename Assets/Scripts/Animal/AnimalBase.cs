@@ -16,6 +16,7 @@ public class AnimalBase : MonoBehaviour
     public Transform player;
 
     [SerializeField] private Animator animator;
+    [SerializeField] private float turnSharpness = 8f;   // higher = snappier, lower = heavier
 
     protected float alertTimer;
     protected float reactionDelay;
@@ -75,6 +76,7 @@ public class AnimalBase : MonoBehaviour
         // ALERT: reaction time countdown
         if (currentState == AnimalState.Alert)
         {
+            FaceDirection(player.position - transform.position);
             WhileAlert();
 
             alertTimer += Time.deltaTime;
@@ -101,7 +103,7 @@ public class AnimalBase : MonoBehaviour
             }
         }
 
-        UpdateAnimator();
+        UpdateMovementEffects();
     }
     
     // Default: roam around the spawn point. Children can replace it.
@@ -134,13 +136,6 @@ public class AnimalBase : MonoBehaviour
         transform.position = Vector3.MoveTowards(
             transform.position, roamTarget, animalData.walkSpeed * Time.deltaTime);
 
-        // face the direction of travel
-        Vector3 direction = roamTarget - transform.position;
-        if (direction.sqrMagnitude > 0.001f)
-        {
-            transform.rotation = Quaternion.LookRotation(direction);
-        }
-
         // arrived: rest, then choose a new point next time
         if (Vector3.Distance(transform.position, roamTarget) < 0.1f)
         {
@@ -148,16 +143,36 @@ public class AnimalBase : MonoBehaviour
             roamPauseTimer = animalData.roamPauseTime;
         }
     }
-    
-    private void UpdateAnimator()
+
+    protected void FaceDirection(Vector3 direction)
     {
-        if (animator == null || Time.deltaTime <= 0f) return;
+        direction.y = 0f;
+        if (direction.sqrMagnitude < 0.0001f) return;   // no direction, no rotation
+
+        Quaternion target = Quaternion.LookRotation(direction);
+        float t = 1f - Mathf.Exp(-turnSharpness * Time.deltaTime);
+        transform.rotation = Quaternion.Slerp(transform.rotation, target, t);
+    }
+
+    private void UpdateMovementEffects()
+    {
+        if (Time.deltaTime <= 0f) return;
 
         Vector3 moved = transform.position - lastPosition;
         moved.y = 0f;
-        float currentSpeed = moved.magnitude / Time.deltaTime;
+        float speed = moved.magnitude / Time.deltaTime;
 
-        animator.SetFloat("Speed", currentSpeed);
+        // turn toward the direction of travel, only when really moving
+        if (speed > 0.1f && currentState != AnimalState.Down)
+        {
+            FaceDirection(moved);
+        }
+
+        if (animator != null)
+        {
+            animator.SetFloat("Speed", speed);
+        }
+
         lastPosition = transform.position;
     }
 
