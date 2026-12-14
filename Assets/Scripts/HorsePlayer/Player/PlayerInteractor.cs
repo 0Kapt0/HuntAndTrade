@@ -26,14 +26,30 @@ public class PlayerInteractor : MonoBehaviour
 
     void Update()
     {
-        current = FindInteractable();
+        UpdateCurrentInteractable();
+        HandleInteractInput();
+        HandleDropInput();
+        UpdatePrompt();
+    }
 
-        if (controls.Player.Interact.WasPressedThisFrame() && current != null)
+    void UpdateCurrentInteractable()
+    {
+        current = FindInteractable();
+    }
+
+    void HandleInteractInput()
+    {
+        bool interactPressed = controls.Player.Interact.WasPressedThisFrame();
+        if (interactPressed && current != null)
         {
             current.Interact(this);
         }
+    }
 
-        if (controls.Player.Drop.WasPressedThisFrame() && Carry.HasCarried)
+    void HandleDropInput()
+    {
+        bool dropPressed = controls.Player.Drop.WasPressedThisFrame();
+        if (dropPressed && Carry.HasCarried)
         {
             Carry.Drop();
         }
@@ -45,6 +61,7 @@ public class PlayerInteractor : MonoBehaviour
         if (!Physics.Raycast(ray, out RaycastHit hit, interactRange, interactMask))
             return null;
 
+
         IInteractable target = hit.collider.GetComponentInParent<IInteractable>();
         if (target == null || !target.CanInteract(this)) return null;
         return target;
@@ -52,7 +69,9 @@ public class PlayerInteractor : MonoBehaviour
 
     void UpdatePrompt()
     {
-        if (promptText == null) return;
-        promptText.text = current != null ? current.GetPrompt(this) : "";
+        if (HUD.Instance == null) return;
+
+        string promptMessage = current != null ? current.GetPrompt(this) : "";
+        HUD.Instance.SetAction(promptMessage);
     }
 }

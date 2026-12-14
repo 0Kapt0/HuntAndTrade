@@ -10,7 +10,7 @@ public class AnimalInteractable : MonoBehaviour, IInteractable
     public bool CanInteract(PlayerInteractor player)
         => animal.CanBeCollected && !player.Carry.HasCarried;
 
-    public string GetPrompt(PlayerInteractor player) => "Prendre " + animal.animalData.animalName;
+    public string GetPrompt(PlayerInteractor player) => "Pick Up : E " + animal.animalData.animalName;
 
     public void Interact(PlayerInteractor player)
         => player.Carry.Carry(animal);
