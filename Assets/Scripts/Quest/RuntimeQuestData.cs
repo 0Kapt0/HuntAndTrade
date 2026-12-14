@@ -15,6 +15,7 @@ public enum QuestState
 public sealed class RuntimeObjective
 {
     public HuntedAnimal Animal { get; }
+    public BiomeType Biome { get; }
     public int Required { get; }
     public int Current { get; private set; }
     public bool IsDone => Current >= Required;
@@ -22,6 +23,7 @@ public sealed class RuntimeObjective
     public RuntimeObjective(BountyObjective source)
     {
         Animal = source.Animal;
+        Biome = source.Biome;
         Required = source.Count;
     }
 

@@ -15,6 +15,17 @@ MonoBehaviour:
   questId: 9
   title: Deep in the Pines
   description: 
+  offerDialogues:
+  - dialogue: "Nothing better than waking up to hunt nature\u2019s wild beasts, Hit
+      me butch what you got for me"
+    playerDialogue: 1
+  - dialogue: Two wild boars and a buck from Pine Edge in five minutes. The outlaws
+      has a large supper order, and they need time to prepare it.
+    playerDialogue: 0
+  - dialogue: "Oh they aint inviting hunters over? Hahaha, I\u2019ll start at Pine
+      Edge."
+    playerDialogue: 1
+  biome: 0
   objectives:
   - animal: 7
     count: 2
