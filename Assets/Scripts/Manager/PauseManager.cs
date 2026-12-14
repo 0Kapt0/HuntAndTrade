@@ -29,6 +29,7 @@ public class PauseManager : MonoBehaviour
 
         Instance = this;
         controls = new Controls();
+        KeyBindingStorage.Load(controls.asset);
         wasEnabledBeforePause = new bool[behavioursToPause.Length];
 
         ResetPauseState();
@@ -36,11 +37,14 @@ public class PauseManager : MonoBehaviour
 
     private void OnEnable()
     {
+        KeyBindingStorage.Load(controls.asset);
+        KeyBindingStorage.BindingsChanged += ReloadBindings;
         controls?.Player.Enable();
     }
 
     private void OnDisable()
     {
+        KeyBindingStorage.BindingsChanged -= ReloadBindings;
         controls?.Player.Disable();
     }
 
@@ -181,5 +185,9 @@ public class PauseManager : MonoBehaviour
     {
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
+    }
+    private void ReloadBindings()
+    {
+        KeyBindingStorage.Load(controls.asset);
     }
 }
