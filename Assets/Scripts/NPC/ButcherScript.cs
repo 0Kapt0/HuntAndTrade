@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class ButcherScript : MonoBehaviour
+public class ButcherScript : MonoBehaviour, IInteractable
 {
     private static readonly int TalkHash = Animator.StringToHash("Talk");
 
@@ -12,27 +12,39 @@ public class ButcherScript : MonoBehaviour
     [Tooltip("Said when a quest is running, or when there is no quest left to give.")]
     [SerializeField, TextArea] private string loopDialogue;
 
-    [Tooltip("Quests given in order. Must also be in the QuestManager catalogue.")]
-    [SerializeField] private List<QuestSO> questsToGive;
+    [Tooltip("Empty object placed at the butcher's head. The player looks at it during dialogues.")]
+    [SerializeField] private Transform headTarget;
 
-    private int offerIndex;
+    private bool isTalking;
+    private PlayerDialogueLock playerLock;
 
-    public static event Action<Dialogue> butcherTalking;
-
-    private void OnEnable()
-    {
-        //PlayerInteraction.OnInteract += HandleInteract; // Replace with the real name of your interaction event
-    }
+    /// <summary>
+    /// Raised when the butcher starts a conversation.
+    /// Parameters: the lines to play, and a callback the listener must invoke
+    /// once the player has read every line.
+    /// </summary>
+    public static event Action<IReadOnlyList<Dialogue>, Action> butcherTalking;
 
     private void OnDisable()
     {
-        //PlayerInteraction.OnInteract -= HandleInteract;
+        DialogueUI.lineStarted -= HandleLineStarted;
     }
 
-    // The interaction event is global, so ignore interactions with other NPCs
-    private void HandleInteract(GameObject target)
+    public bool CanInteract(PlayerInteractor player)
     {
-        if (target != gameObject) return;
+        // The butcher cannot be interrupted while a conversation is running
+        return player != null && !isTalking;
+    }
+
+    public string GetPrompt(PlayerInteractor player)
+    {
+        return "E Talk to Butcher";
+    }
+
+    public void Interact(PlayerInteractor player)
+    {
+        // The lock component lives on the player
+        playerLock = player.GetComponent<PlayerDialogueLock>();
         Interact();
     }
 
@@ -42,6 +54,9 @@ public class ButcherScript : MonoBehaviour
     /// </summary>
     private void Interact()
     {
+        // Safety net in case Interact is called without going through CanInteract
+        if (isTalking) return;
+
         if (questManager.HasActiveQuest)
         {
             // Hunting is done: hand the quest in, then continue with the next offer
@@ -53,7 +68,8 @@ public class ButcherScript : MonoBehaviour
             }
         }
 
-        QuestSO next = GetNextQuest();
+        // The butcher gives every quest of the catalogue, in order
+        QuestSO next = questManager.GetNextQuest();
         if (next == null)
         {
             // No quest left to give
@@ -61,47 +77,51 @@ public class ButcherScript : MonoBehaviour
             return;
         }
 
-        PlayOffer(next);
-    }
-
-    /// <summary>Plays the next line of the offer scene, and starts the quest after the last one.</summary>
-    private void PlayOffer(QuestSO quest)
-    {
-        IReadOnlyList<Dialogue> lines = quest.OfferDialogues;
-
-        if (offerIndex < lines.Count)
-            Say(lines[offerIndex++]);
-
-        // Last line played: the quest starts
-        if (offerIndex >= lines.Count)
-        {
-            offerIndex = 0;
-            questManager.TryStartQuest(quest);
-        }
-    }
-
-    /// <summary>Returns the first quest of the list that is not completed yet, or null.</summary>
-    private QuestSO GetNextQuest()
-    {
-        foreach (QuestSO quest in questsToGive)
-        {
-            if (!questManager.IsCompleted(quest))
-                return quest;
-        }
-        return null;
+        // The quest starts only once the player has read the whole offer
+        Talk(next.OfferDialogues, () => questManager.TryStartQuest(next));
     }
 
     private void SayLoop()
     {
-        Say(new Dialogue { dialogue = loopDialogue, playerDialogue = false });
+        Talk(new[] { new Dialogue { dialogue = loopDialogue, playerDialogue = false } }, null);
     }
 
-    /// <summary>Raises the dialogue event and plays the talk animation (butcher lines only).</summary>
-    private void Say(Dialogue line)
+    /// <summary>Plays the talk animation, only when the line is spoken by the butcher.</summary>
+    private void HandleLineStarted(Dialogue line)
     {
         if (!line.playerDialogue)
             animator.SetTrigger(TalkHash);
+    }
 
-        butcherTalking?.Invoke(line);
+    /// <summary>Sends a conversation to the UI and calls onFinished when it is over.</summary>
+    private void Talk(IReadOnlyList<Dialogue> lines, Action onFinished)
+    {
+        // No UI listening: skip the conversation so the quest flow is never blocked
+        if (butcherTalking == null)
+        {
+            onFinished?.Invoke();
+            return;
+        }
+
+        isTalking = true;
+
+        // Listen to the UI so the talk animation plays on each butcher line
+        DialogueUI.lineStarted += HandleLineStarted;
+
+        // Freeze the player and make them look at the butcher's head
+        if (playerLock != null)
+            playerLock.Lock(headTarget != null ? headTarget : transform);
+
+        butcherTalking.Invoke(lines, () =>
+        {
+            isTalking = false;
+            DialogueUI.lineStarted -= HandleLineStarted;
+
+            // Give the control back to the player
+            if (playerLock != null)
+                playerLock.Unlock();
+
+            onFinished?.Invoke();
+        });
     }
 }

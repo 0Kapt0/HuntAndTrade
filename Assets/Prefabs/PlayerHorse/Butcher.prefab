@@ -71,15 +71,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButcherScript
   animator: {fileID: 896864464329138777}
-  dialogueList:
-  - dialogue: Howdy there partner, what type of quests you got for me today?
-    playerDialogue: 1
-  - dialogue: Morning. Bring me two rabbits from the Meadow in four minutes. The
-      outlaw is picking them up for lunch.
-    playerDialogue: 0
-  - dialogue: "You bet, I\u2019ll start in the Meadow."
-    playerDialogue: 1
+  questManager: {fileID: 0}
   loopDialogue: You do not have unlimited, I advise you to start hunting.
+  headTarget: {fileID: 7933276417567884306}
 --- !u!136 &8748398165892177220
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -199,6 +193,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0925457c2b2fe9f4a8747c59013d56d4, type: 3}
+--- !u!4 &7933276417567884306 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 442490, guid: 0925457c2b2fe9f4a8747c59013d56d4, type: 3}
+  m_PrefabInstance: {fileID: 7933276417567540328}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &7933276417567946910 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 408822, guid: 0925457c2b2fe9f4a8747c59013d56d4, type: 3}

@@ -32,6 +32,17 @@ public class QuestManager : MonoBehaviour
         return quest != null && completedQuestIds.Contains(quest.QuestId);
     }
 
+    /// <summary>Returns the first quest of the catalogue that is not completed yet, or null.</summary>
+    public QuestSO GetNextQuest()
+    {
+        foreach (QuestSO quest in allQuests)
+        {
+            if (!IsCompleted(quest))
+                return quest;
+        }
+        return null;
+    }
+
     /// <summary>Starts a quest from the catalogue. Refused if a quest is already running.</summary>
     public bool TryStartQuest(QuestSO quest)
     {
