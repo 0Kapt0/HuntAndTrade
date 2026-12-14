@@ -15,6 +15,16 @@ MonoBehaviour:
   questId: 10
   title: Trail Pair
   description: 
+  offerDialogues:
+  - dialogue: Here you go butch got them for ya.
+    playerDialogue: 1
+  - dialogue: "Bring me a badger and a coyote from Scrub Trail in four minutes. The
+      trader\u2019s cart leaves after that."
+    playerDialogue: 0
+  - dialogue: "Why so serious its a coyote and a badger but I\u2019ll head down the
+      trail."
+    playerDialogue: 1
+  biome: 0
   objectives:
   - animal: 4
     count: 1

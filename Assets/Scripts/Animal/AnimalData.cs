@@ -26,4 +26,5 @@ public class AnimalData : ScriptableObject
     public float closeTriggerDistance;
     public float closeReactionTime;
     public float stunDuration;
+    public bool isLarge = false;
 }

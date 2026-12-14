@@ -15,6 +15,15 @@ MonoBehaviour:
   questId: 1
   title: First Hunt
   description: 
+  offerDialogues:
+  - dialogue: Howdy there partner, what type of quests you got for me today?
+    playerDialogue: 1
+  - dialogue: Morning. Bring me two rabbits from the Meadow in four minutes. The
+      outlaw is picking them up for lunch.
+    playerDialogue: 0
+  - dialogue: "You bet, I\u2019ll start in the Meadow."
+    playerDialogue: 1
+  biome: 0
   objectives:
   - animal: 0
     count: 2
