@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
@@ -66,12 +67,17 @@ public class PlayerController : MonoBehaviour
 
     private void OnEnable()
     {
+        KeyBindingStorage.Load(controls.asset);
+        KeyBindingStorage.BindingsChanged += ReloadBindings;
+
         controls.Player.Enable();
         LockCursor();
     }
 
     private void OnDisable()
     {
+        KeyBindingStorage.BindingsChanged -= ReloadBindings;
+
         controls.Player.Disable();
     }
 
@@ -210,5 +216,10 @@ public class PlayerController : MonoBehaviour
 
         float speed = new Vector3(targetVelocity.x, 0f, targetVelocity.z).magnitude;
         animator.SetFloat("Speed", speed);
+    }
+
+    public void ReloadBindings()
+    {
+        KeyBindingStorage.Load(controls.asset);
     }
 }
