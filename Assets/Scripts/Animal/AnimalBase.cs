@@ -34,13 +34,19 @@ public class AnimalBase : MonoBehaviour
     private Vector3 originalScale;
     private Renderer[] renderers;
 
+    [SerializeField] private float deathPush = 2f;   // strength of the shove when the animal dies
+    private Rigidbody[] ragdollBodies;
+
+    // true only if the prefab really has an animation to play
+    private bool HasAnimation
+    {
+        get { return animator != null && animator.runtimeAnimatorController != null; }
+    }
+
     public bool CanBeCollected => currentState == AnimalState.Down;
 
     protected virtual void Start()
     {
-        originalScale = transform.lossyScale;
-        renderers = GetComponentsInChildren<Renderer>();
-
         if (player == null)
         {
             GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
@@ -55,10 +61,17 @@ public class AnimalBase : MonoBehaviour
             animator = GetComponentInChildren<Animator>();
         }
 
-        lastPosition = transform.position;
-        spawnPosition = transform.position;     
+        // ragdoll bones stay asleep while the animal is alive
+        ragdollBodies = GetComponentsInChildren<Rigidbody>();
+        foreach (Rigidbody body in ragdollBodies)
+        {
+            body.isKinematic = true;
+        }
 
-        if (animator != null)
+        lastPosition = transform.position;
+        spawnPosition = transform.position;
+
+        if (HasAnimation)
         {
             animator.SetBool("IsDead", false);
         }
