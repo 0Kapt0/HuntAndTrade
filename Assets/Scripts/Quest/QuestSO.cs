@@ -14,6 +14,13 @@ public enum HuntedAnimal
     Elk
 }
 
+public enum BiomeType
+{
+    Meadow,
+    ScrubTrail,
+    PineEdge
+}
+
 [System.Serializable]
 public struct BountyObjective
 {

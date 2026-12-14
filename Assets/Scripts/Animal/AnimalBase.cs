@@ -1,0 +1,223 @@
+using UnityEngine;
+
+public enum AnimalState
+{
+    Idle,
+    Alert,
+    Moving,
+    Stopped,
+    Down
+}
+
+public class AnimalBase : MonoBehaviour
+{
+    public AnimalState currentState = AnimalState.Idle;
+    public AnimalData animalData;
+    public Transform player;
+
+    [SerializeField] private Animator animator;
+
+    protected float alertTimer;
+    protected float reactionDelay;
+    protected Vector3 moveStartPosition;
+    protected Vector3 fleeDirection;
+
+    private Vector3 lastPosition;
+
+
+    private Vector3 spawnPosition;      
+    private Vector3 roamTarget;         
+    private bool hasRoamTarget;
+    private float roamPauseTimer;
+
+    protected virtual void Start()
+    {
+        if (player == null)
+        {
+            GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
+            if (playerObject != null)
+            {
+                player = playerObject.transform;
+            }
+        }
+
+        if (animator == null)
+        {
+            animator = GetComponentInChildren<Animator>();
+        }
+
+        lastPosition = transform.position;
+        spawnPosition = transform.position;     
+
+        if (animator != null)
+        {
+            animator.SetBool("IsDead", false);
+        }
+    }
+
+    void Update()
+    {
+        // IDLE: roam around, and wait for a trigger
+        if (currentState == AnimalState.Idle)
+        {
+            if (CheckTrigger())
+            {
+                currentState = AnimalState.Alert;
+                alertTimer = 0f;
+                Debug.Log(animalData.animalName + " is now alert!");
+            }
+            else
+            {
+                Roam();     
+            }
+        }
+
+        // ALERT: reaction time countdown
+        if (currentState == AnimalState.Alert)
+        {
+            WhileAlert();
+
+            alertTimer += Time.deltaTime;
+            if (alertTimer >= reactionDelay)
+            {
+                fleeDirection = ChooseDirection();
+
+                moveStartPosition = transform.position;
+                currentState = AnimalState.Moving;
+                Debug.Log(animalData.animalName + " starts moving!");
+            }
+        }
+
+        // MOVING: run, then stop once the run distance is covered
+        if (currentState == AnimalState.Moving)
+        {
+            Flee();
+
+            float distanceRun = Vector3.Distance(transform.position, moveStartPosition);
+            if (distanceRun >= animalData.runDistance)
+            {
+                currentState = AnimalState.Stopped;
+                Debug.Log(animalData.animalName + " has stopped.");
+            }
+        }
+
+        UpdateAnimator();
+    }
+    
+    // Default: roam around the spawn point. Children can replace it.
+    protected virtual Vector3 GetRoamCenter()
+    {
+        return spawnPosition;
+    }
+    
+    protected virtual void Roam()
+    {
+        if (animalData.roamRadius <= 0f) return;    // roaming disabled for this animal
+
+        // resting between two walks
+        if (roamPauseTimer > 0f)
+        {
+            roamPauseTimer -= Time.deltaTime;
+            return;
+        }
+
+        // pick a new random point in the circle
+        if (!hasRoamTarget)
+        {
+            Vector2 offset = Random.insideUnitCircle * animalData.roamRadius;
+            roamTarget = GetRoamCenter() + new Vector3(offset.x, 0f, offset.y);
+            roamTarget.y = transform.position.y;
+            hasRoamTarget = true;
+        }
+
+        // walk toward it (never beyond it)
+        transform.position = Vector3.MoveTowards(
+            transform.position, roamTarget, animalData.walkSpeed * Time.deltaTime);
+
+        // face the direction of travel
+        Vector3 direction = roamTarget - transform.position;
+        if (direction.sqrMagnitude > 0.001f)
+        {
+            transform.rotation = Quaternion.LookRotation(direction);
+        }
+
+        // arrived: rest, then choose a new point next time
+        if (Vector3.Distance(transform.position, roamTarget) < 0.1f)
+        {
+            hasRoamTarget = false;
+            roamPauseTimer = animalData.roamPauseTime;
+        }
+    }
+    
+    private void UpdateAnimator()
+    {
+        if (animator == null || Time.deltaTime <= 0f) return;
+
+        Vector3 moved = transform.position - lastPosition;
+        moved.y = 0f;
+        float currentSpeed = moved.magnitude / Time.deltaTime;
+
+        animator.SetFloat("Speed", currentSpeed);
+        lastPosition = transform.position;
+    }
+
+    protected float DistanceToPlayer()
+    {
+        return Vector3.Distance(transform.position, player.position);
+    }
+
+    protected Transform FindMarker(string markerName)
+    {
+        GameObject marker = GameObject.Find(markerName);
+        return marker != null ? marker.transform : null;
+    }
+    
+    protected virtual bool CheckTrigger()
+    {
+        if (DistanceToPlayer() <= animalData.triggerDistance)
+        {
+            reactionDelay = animalData.reactionTime;
+            return true;
+        }
+        return false;
+    }
+
+    protected virtual void WhileAlert()
+    {
+
+    }
+
+    protected virtual void Flee()
+    {
+        transform.position += fleeDirection * animalData.runSpeed * Time.deltaTime;
+    }
+
+    protected virtual Vector3 ChooseDirection()
+    {
+        Vector3 away = transform.position - player.position;
+        away.y = 0f;
+        return away.normalized;
+    }
+
+    public void Hit()
+    {
+        if (currentState == AnimalState.Down) return;
+
+        currentState = AnimalState.Down;
+
+        if (animator != null)
+        {
+            animator.SetBool("IsDead", true);
+        }
+
+        Debug.Log(animalData.animalName + " is down!");
+    }
+
+    public void Collect()
+    {
+        if (currentState != AnimalState.Down) return;
+
+        Debug.Log(animalData.animalName + " collected!");
+        Destroy(gameObject);
+    }
+}

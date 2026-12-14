@@ -1,8 +1,10 @@
+using System;
 using UnityEngine;
 
 public class WindowDisplay : MonoBehaviour
 {
     [SerializeField] GameObject windowToDisplay;
+    [SerializeField] bool doResume = false;
 
     public void Show()
     {
@@ -13,6 +15,9 @@ public class WindowDisplay : MonoBehaviour
     {
         Debug.Log("WindowDisplay: Hide");
         windowToDisplay.SetActive(false);
-        PauseManager.Instance.Resume();
+        if (doResume)
+        {
+            PauseManager.Instance.Resume();
+        }
     }
 }

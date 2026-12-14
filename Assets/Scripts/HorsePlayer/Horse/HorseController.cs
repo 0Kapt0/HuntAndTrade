@@ -14,6 +14,7 @@ public class HorseController : MonoBehaviour
     [SerializeField] private float slowTurnSpeed = 120f;
     [SerializeField] private float fastTurnSpeed = 45f;
 
+    [SerializeField] private Animator horseAnimator;
     private Controls controls;
     private Rigidbody body;
 
@@ -54,6 +55,7 @@ public class HorseController : MonoBehaviour
     private void Update()
     {
         UpdateStunTimer();
+        horseAnimator.SetFloat("Speed", currentSpeed);
         ReadInput();
     }
 
