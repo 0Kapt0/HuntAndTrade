@@ -624,6 +624,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WindowDisplay
   windowToDisplay: {fileID: 8836683749244920093}
+  doResume: 1
 --- !u!224 &4859270743840848417 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 4103824802017134932, guid: 9c0f96b4eec641c40bbf37fae54209cf, type: 3}

@@ -7,7 +7,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float walkSpeed = 3f;
 
     [Header("Look")]
-    [SerializeField] private float lookSensitivity = 0.1f;
+    [SerializeField] public static float lookSensitivity = 0.2f;
     [SerializeField] private float maxPitchAngle = 80f;
     [SerializeField] private float maxMountedYawAngle = 150f;
 
