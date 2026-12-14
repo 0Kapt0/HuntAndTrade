@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BiomeConfig
   elements:
   - prefab: {fileID: 6906830690193866741, guid: 3595ba075729fec458abd9577f51845e, type: 3}
-    percentSpawn: 40
+    percentSpawn: 0.4
+    radius: 1.5
     elementGenerated:
     - {fileID: 0}
     - {fileID: 0}
@@ -97,7 +98,8 @@ MonoBehaviour:
     - {fileID: 0}
     - {fileID: 0}
   - prefab: {fileID: 5580235122429883281, guid: e527460148bf17741a2c17dffc4fb54a, type: 3}
-    percentSpawn: 40
+    percentSpawn: 0.4
+    radius: 1.5
     elementGenerated:
     - {fileID: 0}
     - {fileID: 0}
@@ -150,7 +152,8 @@ MonoBehaviour:
     - {fileID: 0}
     - {fileID: 0}
   - prefab: {fileID: 3757109599224033816, guid: 60467653c9024a94cbe4863e1b401660, type: 3}
-    percentSpawn: 95
+    percentSpawn: 0.95
+    radius: 1
     elementGenerated:
     - {fileID: 0}
     - {fileID: 0}
@@ -248,7 +251,8 @@ MonoBehaviour:
     - {fileID: 0}
     - {fileID: 0}
   - prefab: {fileID: 30244553050222735, guid: 73663df767caaeb4e8d8a22389f6b41f, type: 3}
-    percentSpawn: 30
+    percentSpawn: 0.3
+    radius: 0.5
     elementGenerated:
     - {fileID: 0}
     - {fileID: 0}
@@ -341,7 +345,8 @@ MonoBehaviour:
     - {fileID: 0}
     - {fileID: 0}
   - prefab: {fileID: 739240639354438539, guid: ab41e12e3193e5241a054da74ad6cee7, type: 3}
-    percentSpawn: 40
+    percentSpawn: 0.4
+    radius: 2.5
     elementGenerated:
     - {fileID: 0}
     - {fileID: 0}
@@ -384,7 +389,8 @@ MonoBehaviour:
     - {fileID: 0}
     - {fileID: 0}
   - prefab: {fileID: 3042332564047214823, guid: 2acc6353c8080714190f0cdc412ecd6b, type: 3}
-    percentSpawn: 35
+    percentSpawn: 0.35
+    radius: 1.5
     elementGenerated:
     - {fileID: 0}
     - {fileID: 0}
@@ -462,7 +468,8 @@ MonoBehaviour:
     - {fileID: 0}
     - {fileID: 0}
   - prefab: {fileID: 7549560119917370044, guid: 9d046103ca4c9b846a6b0017630ca7da, type: 3}
-    percentSpawn: 40
+    percentSpawn: 0.4
+    radius: 1.5
     elementGenerated:
     - {fileID: 0}
     - {fileID: 0}
@@ -540,7 +547,8 @@ MonoBehaviour:
     - {fileID: 0}
     - {fileID: 0}
   - prefab: {fileID: 6557918496105492796, guid: 94871858625b51e4e8fb27236a8b2efb, type: 3}
-    percentSpawn: 40
+    percentSpawn: 0.4
+    radius: 1.5
     elementGenerated:
     - {fileID: 0}
     - {fileID: 0}
@@ -618,7 +626,8 @@ MonoBehaviour:
     - {fileID: 0}
     - {fileID: 0}
   - prefab: {fileID: 2452613710419899469, guid: f5ba9e2973c6d8d4cad295b79e2a7f45, type: 3}
-    percentSpawn: 20
+    percentSpawn: 0.2
+    radius: 2.5
     elementGenerated:
     - {fileID: 0}
     - {fileID: 0}
@@ -696,7 +705,8 @@ MonoBehaviour:
     - {fileID: 0}
     - {fileID: 0}
   - prefab: {fileID: 5376390175986146221, guid: a6953db8e1209e74b8141f1e9847b94b, type: 3}
-    percentSpawn: 10
+    percentSpawn: 0.1
+    radius: 1.5
     elementGenerated:
     - {fileID: 0}
     - {fileID: 0}
@@ -774,7 +784,8 @@ MonoBehaviour:
     - {fileID: 0}
     - {fileID: 0}
   - prefab: {fileID: 6349486475167353718, guid: 15ddc642aad5d7e4489243dd22c050a2, type: 3}
-    percentSpawn: 5
+    percentSpawn: 0.05
+    radius: 7
     elementGenerated:
     - {fileID: 0}
     - {fileID: 0}

@@ -1,5 +1,10 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/Resources.meta
+guid: 9f23b27039c1e5e45b85c096483962fd
+folderAsset: yes
+========
 guid: 323b6c5712422e34cb0787b3e8eb5964
+>>>>>>>> main:Assets/Scenes/UI.unity.meta
 DefaultImporter:
   externalObjects: {}
   userData: 
