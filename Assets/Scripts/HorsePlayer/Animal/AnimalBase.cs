@@ -171,10 +171,17 @@ public class AnimalBase : MonoBehaviour
         GameObject marker = GameObject.Find(markerName);
         return marker != null ? marker.transform : null;
     }
-    
+
+    protected virtual float GetTriggerDistance()
+    {
+        // TODO: choose according to the player's posture (standing, mounted, crouched).
+        // For now the player is the horse, so we use the mounted distance.
+        return animalData.MountedTriggerDistance;
+    }
+
     protected virtual bool CheckTrigger()
     {
-        if (DistanceToPlayer() <= animalData.StandingtriggerDistance)
+        if (DistanceToPlayer() <= animalData.StandingTriggerDistance)
         {
             reactionDelay = animalData.reactionTime;
             return true;

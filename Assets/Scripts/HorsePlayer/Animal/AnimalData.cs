@@ -16,7 +16,7 @@ public class AnimalData : ScriptableObject
     public float runDistance;
     public float turnDistance;
 
-    public float StandingtriggerDistance;
+    public float StandingTriggerDistance;
     public float MountedTriggerDistance;
     public float CrouchedTriggerDistance;
 

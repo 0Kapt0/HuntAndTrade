@@ -17,7 +17,7 @@ public class CoyoteBehavior : AnimalBase
         }
 
         // Far trigger: only if the rifle is drawn
-        if (distance <= animalData.triggerDistance && rifleDrawn)
+        if (DistanceToPlayer() <= GetTriggerDistance())
         {
             reactionDelay = animalData.reactionTime;
             return true;
