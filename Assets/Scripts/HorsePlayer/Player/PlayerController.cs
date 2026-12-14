@@ -57,6 +57,8 @@ public class PlayerController : MonoBehaviour
     private void Awake()
     {
         controls = new Controls();
+        KeyBindingStorage.Load(controls.asset);
+        InteractableData.Initialize(controls.asset);
         body = GetComponent<Rigidbody>();
         cameraTransform = GetComponentInChildren<Camera>(true).transform;
 

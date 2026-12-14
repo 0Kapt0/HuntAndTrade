@@ -9,7 +9,7 @@ public class NewMonoBehaviourScript : MonoBehaviour
 
     [SerializeField] private float _blinkingTime = 0.5f;
 
-    private bool _isVisible = true;
+    private bool _isVisible = false;
 
     private void Awake()
     {

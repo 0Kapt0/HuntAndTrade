@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 
 public class KeyBinding : MonoBehaviour
 {
-    enum Key { MoveForward, MoveBackward, MoveLeft, MoveRight, Shoot, IronSights, DrawHolster, CollectDeliver, MountDesmount, Pause }
+    enum Key { MoveForward, MoveBackward, MoveLeft, MoveRight, Shoot, IronSights, DrawHolster, CollectDeliver, MountDesmount, Pause, Reload }
 
     [SerializeField] Key key;
     [SerializeField] InputActionAsset inputAsset;          // Glisse ici Controls.inputactions
@@ -201,6 +201,7 @@ public class KeyBinding : MonoBehaviour
             case Key.MoveRight: return "Move";
             case Key.Shoot: return "Attack";
             case Key.IronSights: return "Aim";
+            case Key.Reload: return "Reload";
             case Key.DrawHolster: return "DrawHolster";
             case Key.CollectDeliver: return "Interact";
             case Key.MountDesmount: return "Mount/Dismount";
