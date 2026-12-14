@@ -9,6 +9,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8263281457158439145}
+  - component: {fileID: 896864464329138777}
+  - component: {fileID: 6219381278916130722}
   - component: {fileID: 8748398165892177220}
   - component: {fileID: 5243875042500642591}
   m_Layer: 0
@@ -34,6 +36,50 @@ Transform:
   - {fileID: 7933276417567946910}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &896864464329138777
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2938861613952409219}
+  m_Enabled: 1
+  m_Avatar: {fileID: 9000000, guid: fd7d68a65822e4a44a9ef78850e64cfc, type: 3}
+  m_Controller: {fileID: 9100000, guid: 780b5d1643e39e3428c8c6b3d5083d7c, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &6219381278916130722
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2938861613952409219}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7554acb2ad7d1eb4e8330194cdb95bf5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButcherScript
+  animator: {fileID: 896864464329138777}
+  dialogueList:
+  - dialogue: Howdy there partner, what type of quests you got for me today?
+    playerDialogue: 1
+  - dialogue: Morning. Bring me two rabbits from the Meadow in four minutes. The
+      outlaw is picking them up for lunch.
+    playerDialogue: 0
+  - dialogue: "You bet, I\u2019ll start in the Meadow."
+    playerDialogue: 1
+  loopDialogue: You do not have unlimited, I advise you to start hunting.
 --- !u!136 &8748398165892177220
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -144,6 +190,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9551078, guid: 0925457c2b2fe9f4a8747c59013d56d4, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 780b5d1643e39e3428c8c6b3d5083d7c, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
