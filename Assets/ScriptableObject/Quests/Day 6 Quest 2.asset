@@ -15,6 +15,18 @@ MonoBehaviour:
   questId: 12
   title: Across the Reserve
   description: 
+  offerDialogues:
+  - dialogue: Didnt i tell you im the best hunter, i am, hit me with one thats harder
+      !
+    playerDialogue: 1
+  - dialogue: "One coyote from Scrub Trail and a buck and an elk from Pine Edge.
+      Bring all three back in four minutes. That\u2019s when the last customers collect
+      their orders."
+    playerDialogue: 0
+  - dialogue: "Making it really tight for me butch, but I\u2019ll take the horse
+      for the long trips."
+    playerDialogue: 1
+  biome: 0
   objectives:
   - animal: 2
     count: 1
