@@ -25,13 +25,17 @@ public class HUD : MonoBehaviour
     [SerializeField] private TMP_Text ammoText;
     [SerializeField] private GameObject weaponIcon;
     [SerializeField] private GameObject ammoIcon;
-    [SerializeField] private GameObject keyIcon1;
-    [SerializeField] private GameObject keyIcon2;
     [SerializeField] private GameObject nameIcon;
 
     [Header("status")]
     [SerializeField] private GameObject playerStunnedIcon;
     [SerializeField] private GameObject horseStunnedIcon;
+
+    [Header("alert")]
+    [SerializeField] private Clock clock;
+    [SerializeField] private GameObject alertPanel;
+    [SerializeField] private TMP_Text alertText;
+    [SerializeField] private float alertThreshold = 60f;
 
     [Header("crosshair")]
     [SerializeField] private Image crosshairPlayer;
@@ -46,6 +50,7 @@ public class HUD : MonoBehaviour
     [SerializeField] private TMP_Text animal2;
     [SerializeField] private TMP_Text daysLeft;
     [SerializeField] private GameObject infoPanel;
+    [SerializeField] private TMP_Text infoText;
 
     [Header("action")]
     [SerializeField] private Image backgroundAction;
@@ -116,12 +121,6 @@ public class HUD : MonoBehaviour
         if (ammoIcon != null)
             ammoIcon.gameObject.SetActive(weaponState != WeaponState.Holstered);
 
-        if (keyIcon1 != null)
-            keyIcon1.gameObject.SetActive(weaponState != WeaponState.Holstered);
-
-        if (keyIcon2 != null)
-            keyIcon2.gameObject.SetActive(weaponState != WeaponState.Holstered);
-
         if (nameIcon != null)
             nameIcon.gameObject.SetActive(weaponState != WeaponState.Holstered);
 
@@ -182,6 +181,9 @@ public class HUD : MonoBehaviour
         QuestSO current = questManager != null ? questManager.CurrentQuest?.Definition : null;
 
         SetQuests(FormatQuestTitle(current), FormatQuestProgress(current), "", "");
+
+        if (infoText != null)
+            infoText.text = (current != null ? current.Title : "") + "      Day " + currentDay;
     }
 
     private void HandleObjectiveProgressed(RuntimeQuestData quest, RuntimeObjective objective)
@@ -294,6 +296,32 @@ public class HUD : MonoBehaviour
         }
     }
 
+    private void UpdateFinalMinuteAlert()
+    {
+        if (alertPanel == null || alertText == null || clock == null)
+            return;
+
+        float remaining = clock.GetDaylightRemaining();
+        string label = "Daylight";
+
+        RuntimeQuestData quest = questManager != null ? questManager.CurrentQuest : null;
+
+        if (quest != null && quest.HasTimeLimit && quest.TimeRemaining < remaining)
+        {
+            remaining = quest.TimeRemaining;
+            label = "Quest";
+        }
+
+        bool show = remaining <= alertThreshold;
+        alertPanel.SetActive(show);
+
+        if (show)
+        {
+            int total = Mathf.CeilToInt(remaining);
+            alertText.text = label + " " + (total / 60) + ":" + (total % 60).ToString("00");
+        }
+    }
+
     private void RefreshAll()
     {
         if (playerShooting != null)
@@ -371,6 +399,7 @@ public class HUD : MonoBehaviour
     {
         UpdateStatusIcon();
         ToggleQuestPanel();
+        UpdateFinalMinuteAlert();
 
         if (questManager != null)
             RefreshQuestUI();

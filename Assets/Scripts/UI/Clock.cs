@@ -34,6 +34,16 @@ public class Clock : MonoBehaviour
     private float elapsed;
     private int currentDay;
 
+    public float GetDaylightRemaining()
+    {
+        float remaining = dayDuration - elapsed;
+
+        if (remaining < 0f)
+            remaining = 0f;
+
+        return remaining;
+    }
+
     private float GetHour()
     {
         if (dayDuration <= 0)
