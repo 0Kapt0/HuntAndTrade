@@ -8,7 +8,7 @@ public class Interactable : MonoBehaviour
     {
         if (animalName == InteractableData.AnimalName.None)
         {
-            Debug.LogError("Erreur: aucun nom d'animal saisi pour le pop up de commande de l'HUD", this);
+            Debug.LogError($"Erreur: aucun nom d'animal saisi pour le pop up de commande de l'HUD. Erreur déclenchée par {gameObject.name}", this);
         }
     }
 
