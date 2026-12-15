@@ -6,8 +6,6 @@ public class Clock : MonoBehaviour
 {
     [Header("clock")]
     [SerializeField] private Image dayNightCircle;
-    [SerializeField] private Image sunHalf;
-    [SerializeField] private Image moonHalf;
     [SerializeField] private TMP_Text timeText;
 
     [Header("cycle")]
@@ -61,7 +59,7 @@ public class Clock : MonoBehaviour
         dayNightCircle.rectTransform.localEulerAngles = new Vector3(0, 0, zAngle);
     }
 
-    private void UpdateLightning()
+    private void UpdateLighting()
     {
         if (sun == null || moon == null)
             return;
@@ -105,6 +103,12 @@ public class Clock : MonoBehaviour
             HUD.Instance.SetDay(currentDay, totalDays);
     }
 
+    private void UpdateHUD()
+    {
+        if (HUD.Instance != null)
+            HUD.Instance.SetDaylightRemaining(GetDaylightRemaining());
+    }
+
     private void StartDay()
     {
         dayDuration = Mathf.Max(1f, dayDuration);
@@ -139,9 +143,10 @@ public class Clock : MonoBehaviour
         StartDay();
 
         UpdateDayText();
+        UpdateHUD();
         UpdateClockVisual();
         UpdateTimeText();
-        UpdateLightning();
+        UpdateLighting();
     }
 
     // Update is called once per frame
@@ -156,8 +161,9 @@ public class Clock : MonoBehaviour
                 EndDay();
         }
 
+        UpdateHUD();
         UpdateClockVisual();
         UpdateTimeText();
-        UpdateLightning();
+        UpdateLighting();
     }
 }

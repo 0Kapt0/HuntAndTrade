@@ -2,12 +2,11 @@ using UnityEngine;
 
 public class MoonVisual : MonoBehaviour
 {
-    public Light moonLight;
-    public Transform cam;
-    public float distance = 800f;
-    public float angularSize = 6f;
+    [SerializeField] public Light moonLight;
+    [SerializeField] public Transform cam;
+    [SerializeField] public float distance = 800f;
+    [SerializeField] public float angularSize = 6f;
 
-    // Update is called once per frame
     private void LateUpdate()
     {
         if (moonLight == null || cam == null)

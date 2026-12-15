@@ -442,7 +442,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &3322291840880181476
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4568,10 +4568,10 @@ RectTransform:
   - {fileID: 6442465025419599935}
   - {fileID: 8886938720745314888}
   - {fileID: 7933284674335359329}
+  - {fileID: 3322291840880181476}
   - {fileID: 718977113009385213}
   - {fileID: 8313436902950638631}
   - {fileID: 3213762987767791583}
-  - {fileID: 3322291840880181476}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -4665,7 +4665,6 @@ MonoBehaviour:
   nameIcon: {fileID: 832332167386650512}
   playerStunnedIcon: {fileID: 0}
   horseStunnedIcon: {fileID: 0}
-  clock: {fileID: 2310667325870892806}
   alertPanel: {fileID: 1464282137081071181}
   alertText: {fileID: 3398187196654206486}
   alertThreshold: 60
@@ -4695,10 +4694,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Clock
   dayNightCircle: {fileID: 4524958112296986360}
-  sunHalf: {fileID: 3379393028573536251}
-  moonHalf: {fileID: 1716762814093114050}
   timeText: {fileID: 6185664866158768832}
-  dayDuration: 600
+  dayDuration: 5
   isRunning: 1
   startHour: 6
   endHour: 22
@@ -4730,7 +4727,6 @@ MonoBehaviour:
   winQuestsText: {fileID: 5246413680487339202}
   questsToWin: 6
   totalQuests: 12
-  menuSceneName: MainMenu
 --- !u!114 &5563304229528508367
 MonoBehaviour:
   m_ObjectHideFlags: 0

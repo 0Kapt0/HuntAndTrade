@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
+using System.Collections.Generic;
 using TMPro;
 
 public class HUD : MonoBehaviour
@@ -32,7 +33,6 @@ public class HUD : MonoBehaviour
     [SerializeField] private GameObject horseStunnedIcon;
 
     [Header("alert")]
-    [SerializeField] private Clock clock;
     [SerializeField] private GameObject alertPanel;
     [SerializeField] private TMP_Text alertText;
     [SerializeField] private float alertThreshold = 60f;
@@ -58,7 +58,7 @@ public class HUD : MonoBehaviour
 
     private RuntimeQuestData observedQuest;
     private int currentDay = 1;
-    private readonly System.Collections.Generic.HashSet<QuestSO> failedQuests = new();
+    private HashSet<QuestSO> failedQuests = new();
 
     private void ToggleQuestPanel()
     {
@@ -296,12 +296,14 @@ public class HUD : MonoBehaviour
         }
     }
 
+    private float daylightRemaining = float.MaxValue;
+
     private void UpdateFinalMinuteAlert()
     {
-        if (alertPanel == null || alertText == null || clock == null)
+        if (alertPanel == null || alertText == null)
             return;
 
-        float remaining = clock.GetDaylightRemaining();
+        float remaining = daylightRemaining;
         string label = "Daylight";
 
         RuntimeQuestData quest = questManager != null ? questManager.CurrentQuest : null;
@@ -320,6 +322,12 @@ public class HUD : MonoBehaviour
             int total = Mathf.CeilToInt(remaining);
             alertText.text = label + " " + (total / 60) + ":" + (total % 60).ToString("00");
         }
+    }
+
+    public void SetDaylightRemaining(float remaining)
+    {
+        daylightRemaining = remaining;
+        UpdateFinalMinuteAlert();
     }
 
     private void RefreshAll()
@@ -399,7 +407,6 @@ public class HUD : MonoBehaviour
     {
         UpdateStatusIcon();
         ToggleQuestPanel();
-        UpdateFinalMinuteAlert();
 
         if (questManager != null)
             RefreshQuestUI();

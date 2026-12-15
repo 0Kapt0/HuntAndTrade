@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.UI;
 using TMPro;
 using UnityEngine.SceneManagement;
 
@@ -19,7 +18,6 @@ public class EndScreen : MonoBehaviour
     [Header("rules")]
     [SerializeField] private int questsToWin = 9;
     [SerializeField] private int totalQuests = 12;
-    [SerializeField] private string menuSceneName = "MainMenu";
 
     private int questsCompleted;
 
