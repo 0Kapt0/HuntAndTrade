@@ -25,9 +25,9 @@ MonoBehaviour:
   defaultFieldOfView: 60
   aimFieldOfView: 30
   aimTransitionSpeed: 60
-  fireSound: {fileID: 0}
-  dryFireSound: {fileID: 0}
-  drawSound: {fileID: 0}
-  holsterSound: {fileID: 0}
-  reloadSound: {fileID: 0}
+  fireSound: {fileID: 11400000, guid: 551d0f2ae5fce994db550340e5ea4a9a, type: 2}
+  dryFireSound: {fileID: 11400000, guid: 551d0f2ae5fce994db550340e5ea4a9a, type: 2}
+  drawSound: {fileID: 11400000, guid: 551d0f2ae5fce994db550340e5ea4a9a, type: 2}
+  holsterSound: {fileID: 11400000, guid: 551d0f2ae5fce994db550340e5ea4a9a, type: 2}
+  reloadSound: {fileID: 11400000, guid: 551d0f2ae5fce994db550340e5ea4a9a, type: 2}
   shotEffectDuration: 1

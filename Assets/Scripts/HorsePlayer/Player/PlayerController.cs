@@ -2,10 +2,20 @@ using System.Linq;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
+[RequireComponent(typeof(CapsuleCollider))]
 public class PlayerController : MonoBehaviour
 {
     [Header("Movement")]
     [SerializeField] private float walkSpeed = 3f;
+    [SerializeField] private float sprintSpeed = 5.5f;
+    [SerializeField] private float crouchSpeed = 1.5f;
+    [SerializeField] private float sprintMinimumForwardInput = 0.1f;
+
+    [Header("Crouch")]
+    [SerializeField] private float crouchHeight = 1.2f;
+    [SerializeField] private float crouchTransitionSpeed = 4f;
+    [SerializeField] private Transform modelTransform;
+
 
     [Header("Look")]
     [SerializeField] public static float lookSensitivity = 0.2f;
@@ -18,6 +28,13 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float headbobAmplitude = 0.05f;
     [SerializeField] private float headbobDuration = 0.5f;
     [SerializeField] private float headbobMinimumSpeed = 0.1f;
+
+    [Header("Headbob Idle parameters")]
+    [SerializeField]
+    private AnimationCurve headbobCurveIdle = new AnimationCurve(new Keyframe(0f, 0f), new Keyframe(0.5f, 1f), new Keyframe(1f, 0f));
+    [SerializeField] private float headbobAmplitudeIdle = 0.05f;
+    [SerializeField] private float headbobDurationIdle = 0.5f;
+    [SerializeField] private float headbobMinimumSpeedIdle = 0.1f;
 
     [Header("Headbob Horse")]
     [SerializeField]
@@ -38,6 +55,7 @@ public class PlayerController : MonoBehaviour
 
     private Controls controls;
     private Rigidbody body;
+    private CapsuleCollider capsule;
     private Transform cameraTransform;
 
     private Vector2 moveInput;
@@ -46,13 +64,23 @@ public class PlayerController : MonoBehaviour
     private float cameraBaseHeight;
     private float stunRemaining;
 
+    private float standingHeight;
+    private Vector3 standingCenter;
+    private Vector3 modelBasePosition;
+
     private bool isMounted;
     private float mountedYaw;
     private float mountedSpeedRatio;
 
     public bool IsStunned => stunRemaining > 0f;
     public bool IsMounted => isMounted;
+    public bool IsCrouching { get; private set; }
+    public bool IsSprinting { get; private set; }
     public float HorizontalSpeed => new Vector3(body.linearVelocity.x, 0f, body.linearVelocity.z).magnitude;
+
+    public Vector2 LookInput { get; private set; }
+
+    private float CrouchDrop => standingHeight - capsule.height;
 
     private void Awake()
     {
@@ -60,11 +88,15 @@ public class PlayerController : MonoBehaviour
         KeyBindingStorage.Load(controls.asset);
         InteractableData.Initialize(controls.asset);
         body = GetComponent<Rigidbody>();
+        capsule = GetComponent<CapsuleCollider>();
         cameraTransform = GetComponentInChildren<Camera>(true).transform;
 
         body.freezeRotation = true;
         body.interpolation = RigidbodyInterpolation.Interpolate;
         cameraBaseHeight = cameraTransform.localPosition.y;
+        standingHeight = capsule.height;
+        standingCenter = capsule.center;
+        modelBasePosition = modelTransform.localPosition;
     }
 
     private void OnEnable()
@@ -92,6 +124,8 @@ public class PlayerController : MonoBehaviour
     {
         UpdateStunTimer();
         ReadInput();
+        UpdateCrouch();
+        UpdateSprint();
         UpdateLook();
         UpdateHeadbob();
     }
@@ -133,6 +167,9 @@ public class PlayerController : MonoBehaviour
         mountedSpeedRatio = 0f;
         headbobTimer = 0f;
         moveInput = Vector2.zero;
+        IsCrouching = false;
+        IsSprinting = false;
+        ApplyStanceHeight(standingHeight);
     }
 
     public void SetMountedSpeedRatio(float ratio)
@@ -156,9 +193,51 @@ public class PlayerController : MonoBehaviour
         moveInput = (IsStunned || isMounted) ? Vector2.zero : controls.Player.Move.ReadValue<Vector2>();
     }
 
+    private void UpdateCrouch()
+    {
+        if (isMounted)
+        {
+            return;
+        }
+
+        bool wantsToCrouch = controls.Player.Crouch.IsPressed();
+        IsCrouching = wantsToCrouch || (IsCrouching && IsCeilingBlocked());
+
+        float targetHeight = IsCrouching ? crouchHeight : standingHeight;
+        float height = Mathf.MoveTowards(capsule.height, targetHeight, crouchTransitionSpeed * Time.deltaTime);
+        ApplyStanceHeight(height);
+    }
+
+    private void ApplyStanceHeight(float height)
+    {
+        capsule.height = height;
+        capsule.center = standingCenter + Vector3.down * (CrouchDrop * 0.5f);
+        modelTransform.localPosition = modelBasePosition + Vector3.down * CrouchDrop;
+    }
+
+    private bool IsCeilingBlocked()
+    {
+        float radius = capsule.radius * 0.95f;
+        Vector3 feetPosition = transform.TransformPoint(standingCenter + Vector3.down * (standingHeight * 0.5f));
+        Vector3 bottomSphere = feetPosition + Vector3.up * (crouchHeight - radius);
+        Vector3 topSphere = feetPosition + Vector3.up * (standingHeight - radius);
+
+        Collider[] overlaps = Physics.OverlapCapsule(bottomSphere, topSphere, radius, Physics.AllLayers, QueryTriggerInteraction.Ignore);
+
+        return overlaps.Any(overlap => !overlap.transform.IsChildOf(transform));
+    }
+
+    private void UpdateSprint()
+    {
+        IsSprinting = controls.Player.Sprint.IsPressed()
+            && !IsCrouching
+            && moveInput.y > sprintMinimumForwardInput;
+    }
+
     private void UpdateLook()
     {
         Vector2 lookInput = controls.Player.Look.ReadValue<Vector2>();
+        LookInput = lookInput * lookSensitivity;
 
         targetRecoil = Mathf.MoveTowards(targetRecoil, 0f, returnSpeed * Time.deltaTime);
         currentRecoil = Mathf.Lerp(currentRecoil, targetRecoil, 1f - Mathf.Exp(-recoilSpeed * Time.deltaTime));
@@ -183,18 +262,36 @@ public class PlayerController : MonoBehaviour
 
     private void UpdateHeadbob()
     {
-        float offset = isMounted ? ComputeMountedHeadbob() : ComputeWalkHeadbob();
-        cameraTransform.localPosition = new Vector3(0f, cameraBaseHeight + offset, 0f);
+        float offset;
+
+        if (isMounted)
+        {
+            offset = ComputeMountedHeadbob();
+        }
+        else
+        {
+            bool isWalking = HorizontalSpeed > headbobMinimumSpeed;
+            offset = isWalking ? ComputeWalkHeadbob() : ComputeIdleHeadBob();
+        }
+
+        cameraTransform.localPosition = new Vector3(0f, cameraBaseHeight - CrouchDrop + offset, 0f);
     }
 
     private float ComputeWalkHeadbob()
     {
-        Vector3 horizontalVelocity = new Vector3(body.linearVelocity.x, 0f, body.linearVelocity.z);
-        bool isWalking = horizontalVelocity.magnitude > headbobMinimumSpeed;
+        float cadence = HorizontalSpeed / walkSpeed;
+        headbobTimer = (headbobTimer + Time.deltaTime * cadence) % headbobDuration;
 
-        headbobTimer = isWalking ? (headbobTimer + Time.deltaTime) % headbobDuration : 0f;
+        return headbobCurve.Evaluate(headbobTimer / headbobDuration) * headbobAmplitude;
+    }
 
-        return isWalking ? headbobCurve.Evaluate(headbobTimer / headbobDuration) * headbobAmplitude : 0f;
+    private float ComputeIdleHeadBob()
+    {
+        bool isIdle = HorizontalSpeed < headbobMinimumSpeedIdle;
+
+        headbobTimer = isIdle ? (headbobTimer + Time.deltaTime) % headbobDurationIdle : 0f;
+
+        return isIdle ? headbobCurveIdle.Evaluate(headbobTimer / headbobDurationIdle) * headbobAmplitudeIdle : 0f;
     }
 
     private float ComputeMountedHeadbob()
@@ -216,11 +313,26 @@ public class PlayerController : MonoBehaviour
             direction.Normalize();
         }
 
-        Vector3 targetVelocity = direction * walkSpeed;
+        Vector3 targetVelocity = direction * CurrentMoveSpeed();
         body.linearVelocity = new Vector3(targetVelocity.x, body.linearVelocity.y, targetVelocity.z);
 
-        float speed = new Vector3(targetVelocity.x, 0f, targetVelocity.z).magnitude;
-        animator.SetFloat("Speed", speed);
+        UpdateAnimator(targetVelocity.magnitude);
+    }
+
+    private float CurrentMoveSpeed()
+    {
+        if (IsCrouching)
+        {
+            return crouchSpeed;
+        }
+
+        return IsSprinting ? sprintSpeed : walkSpeed;
+    }
+
+    private void UpdateAnimator(float speed)
+    {
+        animator.SetFloat("Speed", Mathf.Min(speed, walkSpeed));
+        animator.SetFloat("MoveAnimationSpeed", IsSprinting ? sprintSpeed / walkSpeed : 1f);
     }
 
     public void ReloadBindings()

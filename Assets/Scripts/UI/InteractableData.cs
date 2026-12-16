@@ -3,11 +3,11 @@ using UnityEngine.InputSystem;
 
 public static class InteractableData
 {
-    public enum AnimalName { None, Horse, Badger, Boar, Buck, Coyote, Elk, Fox, Rabbit, Racoon, Turkey }
+    public enum AnimalName { None, Horse, Badger, Boar, Buck, Coyote, Elk, Fox, Rabbit, Racoon, Turkey, Butcher }
 
-    private const string MAP_NAME = "Player";
-    private const string INTERACT_ACTION = "Interact";
-    private const string MOUNT_ACTION = "Mount/Dismount";
+    [HideInInspector] public const string MAP_NAME = "Player";
+    [HideInInspector] public const string INTERACT_ACTION = "Interact";
+    [HideInInspector] public const string MOUNT_ACTION = "Mount/Dismount";
 
     private static InputActionAsset asset;
 
@@ -26,10 +26,15 @@ public static class InteractableData
         {
             return $"[{keyText}] Ride Horse";
         }
+        else if (name == AnimalName.Butcher)
+        {
+            return $"[{keyText}] Talk to Butcher";
+        }
         else if (name != AnimalName.None)
         {
             return $"[{keyText}] to collect {name}";
         }
+
         else
         {
             return $"[{keyText}] to interact with this animal";

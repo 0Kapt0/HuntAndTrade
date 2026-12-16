@@ -1,15 +1,13 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.SocialPlatforms.Impl;
-using static UnityEditor.Experimental.GraphView.Port;
 
 public class HorseStorage : MonoBehaviour, IInteractable
 {
-    [Header("Sacoche (petits animaux, cachés)")]
+    [Header("Sacoche (small Animals, not Visibles)")]
     public int pouchCapacity = 4;
     public Transform pouchAnchor;
 
-    [Header("Dos (gros animaux, visibles)")]
+    [Header("Back (Big Animals, visibles)")]
     public Transform[] backSlots;
 
     private readonly List<AnimalBase> pouch = new List<AnimalBase>();
@@ -24,13 +22,17 @@ public class HorseStorage : MonoBehaviour, IInteractable
 
     public string GetPrompt(PlayerInteractor player)
     {
+        string key = InteractableData.GetBindingDisplay(InteractableData.INTERACT_ACTION);
+
         if (player.Carry.HasCarried)
         {
             AnimalBase a = player.Carry.Carried;
-            if (!HasRoomFor(a)) return "Plein";
-            return a.animalData.isLarge ? "Poser sur le cheval" : "Ranger dans la sacoche";
+            if (!HasRoomFor(a)) return "Full";
+            return a.animalData.isLarge
+                ? $"[{key}] Place on the horse"
+                : $"[{key}] Pack into the bag";
         }
-        return "Reprendre l'animal";
+        return $"[{key}] Take back the animal";
     }
 
     public void Interact(PlayerInteractor player)
@@ -38,7 +40,6 @@ public class HorseStorage : MonoBehaviour, IInteractable
         if (player.Carry.HasCarried) Store(player.Carry);
         else TakeOut(player.Carry);
     }
-
 
     void Store(PlayerCarry carry)
     {

@@ -72,6 +72,16 @@
                     "id": "852140f2-7766-474d-8707-702459ba45f3",
                     "expectedControlType": "",
                     "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Crouch",
+                    "type": "Button",
+                    "id": "ccc10d74-e052-40c1-8563-a7b077455546",
+                    "expectedControlType": "",
+                    "processors": "",
                     "interactions": "Hold",
                     "initialStateCheck": false,
                     "priority": 0
@@ -120,6 +130,16 @@
                     "name": "Pause",
                     "type": "Button",
                     "id": "5fad3504-813d-4b10-b2bc-6ecfbc659d6e",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "DisplayQuest",
+                    "type": "Button",
+                    "id": "81e72dc5-797a-4aa1-9af3-45e4c1b1b0d9",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -449,6 +469,17 @@
                 },
                 {
                     "name": "",
+                    "id": "9b4f9f97-959c-4bd4-883f-f5ec1207d662",
+                    "path": "<Keyboard>/c",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard&Mouse",
+                    "action": "Crouch",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "9f06f638-57cc-424c-913a-e5b89d63c3f9",
                     "path": "<Keyboard>/r",
                     "interactions": "",
@@ -510,6 +541,17 @@
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
                     "action": "Drop",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "578b3a74-0bf1-4b30-bbb1-4e88b7caaf81",
+                    "path": "<Keyboard>/tab",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "DisplayQuest",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
