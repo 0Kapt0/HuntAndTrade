@@ -667,7 +667,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f6781ce8a18e5004986a70daae99fc2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interactable
-  actionText: '[F] Ride Horse'
+  animalName: 1
 --- !u!114 &1378130772 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 298310803057939892, guid: c715d8e7e7ff7b04088af2c5c9a507bf, type: 3}
