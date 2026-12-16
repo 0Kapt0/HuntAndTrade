@@ -1072,6 +1072,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 504115787614477399, guid: 15049cf338cd9e54cbb44322bb14eeac, type: 3}
+      propertyPath: m_Alpha
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1050603741705562776, guid: 15049cf338cd9e54cbb44322bb14eeac, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -1215,6 +1219,10 @@ PrefabInstance:
     - target: {fileID: 3258008261628466888, guid: 15049cf338cd9e54cbb44322bb14eeac, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4955300112194461860, guid: 15049cf338cd9e54cbb44322bb14eeac, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -34.399902
       objectReference: {fileID: 0}
     - target: {fileID: 5563304229528508367, guid: 15049cf338cd9e54cbb44322bb14eeac, type: 3}
       propertyPath: raycastCamera
