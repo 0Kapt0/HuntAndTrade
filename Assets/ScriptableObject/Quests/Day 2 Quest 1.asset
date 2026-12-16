@@ -15,6 +15,16 @@ MonoBehaviour:
   questId: 3
   title: Trail Watch
   description: 
+  offerDialogues:
+  - dialogue: Morning Butch, what can i do you for on this fine day.
+    playerDialogue: 1
+  - dialogue: Two coyotes from Scrub Trail in four minutes. The hide buyer is stopping
+      here before making his next delivery.
+    playerDialogue: 0
+  - dialogue: "Damn these buyers, they aint making it easy on me, I\u2019ll check
+      the trail."
+    playerDialogue: 1
+  biome: 0
   objectives:
   - animal: 2
     count: 2

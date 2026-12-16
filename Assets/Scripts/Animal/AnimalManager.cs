@@ -7,21 +7,30 @@ public struct Biomes
     public BiomeType type;
     public List<Transform> spawnPoints;
 }
-
 public class AnimalManager : MonoBehaviour
 {
     [SerializeField] private QuestManager questManager;
     [SerializeField] private List<AnimalData> animalsDataList;
     [SerializeField] private List<Biomes> biomeList;
-    [SerializeField] private Transform player;
-    
-    private readonly Dictionary<HuntedAnimal, AnimalData> animalsByType = new Dictionary<HuntedAnimal, AnimalData>();
-    private readonly List<Transform> candidatePoints = new List<Transform>();
 
+    private readonly Dictionary<HuntedAnimal, AnimalData> animalsByType = new Dictionary<HuntedAnimal, AnimalData>();
+    private readonly Dictionary<BiomeType, List<Transform>> spawnPointsByBiome = new Dictionary<BiomeType, List<Transform>>();
+
+    // Index the animal data by type and merge the spawn points of each biome
     private void Awake()
     {
         foreach (var data in animalsDataList)
             animalsByType[data.animalType] = data;
+
+        foreach (var biome in biomeList)
+        {
+            if (!spawnPointsByBiome.TryGetValue(biome.type, out var points))
+            {
+                points = new List<Transform>();
+                spawnPointsByBiome[biome.type] = points;
+            }
+            points.AddRange(biome.spawnPoints);
+        }
     }
 
     private void OnEnable()
@@ -34,16 +43,25 @@ public class AnimalManager : MonoBehaviour
         questManager.QuestStarted -= HandleQuestStarted;
     }
 
+    /// <summary>Spawns the animals of every objective in the biome imposed by that objective.</summary>
     private void HandleQuestStarted(RuntimeQuestData quest)
     {
         foreach (var objective in quest.Objectives)
         {
+            // Each objective has its own biome, so look the spawn points up per objective
+            if (!spawnPointsByBiome.TryGetValue(objective.Biome, out var points) || points.Count == 0)
+            {
+                Debug.LogWarning($"No spawn point found for biome {objective.Biome}");
+                continue;
+            }
+
             for (int i = 0; i < objective.Required; i++)
-                SpawnAnimal(objective.Animal);
+                SpawnAnimal(objective.Animal, points);
         }
     }
 
-    private void SpawnAnimal(HuntedAnimal animal)
+    /// <summary>Spawns one animal on a random spawn point of the given list.</summary>
+    private void SpawnAnimal(HuntedAnimal animal, List<Transform> points)
     {
         if (!animalsByType.TryGetValue(animal, out var data))
         {
@@ -51,29 +69,7 @@ public class AnimalManager : MonoBehaviour
             return;
         }
 
-        if (!TryGetRandomSpawnPoint(data, out var point))
-        {
-            Debug.LogWarning($"No spawn point available for {animal}");
-            return;
-        }
-
+        Transform point = points[Random.Range(0, points.Count)];
         Instantiate(data.animalPrefab, point.position, point.rotation);
-    }
-
-    private bool TryGetRandomSpawnPoint(AnimalData data, out Transform point)
-    {
-        candidatePoints.Clear();
-
-        foreach (var biome in biomeList)
-        {
-            if (data.spawnBiomes.Contains(biome.type))
-                candidatePoints.AddRange(biome.spawnPoints);
-        }
-
-        point = candidatePoints.Count > 0
-            ? candidatePoints[Random.Range(0, candidatePoints.Count)]
-            : null;
-
-        return point != null;
     }
 }
