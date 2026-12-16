@@ -34,7 +34,7 @@ public class PlayerShooting : MonoBehaviour
     private bool isWaitingForAttackRelease;
 
     public WeaponState State => state;
-    public bool IsAiming => state == WeaponState.Drawn && controls.Player.Aim.IsPressed();
+    public bool IsAiming => state == WeaponState.Drawn && !playerController.IsSprinting && controls.Player.Aim.IsPressed();
     public WeaponData Data => weaponData;
     public WeaponAmmo Ammo => weaponAmmo;
 
@@ -166,7 +166,8 @@ public class PlayerShooting : MonoBehaviour
 
     private void UpdateAim()
     {
-        bool isAiming = state == WeaponState.Drawn && controls.Player.Aim.IsPressed();
+        //bool isAiming = state == WeaponState.Drawn && controls.Player.Aim.IsPressed();
+        bool isAiming = IsAiming;
         float targetFieldOfView = isAiming ? weaponData.AimFieldOfView : weaponData.DefaultFieldOfView;
 
         currentFieldOfView = Mathf.MoveTowards(currentFieldOfView, targetFieldOfView, weaponData.AimTransitionSpeed * Time.deltaTime);
@@ -192,7 +193,7 @@ public class PlayerShooting : MonoBehaviour
             return;
         }
 
-        if (state != WeaponState.Drawn || Time.time < nextFireTime)
+        if (state != WeaponState.Drawn || playerController.IsSprinting || Time.time < nextFireTime)
         {
             return;
         }

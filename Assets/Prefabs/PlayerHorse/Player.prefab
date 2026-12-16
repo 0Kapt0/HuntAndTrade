@@ -203,6 +203,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   walkSpeed: 3
+  sprintSpeed: 5.5
+  crouchSpeed: 1.5
+  sprintMinimumForwardInput: 0.1
+  crouchHeight: 2.2
+  crouchTransitionSpeed: 4
+  modelTransform: {fileID: 7933276417567946910}
   maxPitchAngle: 80
   maxMountedYawAngle: 150
   headbobCurve:
