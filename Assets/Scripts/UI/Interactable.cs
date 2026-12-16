@@ -1,8 +1,10 @@
 using UnityEngine;
+using UnityEngine.Events;
 
-public class Interactable : MonoBehaviour
+public class Interactable : MonoBehaviour, IInteractable
 {
     [SerializeField] private InteractableData.AnimalName animalName = InteractableData.AnimalName.None;
+    [SerializeField] private UnityEvent onInteract;
 
     private void Awake()
     {
@@ -12,19 +14,12 @@ public class Interactable : MonoBehaviour
         }
     }
 
-    public void ShowAction()
-    {
-        if (HUD.Instance != null)
-        {
-            HUD.Instance.SetAction(InteractableData.ApplyText(animalName));
-        }
-    }
+    public virtual bool CanInteract(PlayerInteractor player) => !player.Carry.HasCarried;
 
-    public void HideAction()
+    public virtual string GetPrompt(PlayerInteractor player) => InteractableData.ApplyText(animalName);
+
+    public virtual void Interact(PlayerInteractor player)
     {
-        if (HUD.Instance != null)
-        {
-            HUD.Instance.SetAction("");
-        }
+        onInteract?.Invoke();
     }
 }

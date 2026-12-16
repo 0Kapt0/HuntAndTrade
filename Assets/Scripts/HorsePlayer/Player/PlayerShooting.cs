@@ -38,6 +38,8 @@ public class PlayerShooting : MonoBehaviour
     public WeaponData Data => weaponData;
     public WeaponAmmo Ammo => weaponAmmo;
 
+    private AudioSource source;
+
     private void Awake()
     {
         controls = new Controls();
@@ -45,6 +47,11 @@ public class PlayerShooting : MonoBehaviour
         shotEffectWait = new WaitForSeconds(weaponData.ShotEffectDuration);
         currentFieldOfView = weaponData.DefaultFieldOfView;
         weaponAmmo.Initialize(weaponData);
+    }
+
+    private void Start()
+    {
+        source = SoundsManagerScript.instance.InitAudioSource(SoundsManagerScript.instance.SFXGroup);
     }
 
     private void OnEnable()
@@ -64,7 +71,7 @@ public class PlayerShooting : MonoBehaviour
 
     private void OnDestroy()
     {
-        controls.Dispose();
+        controls.Dispose(); // ca fais quoi ?
     }
 
     private void Update()
@@ -259,7 +266,7 @@ public class PlayerShooting : MonoBehaviour
 
     private void PlaySound(SoundData soundData)
     {
-        SoundManager.Play(soundData, gunEnd.position);
+        SoundsManagerScript.instance.PlaySFX(source, soundData.PickClip());
     }
 
     private IEnumerator ShotEffect()

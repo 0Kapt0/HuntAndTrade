@@ -5,9 +5,9 @@ public static class InteractableData
 {
     public enum AnimalName { None, Horse, Badger, Boar, Buck, Coyote, Elk, Fox, Rabbit, Racoon, Turkey }
 
-    private const string MAP_NAME = "Player";
-    private const string INTERACT_ACTION = "Interact";
-    private const string MOUNT_ACTION = "Mount/Dismount";
+    [HideInInspector] public const string MAP_NAME = "Player";
+    [HideInInspector] public const string INTERACT_ACTION = "Interact";
+    [HideInInspector] public const string MOUNT_ACTION = "Mount/Dismount";
 
     private static InputActionAsset asset;
 

@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce00c986f054bb443934ddd97a1b1cbf, type: 3}
+  m_Name: Foot_Meadow
+  m_EditorClassIdentifier: Assembly-CSharp::FootStepsData
+  surfaceType: 0
+  footsteps:
+  - {fileID: 8300000, guid: 32fd2738a83ae2d48823cc5c23ceba44, type: 3}
+  - {fileID: 8300000, guid: 1a52415e4aca262489a7e80f3deb77a6, type: 3}
+  - {fileID: 8300000, guid: 70e6a84b7111941438747fd3fe8facd9, type: 3}
+  - {fileID: 8300000, guid: cf4c6d7fafae05d4088a21c4121e6a86, type: 3}
+  - {fileID: 8300000, guid: 6f5aaff168bba6648bd574a99e6fb2fe, type: 3}
+  - {fileID: 8300000, guid: 257138943704cc848bf9de76dbd9381e, type: 3}
+  - {fileID: 8300000, guid: 12dbe440015318446bc682031816d413, type: 3}
+  - {fileID: 8300000, guid: d4c14b60a051ed74193306693e624db3, type: 3}
+  - {fileID: 8300000, guid: 8e976c7a1f4738a45a255def760c9de8, type: 3}
+  - {fileID: 8300000, guid: 6b54ab8eb7af58d479533fa9d32678b0, type: 3}
+  - {fileID: 8300000, guid: 78ab20eb0a24bc04eb8f00e331d0a105, type: 3}
+  - {fileID: 8300000, guid: f7461f9a1412b7148aea161fc0e6ffe4, type: 3}
+  - {fileID: 8300000, guid: a764137ce6a52494fab19a8779e61dd3, type: 3}
+  - {fileID: 8300000, guid: 1bd85aa6f08f549429ac797231e582a7, type: 3}
+  - {fileID: 8300000, guid: 13d7cac6aa8f15c429e9b4df6459cf7a, type: 3}
+  - {fileID: 8300000, guid: 5442967cc1cbcae4f9ab1efcd20ce25f, type: 3}
+  - {fileID: 8300000, guid: 764e881254118ea499d9380748c2741e, type: 3}
+  - {fileID: 8300000, guid: 69b661c37091b6043b3eed3b4d8b0361, type: 3}
+  - {fileID: 8300000, guid: 61a39ece0a0e8ad438065455d3798eb4, type: 3}
+  - {fileID: 8300000, guid: e82629437d0c5f647883d0baddbbd57d, type: 3}
+  - {fileID: 8300000, guid: 8b67cce60079bd94e9c65b049a3c439b, type: 3}
+  volume: 0.8
+  pitch: 1
+  spatialBlend: 0
+  minDistance: 1
+  maxDistance: 20
+  randomClips: 1
