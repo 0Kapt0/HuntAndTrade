@@ -46,7 +46,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Turkey
   currentState: 0
-  animalData: {fileID: 0}
+  animalData: {fileID: 11400000, guid: d7b53580961bc7246a7419aa0e5301c0, type: 2}
   player: {fileID: 0}
   animator: {fileID: 0}
   turnSharpness: 8

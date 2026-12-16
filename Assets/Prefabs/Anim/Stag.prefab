@@ -48,7 +48,7 @@ MonoBehaviour:
   currentState: 0
   animalData: {fileID: 11400000, guid: 8f31ca1e1ee91f24e81648aa4100aece, type: 2}
   player: {fileID: 0}
-  animator: {fileID: 0}
+  animator: {fileID: 7417598414760910555}
   turnSharpness: 8
   deathPush: 2
 --- !u!1001 &8730549104693954905
