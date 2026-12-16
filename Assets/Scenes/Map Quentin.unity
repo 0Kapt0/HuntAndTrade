@@ -606,6 +606,10 @@ PrefabInstance:
       propertyPath: dayDuration
       value: 350
       objectReference: {fileID: 0}
+    - target: {fileID: 2310667325870892806, guid: 15049cf338cd9e54cbb44322bb14eeac, type: 3}
+      propertyPath: questManager
+      value: 
+      objectReference: {fileID: 691651831}
     - target: {fileID: 2450487097074555048, guid: 15049cf338cd9e54cbb44322bb14eeac, type: 3}
       propertyPath: ReferenceObject
       value: 
@@ -761,7 +765,7 @@ PrefabInstance:
     - target: {fileID: 8943537563069421311, guid: 15049cf338cd9e54cbb44322bb14eeac, type: 3}
       propertyPath: playerShooting
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1221825355}
     - target: {fileID: 8943537563069421311, guid: 15049cf338cd9e54cbb44322bb14eeac, type: 3}
       propertyPath: horseController
       value: 
@@ -773,7 +777,7 @@ PrefabInstance:
     - target: {fileID: 8943537563069421311, guid: 15049cf338cd9e54cbb44322bb14eeac, type: 3}
       propertyPath: playerController
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1221825346}
     - target: {fileID: 8943537563069421311, guid: 15049cf338cd9e54cbb44322bb14eeac, type: 3}
       propertyPath: playerStunnedIcon
       value: 
@@ -998,7 +1002,7 @@ PrefabInstance:
     - target: {fileID: 6414114055222959942, guid: fccb252fd01f67647ba5ac0eb65cb08e, type: 3}
       propertyPath: 'behavioursToPause.Array.data[1]'
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1221825346}
     - target: {fileID: 6414114055222959942, guid: fccb252fd01f67647ba5ac0eb65cb08e, type: 3}
       propertyPath: 'behavioursToPause.Array.data[2]'
       value: 
@@ -1087,6 +1091,14 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8014357333078646443, guid: c715d8e7e7ff7b04088af2c5c9a507bf, type: 3}
+      propertyPath: interactRange
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 8014357333078646443, guid: c715d8e7e7ff7b04088af2c5c9a507bf, type: 3}
+      propertyPath: mountController
+      value: 
+      objectReference: {fileID: 900868671}
     - target: {fileID: 8263281457158439145, guid: c715d8e7e7ff7b04088af2c5c9a507bf, type: 3}
       propertyPath: m_LocalPosition.x
       value: 76.83
@@ -1170,6 +1182,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8263281457158439145, guid: c715d8e7e7ff7b04088af2c5c9a507bf, type: 3}
   m_PrefabInstance: {fileID: 1017936291}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1221825355 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7149725277047913885, guid: c715d8e7e7ff7b04088af2c5c9a507bf, type: 3}
+  m_PrefabInstance: {fileID: 1017936291}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d285e1ef911ab0743ae3b8ada50258fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerShooting
 --- !u!1001 &1351072484
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1481,8 +1504,13 @@ PrefabInstance:
       propertyPath: m_Volume
       value: 0.687
       objectReference: {fileID: 0}
+    - target: {fileID: 7729897638547407443, guid: ee769706712df53499ae0c5c601bfa8e, type: 3}
+      propertyPath: actionText
+      value: 
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 7423428772526051477, guid: ee769706712df53499ae0c5c601bfa8e, type: 3}
+    - {fileID: 7387751075449058744, guid: ee769706712df53499ae0c5c601bfa8e, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 723491374803269109, guid: ee769706712df53499ae0c5c601bfa8e, type: 3}

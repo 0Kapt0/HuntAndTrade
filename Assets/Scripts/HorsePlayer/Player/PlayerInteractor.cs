@@ -65,8 +65,13 @@ public class PlayerInteractor : MonoBehaviour
                              QueryTriggerInteraction.Collide))
             return null;
 
-        var target = hit.collider.GetComponentInParent<IInteractable>();
-        return (target != null && target.CanInteract(this)) ? target : null;
+        var targets = hit.collider.GetComponentsInParent<IInteractable>();
+        foreach (var target in targets)
+        {
+            if (target.CanInteract(this))
+                return target;
+        }
+        return null;
     }
 
     void UpdatePrompt()

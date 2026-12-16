@@ -1,7 +1,5 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.SocialPlatforms.Impl;
-using static UnityEditor.Experimental.GraphView.Port;
 
 public class HorseStorage : MonoBehaviour, IInteractable
 {
@@ -24,13 +22,17 @@ public class HorseStorage : MonoBehaviour, IInteractable
 
     public string GetPrompt(PlayerInteractor player)
     {
+        string key = InteractableData.GetBindingDisplay(InteractableData.INTERACT_ACTION);
+
         if (player.Carry.HasCarried)
         {
             AnimalBase a = player.Carry.Carried;
             if (!HasRoomFor(a)) return "Full";
-            return a.animalData.isLarge ? "[E] Place on the horse" : "[E] Pack into the bag";
+            return a.animalData.isLarge
+                ? $"[{key}] Place on the horse"
+                : $"[{key}] Pack into the bag";
         }
-        return "[E] Take back the animal";
+        return $"[{key}] Take back the animal";
     }
 
     public void Interact(PlayerInteractor player)
@@ -38,7 +40,6 @@ public class HorseStorage : MonoBehaviour, IInteractable
         if (player.Carry.HasCarried) Store(player.Carry);
         else TakeOut(player.Carry);
     }
-
 
     void Store(PlayerCarry carry)
     {
