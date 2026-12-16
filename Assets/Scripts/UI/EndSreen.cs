@@ -27,6 +27,8 @@ public class EndScreen : MonoBehaviour
         questsCompleted++;
     }
 
+    public int GetQuestsCompleted => questsCompleted;
+
     private void OnEnable()
     {
         if (questManager != null)
