@@ -467,6 +467,12 @@ public class AnimalBase : MonoBehaviour
                 body.isKinematic = false;
             }
             ragdollBodies[0].AddForce(push, ForceMode.Impulse);
+            
+            // a single body (no bones): tip it over, like the simple-model case
+            if (ragdollBodies.Length == 1)
+            {
+                ragdollBodies[0].AddTorque(Random.insideUnitSphere * deathPush, ForceMode.Impulse);
+            }
         }
         else
         {
