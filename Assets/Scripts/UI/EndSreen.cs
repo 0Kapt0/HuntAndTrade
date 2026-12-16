@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.UI;
 using TMPro;
 using UnityEngine.SceneManagement;
 
@@ -17,8 +16,8 @@ public class EndScreen : MonoBehaviour
     [SerializeField] private TMP_Text winQuestsText;
 
     [Header("rules")]
-    [SerializeField] private int questsToWin = 6;
-    [SerializeField] private string menuSceneName = "MainMenu";
+    [SerializeField] private int questsToWin = 9;
+    [SerializeField] private int totalQuests = 12;
 
     private int questsCompleted;
 
@@ -51,7 +50,7 @@ public class EndScreen : MonoBehaviour
 
     public void ShowResult()
     {
-        string text = "Quests completed: " + questsCompleted + " / " + questsToWin;
+        string text = "Quests completed: " + questsCompleted + " / " + totalQuests;
 
         if (questsCompleted >= questsToWin)
         {
@@ -73,8 +72,8 @@ public class EndScreen : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
-    //public void BackToMenu()
-    //{
-    //    SceneManager.LoadScene("");
-    //}
+    public void BackToMenu()
+    {
+        SceneManager.LoadScene("MainMenu");
+    }
 }

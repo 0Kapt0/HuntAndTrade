@@ -1,20 +1,29 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
 
 public class Clock : MonoBehaviour
 {
     [Header("clock")]
     [SerializeField] private Image dayNightCircle;
-    [SerializeField] private Image sunHalf;
-    [SerializeField] private Image moonHalf;
     [SerializeField] private TMP_Text timeText;
 
     [Header("cycle")]
-    [SerializeField] private float dayDuration = 60f;
+    [SerializeField] private float dayDuration = 600f;
     [SerializeField] private bool isRunning = true;
     [SerializeField] private float startHour = 6f;
     [SerializeField] private float endHour = 22f;
+
+    [Header("lightning")]
+    [SerializeField] private Light sun;
+    [SerializeField] private Light moon;
+    [SerializeField] private float sunIntensity = 1f;
+    [SerializeField] private float moonIntensity = 0.25f;
+    [SerializeField] private float sunriseHour = 6f;
+    [SerializeField] private float lightYaw = -30f;
+
+    [Header("questsTimer")]
+    [SerializeField] private QuestManager questManager;
 
     [Header("days")]
     [SerializeField] private int totalDays = 6;
@@ -28,8 +37,7 @@ public class Clock : MonoBehaviour
         if (dayDuration <= 0)
             return startHour;
 
-        float progress = elapsed / dayDuration;
-        return Mathf.Lerp(startHour, endHour, progress);
+        return Mathf.Lerp(startHour, endHour, elapsed / dayDuration);
     }
 
     private void UpdateClockVisual()
@@ -39,6 +47,23 @@ public class Clock : MonoBehaviour
 
         float zAngle = 270f - GetHour() * 15f;
         dayNightCircle.rectTransform.localEulerAngles = new Vector3(0, 0, zAngle);
+    }
+
+    private void UpdateLighting()
+    {
+        if (sun == null || moon == null)
+            return;
+
+        float sunAngle = (GetHour() - sunriseHour) * 15f;
+
+        sun.transform.rotation = Quaternion.Euler(sunAngle, lightYaw, 0f);
+        moon.transform.rotation = Quaternion.Euler(sunAngle + 180f, lightYaw, 0f);
+
+        float sunHeight = -sun.transform.forward.y;
+        float moonHeight = -moon.transform.forward.y;
+
+        sun.intensity = sunIntensity * Mathf.Clamp01(sunHeight * 4f);
+        moon.intensity = moonIntensity * Mathf.Clamp01(moonHeight * 4f);
     }
 
     private void UpdateTimeText()
@@ -68,23 +93,22 @@ public class Clock : MonoBehaviour
             HUD.Instance.SetDay(currentDay, totalDays);
     }
 
-    private void StartDay(float duration)
+    private void StartDay()
     {
-        dayDuration = Mathf.Max(1f, duration);
+        dayDuration = Mathf.Max(1f, dayDuration);
         elapsed = 0f;
         isRunning = true;
-    }
-    private bool IsDayFinished()
-    {
-        return elapsed >= dayDuration;
     }
 
     private void EndDay()
     {
+        if (questManager != null)
+            questManager.AbandonCurrentQuest();
+
         if (currentDay < totalDays)
         {
             currentDay++;
-            StartDay(dayDuration);
+            StartDay();
             UpdateDayText();
         }
         else
@@ -100,28 +124,28 @@ public class Clock : MonoBehaviour
     private void Start()
     {
         currentDay = 1;
-        StartDay(dayDuration);
+        StartDay();
 
+        UpdateDayText();
         UpdateClockVisual();
         UpdateTimeText();
-        UpdateDayText();
+        UpdateLighting();
     }
 
     // Update is called once per frame
     private void Update()
     {
-        if (isRunning && elapsed < dayDuration)
+
+        if (isRunning)
         {
-            elapsed += Time.deltaTime;
+            elapsed = Mathf.Min(elapsed + Time.deltaTime, dayDuration);
 
-            if (elapsed > dayDuration)
-                elapsed = dayDuration;
+            if (elapsed >= dayDuration)
+                EndDay();
         }
-
-        if (isRunning && IsDayFinished())
-            EndDay();
 
         UpdateClockVisual();
         UpdateTimeText();
+        UpdateLighting();
     }
 }
