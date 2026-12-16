@@ -17,6 +17,7 @@ public class AnimalBase : MonoBehaviour
 
     [SerializeField] private Animator animator;
     [SerializeField] private float turnSharpness = 8f;   // higher = snappier, lower = heavier
+    [SerializeField] private float deathPush = 2f;       // strength of the shove when the animal dies
 
     protected float alertTimer;
     protected float reactionDelay;
@@ -25,17 +26,15 @@ public class AnimalBase : MonoBehaviour
 
     private Vector3 lastPosition;
 
-
-    private Vector3 spawnPosition;      
-    private Vector3 roamTarget;         
+    private Vector3 spawnPosition;
+    private Vector3 roamTarget;
     private bool hasRoamTarget;
     private float roamPauseTimer;
 
     private Vector3 originalScale;
     private Renderer[] renderers;
-
-    [SerializeField] private float deathPush = 2f;   // strength of the shove when the animal dies
     private Rigidbody[] ragdollBodies;
+    private float nextPlayerSearchTime;
 
     // true only if the prefab really has an animation to play
     private bool HasAnimation
@@ -45,21 +44,31 @@ public class AnimalBase : MonoBehaviour
 
     public bool CanBeCollected => currentState == AnimalState.Down;
 
+    // Returns true once the player exists. Searches at most twice per second.
+    protected bool EnsurePlayer()
+    {
+        if (player != null) return true;
+        if (Time.time < nextPlayerSearchTime) return false;
+        nextPlayerSearchTime = Time.time + 0.5f;
+
+        GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
+        if (playerObject != null)
+        {
+            player = playerObject.transform;
+        }
+        return player != null;
+    }
+
     protected virtual void Start()
     {
-        if (player == null)
-        {
-            GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
-            if (playerObject != null)
-            {
-                player = playerObject.transform;
-            }
-        }
-
         if (animator == null)
         {
             animator = GetComponentInChildren<Animator>();
         }
+
+        // FIX: these two were never filled, which broke AttachTo, Detach and SetVisible
+        originalScale = transform.localScale;
+        renderers = GetComponentsInChildren<Renderer>();
 
         // ragdoll bones stay asleep while the animal is alive
         ragdollBodies = GetComponentsInChildren<Rigidbody>();
@@ -80,6 +89,7 @@ public class AnimalBase : MonoBehaviour
     void Update()
     {
         if (currentState == AnimalState.Down) return;
+        if (!EnsurePlayer()) return;    // FIX: wait until the generated player exists
 
         // IDLE: roam around, and wait for a trigger
         if (currentState == AnimalState.Idle)
@@ -92,7 +102,7 @@ public class AnimalBase : MonoBehaviour
             }
             else
             {
-                Roam();     
+                Roam();
             }
         }
 
@@ -128,13 +138,13 @@ public class AnimalBase : MonoBehaviour
 
         UpdateMovementEffects();
     }
-    
+
     // Default: roam around the spawn point. Children can replace it.
     protected virtual Vector3 GetRoamCenter()
     {
         return spawnPosition;
     }
-    
+
     protected virtual void Roam()
     {
         if (animalData.roamRadius <= 0f) return;    // roaming disabled for this animal
@@ -186,12 +196,12 @@ public class AnimalBase : MonoBehaviour
         float speed = moved.magnitude / Time.deltaTime;
 
         // turn toward the direction of travel, only when really moving
-        if (speed > 0.1f && currentState != AnimalState.Down)
+        if (speed > 0.1f)
         {
             FaceDirection(moved);
         }
 
-        if (animator != null)
+        if (HasAnimation)   // FIX: no warning when there is no controller
         {
             animator.SetFloat("Speed", speed);
         }
@@ -210,6 +220,36 @@ public class AnimalBase : MonoBehaviour
         return marker != null ? marker.transform : null;
     }
 
+    // FIX: this method was missing (Raccoon and Badger need it)
+    // Finds the closest object with a tag, within maxDistance. Returns null if none.
+    protected Transform FindNearestWithTag(string tagName, float maxDistance)
+    {
+        GameObject[] candidates;
+        try
+        {
+            candidates = GameObject.FindGameObjectsWithTag(tagName);
+        }
+        catch (UnityException)
+        {
+            // Unity throws this error when the tag does not exist yet
+            Debug.LogWarning("The tag '" + tagName + "' does not exist (create it in the Tag dropdown).");
+            return null;
+        }
+
+        Transform nearest = null;
+        float best = maxDistance;
+        foreach (GameObject candidate in candidates)
+        {
+            float distance = Vector3.Distance(transform.position, candidate.transform.position);
+            if (distance < best)
+            {
+                best = distance;
+                nearest = candidate.transform;
+            }
+        }
+        return nearest;
+    }
+
     protected virtual float GetTriggerDistance()
     {
         // TODO: choose according to the player's posture (standing, mounted, crouched).
@@ -219,7 +259,7 @@ public class AnimalBase : MonoBehaviour
 
     protected virtual bool CheckTrigger()
     {
-        if (DistanceToPlayer() <= animalData.StandingTriggerDistance)
+        if (DistanceToPlayer() <= GetTriggerDistance())     // FIX: was StandingTriggerDistance
         {
             reactionDelay = animalData.reactionTime;
             return true;
@@ -268,13 +308,14 @@ public class AnimalBase : MonoBehaviour
         foreach (Renderer r in renderers) r.enabled = visible;
     }
 
+    // FIX: now also covers the ragdoll bones and the Rigidbody added at death
     public void SetPhysicsEnabled(bool enabled)
     {
         foreach (Collider c in GetComponentsInChildren<Collider>())
             c.enabled = enabled;
 
-        Rigidbody rb = GetComponent<Rigidbody>();
-        if (rb != null) rb.isKinematic = !enabled;
+        foreach (Rigidbody rb in GetComponentsInChildren<Rigidbody>())
+            rb.isKinematic = !enabled;
     }
 
     public void Hit()
@@ -283,12 +324,59 @@ public class AnimalBase : MonoBehaviour
 
         currentState = AnimalState.Down;
 
-        if (animator != null)
+        // FIX: animation if the prefab has one, ragdoll otherwise
+        if (HasAnimation)
         {
             animator.SetBool("IsDead", true);
         }
+        else
+        {
+            Ragdoll();
+        }
 
         Debug.Log(animalData.animalName + " is down!");
+    }
+
+    // FIX: this method had disappeared
+    protected virtual void Ragdoll()
+    {
+        // an Animator would keep controlling the bones and fight the physics
+        if (animator != null)
+        {
+            animator.enabled = false;
+        }
+
+        // a shove away from the player, with a little lift
+        Vector3 push = Vector3.up * 0.5f;
+        if (player != null)
+        {
+            Vector3 away = transform.position - player.position;
+            away.y = 0f;
+            push += away.normalized;
+        }
+        push *= deathPush;
+
+        if (ragdollBodies.Length > 0)
+        {
+            // CASE 1: the model has a real ragdoll (Rigidbody on its bones): wake them up
+            foreach (Rigidbody body in ragdollBodies)
+            {
+                body.isKinematic = false;
+            }
+            ragdollBodies[0].AddForce(push, ForceMode.Impulse);
+        }
+        else
+        {
+            // CASE 2: simple model (cube, sphere...): the whole object becomes a physics body
+            if (GetComponentInChildren<Collider>() == null)
+            {
+                Debug.LogWarning(animalData.animalName + " has no Collider: it will fall through the floor.");
+            }
+
+            Rigidbody body = gameObject.AddComponent<Rigidbody>();
+            body.AddForce(push, ForceMode.Impulse);
+            body.AddTorque(Random.insideUnitSphere * deathPush, ForceMode.Impulse);
+        }
     }
 
     public void Collect()

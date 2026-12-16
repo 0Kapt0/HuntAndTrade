@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 284592079902413994}
-  - component: {fileID: -7064399534394371312}
+  - component: {fileID: -8819172326542599355}
   m_Layer: 0
   m_Name: Badger
   m_TagString: Untagged
@@ -33,7 +33,7 @@ Transform:
   - {fileID: 4055369869697313801}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &-7064399534394371312
+--- !u!114 &-8819172326542599355
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -51,8 +51,8 @@ MonoBehaviour:
   animator: {fileID: 0}
   turnSharpness: 8
   deathPush: 2
-  rocks: {fileID: 0}
-  roamCenter: {fileID: 0}
+  searchRadius: 25
+  rockStopDistance: 1.5
   bluffDistance: 1
 --- !u!1001 &4597374863036648418
 PrefabInstance:
