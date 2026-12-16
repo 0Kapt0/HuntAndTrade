@@ -2,11 +2,13 @@ using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
 using System.IO;
+using UnityEditor.Toolbars;
 
 public class BackgroundCapture : MonoBehaviour
 {
     [SerializeField] private Image backgroundCapture;
     [SerializeField] GameObject loadingScreen;
+    [SerializeField] GameObject mainMenu;
 
     public void Capture()
     {
@@ -15,6 +17,7 @@ public class BackgroundCapture : MonoBehaviour
     
     private IEnumerator CaptureScreen()
     {
+        mainMenu.SetActive(false);
         yield return new WaitForEndOfFrame();
 
         Texture2D rawTexture = ScreenCapture.CaptureScreenshotAsTexture();
