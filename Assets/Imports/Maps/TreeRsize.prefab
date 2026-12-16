@@ -370,7 +370,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1621495262321268264}
   - component: {fileID: 5826157018954457433}
-  - component: {fileID: 5611352442393975576}
+  - component: {fileID: 2104138323182639787}
   m_Layer: 0
   m_Name: TreeRsize
   m_TagString: Untagged
@@ -388,7 +388,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 5, y: 5, z: 5}
+  m_LocalScale: {x: 8, y: 8, z: 8}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3718844172733861113}
@@ -434,8 +434,8 @@ LODGroup:
     renderers:
     - renderer: {fileID: 3054710255140172865}
   m_Enabled: 1
---- !u!64 &5611352442393975576
-MeshCollider:
+--- !u!65 &2104138323182639787
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -452,10 +452,9 @@ MeshCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 7658458445489159180, guid: baa8557ad70bd0047a3ca889d1abac71, type: 3}
+  serializedVersion: 3
+  m_Size: {x: 1.4986819, y: 4.30603, z: 1.5753374}
+  m_Center: {x: -0.24933977, y: 1.6530132, z: 0.08121615}
 --- !u!1 &3887806092207855691
 GameObject:
   m_ObjectHideFlags: 0
