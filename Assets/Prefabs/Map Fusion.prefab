@@ -791,7 +791,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 3.0000432, y: 0.25047475, z: 54}
   m_Center: {x: -0.000021576881, y: -0.12502158, z: 27}
@@ -1015,10 +1015,10 @@ MonoBehaviour:
     groundLayerIndex: 0
   - biome: {fileID: 11400000, guid: 551ddad4456f7af45b98e528920840ef, type: 2}
     grassLayerIndex: 1
-    groundLayerIndex: 0
+    groundLayerIndex: 1
   - biome: {fileID: 11400000, guid: 7bc6bde9eccb4304cbc130fb9d334641, type: 2}
     grassLayerIndex: 2
-    groundLayerIndex: 0
+    groundLayerIndex: 2
   grassDensity: 600
   transitionDistance: 5
   terrainGenerator: {fileID: 2581479683754273392}
@@ -1773,7 +1773,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 3.0000432, y: 0.25047475, z: 48}
   m_Center: {x: -0.000021576881, y: -0.12502158, z: 18}
@@ -2858,7 +2858,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 3.0000432, y: 0.25047475, z: 66}
   m_Center: {x: -0.000021576881, y: -0.12502158, z: 33}

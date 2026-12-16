@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4106211661859086}
   - component: {fileID: 33231170664891352}
   - component: {fileID: 23446630686130456}
-  - component: {fileID: 64655071032812696}
+  - component: {fileID: -1423724740924146827}
   m_Layer: 0
   m_Name: SM_Env_Cactus_05
   m_TagString: Untagged
@@ -91,8 +91,8 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &64655071032812696
-MeshCollider:
+--- !u!65 &-1423724740924146827
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -109,7 +109,6 @@ MeshCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 43715115472252338, guid: 9470c7cd864eb504f87495ed0482d20d, type: 2}
+  serializedVersion: 3
+  m_Size: {x: 0.9287262, y: 3.0464172, z: 1.0088768}
+  m_Center: {x: -0.009471893, y: 1.5232086, z: -0.057863235}

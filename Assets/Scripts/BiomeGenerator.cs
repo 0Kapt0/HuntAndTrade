@@ -5,6 +5,7 @@ using System.Collections.Generic;
 public class BiomeGenerator : MonoBehaviour
 {
     [SerializeField] private TerrainGeneratorScript terrainGeneratorScript;
+    [SerializeField] private RoadGenerator roadGenerator;
 
     [Header("Biome")]
     [SerializeField] private int seed = 1234;
@@ -183,7 +184,11 @@ public class BiomeGenerator : MonoBehaviour
                         if (hit.collider != terrainGeneratorScript.terrainCollider)
                             continue;
 
-                        // 4. Aucun objet déjà posé ne doit être trop près
+                        // 4. Pas d'objet sur une route
+                        if (roadGenerator != null && roadGenerator.IsOnRoad(hit.point))
+                            continue;
+
+                        // 5. Aucun objet déjà posé ne doit être trop près
                         if (!IsFree(hit.point, radius))
                             continue;
 
