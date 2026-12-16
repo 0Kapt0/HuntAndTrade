@@ -41,8 +41,6 @@ public class HUD : MonoBehaviour
     [SerializeField] private GameObject questPanel;
     [SerializeField] private TMP_Text questTitle1;
     [SerializeField] private TMP_Text animal1;
-    [SerializeField] private TMP_Text questTitle2;
-    [SerializeField] private TMP_Text animal2;
     [SerializeField] private TMP_Text daysLeft;
     [SerializeField] private GameObject infoPanel;
     [SerializeField] private TMP_Text infoText;
@@ -342,12 +340,6 @@ public class HUD : MonoBehaviour
 
         if (animal1 != null)
             animal1.text = progress1;
-
-        if (questTitle2 != null)
-            questTitle2.text = title2;
-
-        if (animal2 != null)
-            animal2.text = progress2;
     }
 
     public void SetAction(string text)
