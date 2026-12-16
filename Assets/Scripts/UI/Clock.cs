@@ -32,16 +32,6 @@ public class Clock : MonoBehaviour
     private float elapsed;
     private int currentDay;
 
-    public float GetDaylightRemaining()
-    {
-        float remaining = dayDuration - elapsed;
-
-        if (remaining < 0f)
-            remaining = 0f;
-
-        return remaining;
-    }
-
     private float GetHour()
     {
         if (dayDuration <= 0)
@@ -103,12 +93,6 @@ public class Clock : MonoBehaviour
             HUD.Instance.SetDay(currentDay, totalDays);
     }
 
-    private void UpdateHUD()
-    {
-        if (HUD.Instance != null)
-            HUD.Instance.SetDaylightRemaining(GetDaylightRemaining());
-    }
-
     private void StartDay()
     {
         dayDuration = Mathf.Max(1f, dayDuration);
@@ -143,7 +127,6 @@ public class Clock : MonoBehaviour
         StartDay();
 
         UpdateDayText();
-        UpdateHUD();
         UpdateClockVisual();
         UpdateTimeText();
         UpdateLighting();
@@ -161,7 +144,6 @@ public class Clock : MonoBehaviour
                 EndDay();
         }
 
-        UpdateHUD();
         UpdateClockVisual();
         UpdateTimeText();
         UpdateLighting();

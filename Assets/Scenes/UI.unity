@@ -1012,7 +1012,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5637041724173068544, guid: c715d8e7e7ff7b04088af2c5c9a507bf, type: 3}
       propertyPath: far clip plane
-      value: 3000
+      value: 1000
       objectReference: {fileID: 0}
     - target: {fileID: 8263281457158439145, guid: c715d8e7e7ff7b04088af2c5c9a507bf, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1080,10 +1080,6 @@ PrefabInstance:
       propertyPath: moon
       value: 
       objectReference: {fileID: 903911458}
-    - target: {fileID: 2310667325870892806, guid: 15049cf338cd9e54cbb44322bb14eeac, type: 3}
-      propertyPath: dayDuration
-      value: 600
-      objectReference: {fileID: 0}
     - target: {fileID: 2310667325870892806, guid: 15049cf338cd9e54cbb44322bb14eeac, type: 3}
       propertyPath: questManager
       value: 
@@ -1188,10 +1184,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: HUD
       objectReference: {fileID: 0}
-    - target: {fileID: 8362053829614650630, guid: 15049cf338cd9e54cbb44322bb14eeac, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: 21300000, guid: bab373462160da1408a31a235a09b315, type: 3}
     - target: {fileID: 8943537563069421311, guid: 15049cf338cd9e54cbb44322bb14eeac, type: 3}
       propertyPath: questManager
       value: 

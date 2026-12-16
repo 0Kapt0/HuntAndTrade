@@ -32,11 +32,6 @@ public class HUD : MonoBehaviour
     [SerializeField] private GameObject playerStunnedIcon;
     [SerializeField] private GameObject horseStunnedIcon;
 
-    [Header("alert")]
-    [SerializeField] private GameObject alertPanel;
-    [SerializeField] private TMP_Text alertText;
-    [SerializeField] private float alertThreshold = 60f;
-
     [Header("crosshair")]
     [SerializeField] private Image crosshairPlayer;
     [SerializeField] private RawImage crosshairHorse;
@@ -183,7 +178,17 @@ public class HUD : MonoBehaviour
         SetQuests(FormatQuestTitle(current), FormatQuestProgress(current), "", "");
 
         if (infoText != null)
-            infoText.text = (current != null ? current.Title : "") + "      Day " + currentDay;
+        {
+            if (current != null)
+            {
+                infoText.text = current.Title + "   " + "      Day " + currentDay;
+            }
+            else
+            {
+                infoText.text = "No active quest    " + "      Day " + currentDay;
+            }
+        }
+            
     }
 
     private void HandleObjectiveProgressed(RuntimeQuestData quest, RuntimeObjective objective)
@@ -294,40 +299,6 @@ public class HUD : MonoBehaviour
         {
             horseStunnedIcon.SetActive(horseController.IsStunned);
         }
-    }
-
-    private float daylightRemaining = float.MaxValue;
-
-    private void UpdateFinalMinuteAlert()
-    {
-        if (alertPanel == null || alertText == null)
-            return;
-
-        float remaining = daylightRemaining;
-        string label = "Daylight";
-
-        RuntimeQuestData quest = questManager != null ? questManager.CurrentQuest : null;
-
-        if (quest != null && quest.HasTimeLimit && quest.TimeRemaining < remaining)
-        {
-            remaining = quest.TimeRemaining;
-            label = "Quest";
-        }
-
-        bool show = remaining <= alertThreshold;
-        alertPanel.SetActive(show);
-
-        if (show)
-        {
-            int total = Mathf.CeilToInt(remaining);
-            alertText.text = label + " " + (total / 60) + ":" + (total % 60).ToString("00");
-        }
-    }
-
-    public void SetDaylightRemaining(float remaining)
-    {
-        daylightRemaining = remaining;
-        UpdateFinalMinuteAlert();
     }
 
     private void RefreshAll()
