@@ -15,6 +15,15 @@ MonoBehaviour:
   questId: 8
   title: Boulder Run
   description: 
+  offerDialogues:
+  - dialogue: Those foxes are little rascals causing trouble, here you go !
+    playerDialogue: 1
+  - dialogue: Hahaha, Get me two raccoons from Scrub Trail in four minutes. The hide
+      buyer has one more stop after mine.
+    playerDialogue: 0
+  - dialogue: "Alright, I\u2019ll check the split boulder."
+    playerDialogue: 1
+  biome: 0
   objectives:
   - animal: 3
     count: 2

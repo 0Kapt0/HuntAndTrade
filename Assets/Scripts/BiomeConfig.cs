@@ -3,10 +3,10 @@ using UnityEngine;
 // petite description pour comprendre vite fais : 
 
 /*
- Element = catégorie de décor (arbres, rochers etc)
+ Element = catï¿½gorie de dï¿½cor (arbres, rochers etc)
  numbSpawn = le nombre de prefab qu'on va craft
- prefab = le modeleà copier
- elementGenerated = les copies générées dans la scène (5 arbres par exemple) || on pourrait appeler ca instance mais j'aime pas ce mot mdrr
+ prefab = le modeleï¿½ copier
+ elementGenerated = les copies gï¿½nï¿½rï¿½es dans la scï¿½ne (5 arbres par exemple) || on pourrait appeler ca instance mais j'aime pas ce mot mdrr
  */
 
 [System.Serializable]
@@ -15,11 +15,61 @@ public struct Element
     public GameObject prefab;
     public float percentSpawn;
 
+    public float radius;
+
     [HideInInspector] public GameObject[] elementGenerated;
 }
 
 [CreateAssetMenu(fileName = "NewBiomeConfig", menuName = "Procedural Generation/Biome Config")]
 public class BiomeConfig : ScriptableObject 
 {
-    public Element[] elements; // la config de l'élément qu'on veut faire pop
+    public Element[] elements; // la config de l'ï¿½lï¿½ment qu'on veut faire pop
+
+
+    private void OnValidate()
+    {
+        if (elements == null)
+        {
+            return;
+        }
+
+        for (int i = 0; i < elements.Length; i++)
+        {
+            if (elements[i].prefab != null && elements[i].radius <= 0f)
+            {
+                elements[i].radius = GetColliderRadius(elements[i].prefab);
+            }
+        }
+    }
+
+    float GetColliderRadius(GameObject prefab)
+    {
+        Collider collider = prefab.GetComponentInChildren<Collider>();
+
+        if (collider == null)
+        {
+            return 0f;
+        }
+
+        Vector3 scale = collider.transform.lossyScale;
+
+        if (collider is BoxCollider box)
+        {
+            return Mathf.Max(box.size.x * scale.x, box.size.z * scale.z) / 2f;
+        }
+        if (collider is SphereCollider sphere)
+        {
+            return sphere.radius * Mathf.Max(scale.x, scale.z);
+        }
+        if (collider is CapsuleCollider capsule)
+        {
+            return capsule.radius * Mathf.Max(scale.x, scale.z);
+        }
+        if (collider is MeshCollider meshCollider && meshCollider.sharedMesh != null)
+        {
+            Vector3 extents = meshCollider.sharedMesh.bounds.extents;
+            return Mathf.Max(extents.x * scale.x, extents.z * scale.z);
+        }
+        return 0f;
+    }
 }

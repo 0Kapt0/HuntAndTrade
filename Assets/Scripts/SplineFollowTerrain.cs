@@ -26,26 +26,35 @@ public class SplineFollowTerrain : MonoBehaviour
             Debug.Log("index : " + index + " Longueur de la spline : " + length + " mètres");
         }
 
-        // Récup les Knots
         Spline spline = splineContainer.Spline;
 
         for (int i = 0; i < spline.Count; i++)
         {
+            // Récup les Knots
             knot = spline[i];
 
-            // Raycast vers le bas pour calculer la distance entre le chemin et le monde 
             Vector3 knotPosition = splineContainer.transform.TransformPoint(knot.Position); // sert a prendre la bonne pos monde et pas la locale
 
             if (Physics.Raycast(knotPosition, Vector3.down, out RaycastHit hit, 100f))
             {
                 Vector3 groundLocalPosition = splineContainer.transform.InverseTransformPoint(hit.point); // pt d'impact monde en local 
 
+                knot.Position.y = groundLocalPosition.y + offsetY; // position ici
 
-                knot.Position.y = groundLocalPosition.y + offsetY;
-                var p = Quaternion.FromToRotation(Vector3.right, hit.normal); // clamp en degrés
+                // la rotation ici 
+                Vector3 localNormal = splineContainer.transform.InverseTransformDirection(hit.normal);
 
-                knot.Rotation = Quaternion.Euler(0, 0, Mathf.Clamp(p.z, -15, 15));
-                Debug.Log(Mathf.Clamp(p.z, -15, 15));
+                // On conserve uniquement les composantes X et Y
+                Vector3 normal = Vector3.ProjectOnPlane(localNormal, Vector3.forward).normalized;
+
+                // Calcul de l'angle autour de Z
+                float angleZ = Vector3.SignedAngle(Vector3.up, normal, Vector3.forward);
+
+                // Limitation de la rotation
+                angleZ = Mathf.Clamp(angleZ, -50f, 50f);
+
+                // Application uniquement sur Z
+                knot.Rotation = Quaternion.Euler(0f, 0f, angleZ);
 
                 spline[i] = knot;
             }

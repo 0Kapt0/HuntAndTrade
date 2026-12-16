@@ -15,6 +15,16 @@ MonoBehaviour:
   questId: 6
   title: Tall Antlers
   description: 
+  offerDialogues:
+  - dialogue: That buck almost rammed into if i wasnt being careful but here you
+      go.
+    playerDialogue: 1
+  - dialogue: Gotta watch out, but bring me one elk from Pine Edge in three minutes.
+      The buyer is collecting it before his ride home.
+    playerDialogue: 0
+  - dialogue: "I\u2019ll check the treeline for that beast."
+    playerDialogue: 1
+  biome: 0
   objectives:
   - animal: 8
     count: 1
