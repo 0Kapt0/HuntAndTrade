@@ -22,6 +22,9 @@ public class TerrainPainter : MonoBehaviour
     [SerializeField] private RoadGenerator roadGenerator;
     [SerializeField] private int roadLayerIndex; // index de la texture de route (Terrain Layer)
 
+    [Header("Border")]
+    [SerializeField] private MapBorder mapBorder;
+
     [Header("Transition")]
     [SerializeField] private float transitionDistance = 5f; // plus c'est grand, plus le dégradé entre deux biomes est large
 
@@ -114,6 +117,10 @@ public class TerrainPainter : MonoBehaviour
 
                 // Vérifier si un objet occupe cette cellule
                 if (HasObject(point))
+                    continue;
+
+                // Pas d'herbe au-delà de la bordure de la map
+                if (mapBorder != null && !mapBorder.IsInside(point))
                     continue;
 
                 // Part de chaque biome autour de la cellule : chaque herbe pousse selon sa part (dégradé aux frontières)

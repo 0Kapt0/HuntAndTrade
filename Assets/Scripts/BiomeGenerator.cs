@@ -6,12 +6,16 @@ public class BiomeGenerator : MonoBehaviour
 {
     [SerializeField] private TerrainGeneratorScript terrainGeneratorScript;
     [SerializeField] private RoadGenerator roadGenerator;
+    [SerializeField] private MapBorder mapBorder;
 
     [Header("Biome")]
     [SerializeField] private int seed = 1234;
     [SerializeField] private bool randomSeed = false;
     [SerializeField] private BiomeConfig[] biomesList = null;
+
+    public BiomeConfig[] BiomesList => biomesList;
     private BiomeConfig[,] biomeMap; // tableau qui regroupe les coordonnées du noise
+
 
     [Header("Noise")]
     public int depth = 1024;
@@ -164,11 +168,10 @@ public class BiomeGenerator : MonoBehaviour
                     // On tente plusieurs positions : dès qu'une condition échoue, "continue" passe à l'essai suivant
                     for (int attempt = 0; attempt < maxAttempts; attempt++)
                     {
-                        Vector3 center = transform.position;
+                        Vector3 terrainPosition = terrainGeneratorScript.terrain.transform.position;
 
-                        // Calcule une position aléatoire en X et Z dans les limites du Terrain.
-                        float randomX = Random.Range(center.x - sizeTerrain.x / 2, center.x + sizeTerrain.x / 2);
-                        float randomZ = Random.Range(center.z - sizeTerrain.z / 2, center.z + sizeTerrain.z / 2);
+                        float randomX = Random.Range(terrainPosition.x, terrainPosition.x + sizeTerrain.x);
+                        float randomZ = Random.Range(terrainPosition.z, terrainPosition.z + sizeTerrain.z);
 
                         // 1. Le point doit être dans le bon biome (pas de rocher du désert dans la prairie)
                         if (GetBiomeAtWorldPosition(new Vector3(randomX, 0f, randomZ)) != currentBiome)
@@ -188,7 +191,11 @@ public class BiomeGenerator : MonoBehaviour
                         if (roadGenerator != null && roadGenerator.IsOnRoad(hit.point))
                             continue;
 
-                        // 5. Aucun objet déjà posé ne doit être trop près
+                        // 5. Rien au-delà de la bordure de la map
+                        if (mapBorder != null && !mapBorder.IsInside(hit.point))
+                            continue;
+
+                        // 6. Aucun objet déjà posé ne doit être trop près
                         if (!IsFree(hit.point, radius))
                             continue;
 
@@ -203,15 +210,17 @@ public class BiomeGenerator : MonoBehaviour
                     }
 
                     // Aucune place trouvée après tous les essais : la zone est trop pleine pour cet objet
-                    if (!placed)
+                    if (!placed){
                         Destroy(element);
+                        currentBiome.elements[j].elementGenerated[i] = null; // on supprime l'élément du tableau pour éviter les références nulles
+                    }
                 }
             }
         }
     }
 
     // Vrai si aucun objet déjà posé ne touche le cercle (position, radius)
-    private bool IsFree(Vector3 position, float radius)
+    public bool IsFree(Vector3 position, float radius)
     {
         for (int i = 0; i < placedPositions.Count; i++)
         {
