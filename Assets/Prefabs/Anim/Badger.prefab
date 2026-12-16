@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 284592079902413994}
+  - component: {fileID: -7064399534394371312}
   m_Layer: 0
   m_Name: Badger
   m_TagString: Untagged
@@ -32,6 +33,27 @@ Transform:
   - {fileID: 4055369869697313801}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &-7064399534394371312
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1584753796751130984}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8aa7d7ec6ee91d4590398e58039f499, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Badger
+  currentState: 0
+  animalData: {fileID: 11400000, guid: 6d7bdff3f39a91c479a87560d651bbd7, type: 2}
+  player: {fileID: 0}
+  animator: {fileID: 0}
+  turnSharpness: 8
+  deathPush: 2
+  rocks: {fileID: 0}
+  roamCenter: {fileID: 0}
+  bluffDistance: 1
 --- !u!1001 &4597374863036648418
 PrefabInstance:
   m_ObjectHideFlags: 0
