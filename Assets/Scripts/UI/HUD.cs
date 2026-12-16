@@ -55,12 +55,14 @@ public class HUD : MonoBehaviour
     private int currentDay = 1;
     private HashSet<QuestSO> failedQuests = new();
 
+    private Controls controls;
+
     private void ToggleQuestPanel()
     {
         if (questPanel == null || Keyboard.current == null)
             return;
 
-        if (Keyboard.current.tabKey.wasPressedThisFrame)
+        if (controls.Player.DisplayQuest.WasPressedThisFrame())
         {
             questPanel.SetActive(!questPanel.activeSelf);
             infoPanel.SetActive(!infoPanel.activeSelf);
@@ -76,6 +78,15 @@ public class HUD : MonoBehaviour
         }
 
         Instance = this;
+
+        controls = new Controls();
+        KeyBindingStorage.Load(controls.asset);
+        InteractableData.Initialize(controls.asset);
+    }
+
+    private void OnDestroy()
+    {
+        controls.Dispose();
     }
 
     private void RefreshAmmo(int magazineAmmo, int reserveAmmo)
@@ -250,6 +261,11 @@ public class HUD : MonoBehaviour
             questManager.QuestFailed += HandleQuestFinished;
             questManager.QuestAbandoned += HandleQuestFinished;
         }
+
+        KeyBindingStorage.Load(controls.asset);
+        KeyBindingStorage.BindingsChanged += ReloadBindings;
+
+        controls.Player.Enable();
     }
 
     private void OnDisable()
@@ -273,6 +289,10 @@ public class HUD : MonoBehaviour
         }
 
         UnsubscribeObjectiveEvents();
+
+        KeyBindingStorage.BindingsChanged -= ReloadBindings;
+
+        controls.Player.Disable();
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -371,6 +391,11 @@ public class HUD : MonoBehaviour
 
         if (crosshairFocus != null)
             crosshairFocus.gameObject.SetActive(state == CrosshairState.Aiming);
+    }
+
+    public void ReloadBindings()
+    {
+        KeyBindingStorage.Load(controls.asset);
     }
 
     // Update is called once per frame
