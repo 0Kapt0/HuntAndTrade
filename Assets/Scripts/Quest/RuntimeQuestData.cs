@@ -3,13 +3,19 @@ using System.Collections.Generic;
 
 public enum QuestState
 {
-    InProgress,
-    Completed,
-    Failed,
+    InProgress,    // Still hunting
+    ReadyToTurnIn, // All animals hunted, waiting for the hand-in
+    Completed,     // Handed in to the NPC
+    Failed,        // Time limit reached
 }
+
+/// <summary>
+/// Progress of one objective. Only RuntimeQuestData can modify it (internal).
+/// </summary>
 public sealed class RuntimeObjective
 {
     public HuntedAnimal Animal { get; }
+    public BiomeType Biome { get; }
     public int Required { get; }
     public int Current { get; private set; }
     public bool IsDone => Current >= Required;
@@ -17,6 +23,7 @@ public sealed class RuntimeObjective
     public RuntimeObjective(BountyObjective source)
     {
         Animal = source.Animal;
+        Biome = source.Biome;
         Required = source.Count;
     }
 
@@ -28,6 +35,9 @@ public sealed class RuntimeObjective
     }
 }
 
+/// <summary>
+/// Runtime state of a quest, created from a QuestSO (which is never modified).
+/// </summary>
 public sealed class RuntimeQuestData
 {
     private readonly QuestSO definition;
@@ -38,11 +48,13 @@ public sealed class RuntimeQuestData
     public QuestSO Definition => definition;
     public IReadOnlyList<RuntimeObjective> Objectives => objectives;
     public QuestState State => state;
-    public bool IsFinished => state != QuestState.InProgress;
+    public bool IsFinished => state == QuestState.Completed || state == QuestState.Failed;
+    public bool IsReadyToTurnIn => state == QuestState.ReadyToTurnIn;
     public bool HasTimeLimit => definition.HasTimeLimit;
     public float TimeRemaining => timeRemaining;
 
     public event Action<RuntimeQuestData, RuntimeObjective> ObjectiveProgressed;
+    public event Action<RuntimeQuestData> ReadyToTurnIn;
     public event Action<RuntimeQuestData> Completed;
     public event Action<RuntimeQuestData> Failed;
 
@@ -58,6 +70,8 @@ public sealed class RuntimeQuestData
         foreach (var objective in definition.Objectives)
             objectives.Add(new RuntimeObjective(objective));
     }
+
+    /// <summary>Overall hunting progress between 0 and 1.</summary>
     public float Progress
     {
         get
@@ -72,6 +86,7 @@ public sealed class RuntimeQuestData
         }
     }
 
+    /// <summary>Call every frame. Fails the quest when the time limit is reached.</summary>
     public void Tick(float deltaTime)
     {
         if (IsFinished || !HasTimeLimit) return;
@@ -84,9 +99,10 @@ public sealed class RuntimeQuestData
         Failed?.Invoke(this);
     }
 
+    /// <summary>Returns true if the animal made the quest progress.</summary>
     public bool RegisterHunt(HuntedAnimal animal)
     {
-        if (IsFinished) return false;
+        if (state != QuestState.InProgress) return false;
 
         foreach (var objective in objectives)
         {
@@ -99,12 +115,23 @@ public sealed class RuntimeQuestData
         return false;
     }
 
+    /// <summary>Moves the quest to ReadyToTurnIn once every objective is done.</summary>
     private void CheckCompletion()
     {
         foreach (var o in objectives)
             if (!o.IsDone) return;
 
+        state = QuestState.ReadyToTurnIn;
+        ReadyToTurnIn?.Invoke(this);
+    }
+
+    /// <summary>Hands the quest in to the NPC. Returns false if objectives are not all done.</summary>
+    public bool TurnIn()
+    {
+        if (state != QuestState.ReadyToTurnIn) return false;
+
         state = QuestState.Completed;
         Completed?.Invoke(this);
+        return true;
     }
 }

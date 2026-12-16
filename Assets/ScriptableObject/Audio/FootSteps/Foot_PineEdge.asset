@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce00c986f054bb443934ddd97a1b1cbf, type: 3}
+  m_Name: Foot_PineEdge
+  m_EditorClassIdentifier: Assembly-CSharp::FootStepsData
+  surfaceType: 2
+  footsteps:
+  - {fileID: 8300000, guid: 99e0e0eb64b99c644b6d056dbcab55a7, type: 3}
+  - {fileID: 8300000, guid: 915cdbfdb240b9d4eb086b6458302e71, type: 3}
+  - {fileID: 8300000, guid: 110769be67267244bb26cb3e501103b6, type: 3}
+  - {fileID: 8300000, guid: 6d8e15b2f9b3f5d44b015007ff5ccdbe, type: 3}
+  - {fileID: 8300000, guid: 3b01e5578aa9c1648ba2db300ca511fa, type: 3}
+  - {fileID: 8300000, guid: ae8cda375ab057a48b7ad18568195aa1, type: 3}
+  - {fileID: 8300000, guid: b7b8d74dd7e86f1408ed9541b5f73f25, type: 3}
+  - {fileID: 8300000, guid: 19fc920fcd88f994695defd5fbff5d28, type: 3}
+  - {fileID: 8300000, guid: 8d29417a85b8b084591f13dad2f7671b, type: 3}
+  - {fileID: 8300000, guid: d6fc1342b546f98418f60e647a6d4f5b, type: 3}
+  - {fileID: 8300000, guid: b62f6a4186232a44e8e88a70f2d6e192, type: 3}
+  - {fileID: 8300000, guid: 311812ddcd0e3e74cab12418ddd6c2c2, type: 3}
+  - {fileID: 8300000, guid: e7eea4bd49d36684eb8c46dc29e8d442, type: 3}
+  - {fileID: 8300000, guid: 01bca5c1a8835df4dab7dc89a648fbde, type: 3}
+  - {fileID: 8300000, guid: bf2b9bf52a1ae3d4fa412ad94cf89031, type: 3}
+  - {fileID: 8300000, guid: 403869aedfe7b3245a27d457e5495cc8, type: 3}
+  - {fileID: 8300000, guid: d84cfe2163cbe744f984effd749fe373, type: 3}
+  - {fileID: 8300000, guid: a2d9ab9ae0748e949ae1f40f66416b12, type: 3}
+  - {fileID: 8300000, guid: c0c5d4ed9c1ec424c9cd134a1d3e231f, type: 3}
+  - {fileID: 8300000, guid: a904d837af13bc14d826d2220b02dc4a, type: 3}
+  - {fileID: 8300000, guid: 99a19441aea8e22499fbdea17fc18e7c, type: 3}
+  volume: 0.8
+  pitch: 1
+  spatialBlend: 0
+  minDistance: 1
+  maxDistance: 20
+  randomClips: 1

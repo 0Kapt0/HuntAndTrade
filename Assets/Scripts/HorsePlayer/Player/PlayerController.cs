@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
@@ -17,6 +18,13 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float headbobAmplitude = 0.05f;
     [SerializeField] private float headbobDuration = 0.5f;
     [SerializeField] private float headbobMinimumSpeed = 0.1f;
+
+    [Header("Headbob Idle parameters")]
+    [SerializeField]
+    private AnimationCurve headbobCurveIdle = new AnimationCurve(new Keyframe(0f, 0f), new Keyframe(0.5f, 1f), new Keyframe(1f, 0f));
+    [SerializeField] private float headbobAmplitudeIdle = 0.05f;
+    [SerializeField] private float headbobDurationIdle = 0.5f;
+    [SerializeField] private float headbobMinimumSpeedIdle = 0.1f;
 
     [Header("Headbob Horse")]
     [SerializeField]
@@ -53,9 +61,13 @@ public class PlayerController : MonoBehaviour
     public bool IsMounted => isMounted;
     public float HorizontalSpeed => new Vector3(body.linearVelocity.x, 0f, body.linearVelocity.z).magnitude;
 
+    public Vector2 LookInput { get; private set; }
+
     private void Awake()
     {
         controls = new Controls();
+        KeyBindingStorage.Load(controls.asset);
+        InteractableData.Initialize(controls.asset);
         body = GetComponent<Rigidbody>();
         cameraTransform = GetComponentInChildren<Camera>(true).transform;
 
@@ -66,12 +78,17 @@ public class PlayerController : MonoBehaviour
 
     private void OnEnable()
     {
+        KeyBindingStorage.Load(controls.asset);
+        KeyBindingStorage.BindingsChanged += ReloadBindings;
+
         controls.Player.Enable();
         LockCursor();
     }
 
     private void OnDisable()
     {
+        KeyBindingStorage.BindingsChanged -= ReloadBindings;
+
         controls.Player.Disable();
     }
 
@@ -148,9 +165,15 @@ public class PlayerController : MonoBehaviour
         moveInput = (IsStunned || isMounted) ? Vector2.zero : controls.Player.Move.ReadValue<Vector2>();
     }
 
+    private void Crouching()
+    {
+
+    }
+
     private void UpdateLook()
     {
         Vector2 lookInput = controls.Player.Look.ReadValue<Vector2>();
+        LookInput = lookInput * lookSensitivity;
 
         targetRecoil = Mathf.MoveTowards(targetRecoil, 0f, returnSpeed * Time.deltaTime);
         currentRecoil = Mathf.Lerp(currentRecoil, targetRecoil, 1f - Mathf.Exp(-recoilSpeed * Time.deltaTime));
@@ -175,7 +198,19 @@ public class PlayerController : MonoBehaviour
 
     private void UpdateHeadbob()
     {
-        float offset = isMounted ? ComputeMountedHeadbob() : ComputeWalkHeadbob();
+        float offset;
+
+        if (isMounted)
+        {
+            offset = ComputeMountedHeadbob();
+        }
+        else
+        {
+            Vector3 horizontalVelocity = new Vector3(body.linearVelocity.x, 0f, body.linearVelocity.z);
+            bool isWalking = horizontalVelocity.magnitude > headbobMinimumSpeed;
+            offset = isWalking ? ComputeWalkHeadbob() : ComputeIdleHeadBob();
+        }
+
         cameraTransform.localPosition = new Vector3(0f, cameraBaseHeight + offset, 0f);
     }
 
@@ -186,7 +221,17 @@ public class PlayerController : MonoBehaviour
 
         headbobTimer = isWalking ? (headbobTimer + Time.deltaTime) % headbobDuration : 0f;
 
-        return isWalking ? headbobCurve.Evaluate(headbobTimer / headbobDuration) * headbobAmplitude : 0f;
+        return isWalking ? headbobCurveIdle.Evaluate(headbobTimer / headbobDuration) * headbobAmplitude : 0f;
+    }
+
+    private float ComputeIdleHeadBob()
+    {
+        Vector3 horizontalVelocity = new Vector3(body.linearVelocity.x, 0f, body.linearVelocity.z);
+        bool isWalking = horizontalVelocity.magnitude < headbobMinimumSpeedIdle;
+
+        headbobTimer = !isWalking ? 0f : (headbobTimer + Time.deltaTime) % headbobDurationIdle;
+
+        return !isWalking ?  0f : headbobCurveIdle.Evaluate(headbobTimer / headbobDurationIdle) * headbobAmplitudeIdle;
     }
 
     private float ComputeMountedHeadbob()
@@ -213,5 +258,10 @@ public class PlayerController : MonoBehaviour
 
         float speed = new Vector3(targetVelocity.x, 0f, targetVelocity.z).magnitude;
         animator.SetFloat("Speed", speed);
+    }
+
+    public void ReloadBindings()
+    {
+        KeyBindingStorage.Load(controls.asset);
     }
 }

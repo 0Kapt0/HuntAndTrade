@@ -1,10 +1,11 @@
 using UnityEngine;
 
+[DefaultExecutionOrder(500)]
 public class HorseAudio : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private HorseController horse;
-    [SerializeField] private AudioSource hoofLoopSource;
+    [SerializeField] private AudioClip[] clipHorseSabot;
 
     [Header("Speed scaling")]
     [SerializeField] private float minimumSpeedRatio = 0.02f;
@@ -12,11 +13,14 @@ public class HorseAudio : MonoBehaviour
     [SerializeField] private AnimationCurve pitchBySpeedRatio = AnimationCurve.Linear(0f, 0.8f, 1f, 1.3f);
     [SerializeField] private float volumeFadeSpeed = 4f;
 
-    private void Awake()
+    private AudioSource footstepHorseAudioSource;
+    private AudioSource sabotHorseAudioSource;
+
+    private void Start()
     {
-        hoofLoopSource.loop = true;
-        hoofLoopSource.playOnAwake = false;
-        hoofLoopSource.volume = 0f;
+        sabotHorseAudioSource = SoundsManagerScript.instance.InitAudioSource(SoundsManagerScript.instance.SFXGroup);
+        footstepHorseAudioSource = SoundsManagerScript.instance.InitAudioSource(SoundsManagerScript.instance.SFXGroup);
+        FootStepsManager.instance.InitFootsteps("FootSteps/");
     }
 
     private void Update()
@@ -30,23 +34,31 @@ public class HorseAudio : MonoBehaviour
         bool isMoving = speedRatio > minimumSpeedRatio;
 
         float targetVolume = isMoving ? volumeBySpeedRatio.Evaluate(speedRatio) : 0f;
-        hoofLoopSource.volume = Mathf.MoveTowards(hoofLoopSource.volume, targetVolume, volumeFadeSpeed * Time.deltaTime);
-        hoofLoopSource.pitch = pitchBySpeedRatio.Evaluate(speedRatio);
+
+        footstepHorseAudioSource.volume = Mathf.MoveTowards(footstepHorseAudioSource.volume, targetVolume, volumeFadeSpeed * Time.deltaTime);
+
+        sabotHorseAudioSource.volume = Mathf.MoveTowards(sabotHorseAudioSource.volume, targetVolume, volumeFadeSpeed * Time.deltaTime);
+        sabotHorseAudioSource.pitch = pitchBySpeedRatio.Evaluate(speedRatio);
 
         UpdatePlaybackState();
     }
 
     private void UpdatePlaybackState()
     {
-        bool isAudible = hoofLoopSource.volume > 0f;
+        bool isAudible = footstepHorseAudioSource.volume > 0f;
 
-        if (isAudible && !hoofLoopSource.isPlaying)
+        if (isAudible && !footstepHorseAudioSource.isPlaying && !sabotHorseAudioSource.isPlaying)
         {
-            hoofLoopSource.Play();
+            AudioClip clip = clipHorseSabot[Random.Range(0, clipHorseSabot.Length)];
+            sabotHorseAudioSource.clip = clip;
+
+            FootStepsManager.instance.SurfaceDetection(transform.position, footstepHorseAudioSource);
+            sabotHorseAudioSource.PlayOneShot(clip);
         }
-        else if (!isAudible && hoofLoopSource.isPlaying)
+        else if (!isAudible && footstepHorseAudioSource.isPlaying && sabotHorseAudioSource.isPlaying)
         {
-            hoofLoopSource.Stop();
+            footstepHorseAudioSource.Stop();
+            sabotHorseAudioSource.Stop();
         }
     }
 }

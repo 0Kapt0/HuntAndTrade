@@ -15,6 +15,15 @@ MonoBehaviour:
   questId: 5
   title: Pine Pair
   description: 
+  offerDialogues:
+  - dialogue: Morning, Today is a fine day to go out hunting, what ya got for me.
+    playerDialogue: 1
+  - dialogue: Bring me a buck and a wild boar from Pine Edge in four minutes. The
+      kitchen wagon leaves after that, and those cuts are already spoken for.
+    playerDialogue: 0
+  - dialogue: "They must be having a feast, I\u2019ll get the buck and boar on time."
+    playerDialogue: 1
+  biome: 0
   objectives:
   - animal: 5
     count: 1

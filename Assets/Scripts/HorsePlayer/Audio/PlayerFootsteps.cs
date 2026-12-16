@@ -1,17 +1,23 @@
 using UnityEngine;
 
+[DefaultExecutionOrder(400)]
 public class PlayerFootsteps : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private PlayerController playerController;
-    [SerializeField] private SoundData footstepSound;
 
     [Header("Settings")]
     [SerializeField] private float stepDistance = 1.5f;
     [SerializeField] private float minimumSpeed = 0.1f;
 
     private float distanceSinceLastStep;
+    private AudioSource source;
 
+    private void Start()
+    {
+        source = SoundsManagerScript.instance.InitAudioSource(SoundsManagerScript.instance.SFXGroup);
+        FootStepsManager.instance.InitFootsteps("Footsteps/");
+    }
     private void Update()
     {
         UpdateFootsteps();
@@ -32,7 +38,7 @@ public class PlayerFootsteps : MonoBehaviour
         if (distanceSinceLastStep >= stepDistance)
         {
             distanceSinceLastStep -= stepDistance;
-            SoundManager.Play(footstepSound, transform.position);
+            FootStepsManager.instance.SurfaceDetection(transform.position, source);
         }
     }
 }
