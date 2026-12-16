@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.AI;
 
 public enum AnimalState
 {
@@ -38,6 +39,8 @@ public class AnimalBase : MonoBehaviour
     private float nextPlayerSearchTime;
     private GameObject playerObject;
     private IPlayerInfo playerInfo;      // optional: given by the player side
+
+    private NavMeshAgent agent;     // optional: roaming goes around obstacles if present
 
     // true only if the prefab really has an animation to play
     private bool HasAnimation
@@ -133,6 +136,13 @@ public class AnimalBase : MonoBehaviour
         {
             animator.SetBool("IsDead", false);
         }
+
+        agent = GetComponent<NavMeshAgent>();
+        if (agent != null)
+        {
+            agent.updateRotation = false;   // our FaceDirection handles the rotation
+            agent.speed = animalData.walkSpeed;
+        }
     }
 
     void Update()
@@ -146,6 +156,7 @@ public class AnimalBase : MonoBehaviour
             if (CheckTrigger())
             {
                 currentState = AnimalState.Alert;
+                ReleaseAgent();
                 alertTimer = 0f;
                 Debug.Log(animalData.animalName + " is now alert!");
             }
@@ -207,7 +218,14 @@ public class AnimalBase : MonoBehaviour
             return;
         }
 
-        // pick a new random point in the circle
+        // with a NavMesh: the agent walks around obstacles
+        if (agent != null && agent.enabled && agent.isOnNavMesh)
+        {
+            RoamWithAgent();
+            return;
+        }
+
+        // without a NavMesh: straight walk (the old behaviour)
         if (!hasRoamTarget)
         {
             Vector2 offset = Random.insideUnitCircle * animalData.roamRadius;
@@ -216,15 +234,48 @@ public class AnimalBase : MonoBehaviour
             hasRoamTarget = true;
         }
 
-        // walk toward it (never beyond it)
         transform.position = Vector3.MoveTowards(
             transform.position, roamTarget, animalData.walkSpeed * Time.deltaTime);
 
-        // arrived: rest, then choose a new point next time
         if (Vector3.Distance(transform.position, roamTarget) < 0.1f)
         {
             hasRoamTarget = false;
             roamPauseTimer = animalData.roamPauseTime;
+        }
+    }
+
+    private void RoamWithAgent()
+    {
+        if (!hasRoamTarget)
+        {
+            Vector2 offset = Random.insideUnitCircle * animalData.roamRadius;
+            Vector3 wanted = GetRoamCenter() + new Vector3(offset.x, 0f, offset.y);
+
+            // snap the wanted point onto the NavMesh
+            if (NavMesh.SamplePosition(wanted, out NavMeshHit hit, 5f, NavMesh.AllAreas))
+            {
+                agent.speed = animalData.walkSpeed;
+                agent.SetDestination(hit.position);
+                hasRoamTarget = true;
+            }
+            return;
+        }
+
+        // arrived (or the path is impossible): rest, then choose a new point
+        bool arrived = !agent.pathPending && agent.remainingDistance <= agent.stoppingDistance + 0.1f;
+        if (arrived || agent.pathStatus == NavMeshPathStatus.PathInvalid)
+        {
+            hasRoamTarget = false;
+            roamPauseTimer = animalData.roamPauseTime;
+        }
+    }
+    // Gives the movement back to our scripts (flee, ragdoll).
+    private void ReleaseAgent()
+    {
+        if (agent != null && agent.enabled)
+        {
+            agent.ResetPath();
+            agent.enabled = false;
         }
     }
 
@@ -375,6 +426,7 @@ public class AnimalBase : MonoBehaviour
         if (currentState == AnimalState.Down) return;
 
         currentState = AnimalState.Down;
+        ReleaseAgent();
 
         // animation if the prefab has one, ragdoll otherwise
         if (HasAnimation)

@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: -7340769117641352475}
   - component: {fileID: -7482781282894860606}
   - component: {fileID: -130113568712196758}
+  - component: {fileID: -7886204733441889428}
   m_Layer: 0
   m_Name: Fox
   m_TagString: Untagged
@@ -80,6 +81,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 617840f45a7ce854fb9b8c579bb197f5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnimalInteractable
+--- !u!195 &-7886204733441889428
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4904971307289563652}
+  m_Enabled: 1
+  m_AgentTypeID: 0
+  m_Radius: 0.5
+  m_Speed: 3.5
+  m_Acceleration: 8
+  avoidancePriority: 50
+  m_AngularSpeed: 120
+  m_StoppingDistance: 0
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 1
+  m_AutoRepath: 1
+  m_Height: 2
+  m_BaseOffset: 0
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 4
 --- !u!1001 &8542302399270462522
 PrefabInstance:
   m_ObjectHideFlags: 0
