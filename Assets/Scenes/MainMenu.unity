@@ -669,6 +669,25 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 805522086956745042, guid: 706bcf1cba7a2cf4882106658429b401, type: 3}
   m_PrefabInstance: {fileID: 5882812818349574590}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &175033594 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7904750211667876371, guid: 9c0f96b4eec641c40bbf37fae54209cf, type: 3}
+  m_PrefabInstance: {fileID: 1384333869}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &175033596
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 175033594}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5af9f285bff9e944eb02d028f76d3342, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HideMenu
+  mainMenu: {fileID: 1787613217}
+  mustDisplay: 1
 --- !u!1 &201044809
 GameObject:
   m_ObjectHideFlags: 0
@@ -774,6 +793,7 @@ GameObject:
   - component: {fileID: 211686760}
   - component: {fileID: 211686759}
   - component: {fileID: 211686758}
+  - component: {fileID: 211686764}
   m_Layer: 5
   m_Name: Settings
   m_TagString: Untagged
@@ -963,6 +983,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 211686764}
+        m_TargetAssemblyTypeName: HideMenu, Assembly-CSharp
+        m_MethodName: OnClick
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &211686762
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1001,6 +1033,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 211686756}
   m_CullTransparentMesh: 1
+--- !u!114 &211686764
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 211686756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5af9f285bff9e944eb02d028f76d3342, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HideMenu
+  mainMenu: {fileID: 1787613217}
+  mustDisplay: 0
 --- !u!4 &212794867 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3983169179464486330, guid: 6e9780d53ac5cdd43af20cf0c71faeec, type: 3}
@@ -4164,6 +4210,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1612925457030345230, guid: 9c0f96b4eec641c40bbf37fae54209cf, type: 3}
+      propertyPath: TitleScreen
+      value: 
+      objectReference: {fileID: 1787613217}
+    - target: {fileID: 1612925457030345230, guid: 9c0f96b4eec641c40bbf37fae54209cf, type: 3}
       propertyPath: isTitleScreen
       value: 1
       objectReference: {fileID: 0}
@@ -4363,6 +4413,34 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6741895059992468080, guid: 9c0f96b4eec641c40bbf37fae54209cf, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6741895059992468080, guid: 9c0f96b4eec641c40bbf37fae54209cf, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6741895059992468080, guid: 9c0f96b4eec641c40bbf37fae54209cf, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 175033596}
+    - target: {fileID: 6741895059992468080, guid: 9c0f96b4eec641c40bbf37fae54209cf, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6741895059992468080, guid: 9c0f96b4eec641c40bbf37fae54209cf, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: OnClick
+      objectReference: {fileID: 0}
+    - target: {fileID: 6741895059992468080, guid: 9c0f96b4eec641c40bbf37fae54209cf, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: HideMenu, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6741895059992468080, guid: 9c0f96b4eec641c40bbf37fae54209cf, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 6809736291395432011, guid: 9c0f96b4eec641c40bbf37fae54209cf, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1
@@ -4390,7 +4468,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7904750211667876371, guid: 9c0f96b4eec641c40bbf37fae54209cf, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 175033596}
   m_SourcePrefab: {fileID: 100100000, guid: 9c0f96b4eec641c40bbf37fae54209cf, type: 3}
 --- !u!4 &1413427308 stripped
 Transform:
@@ -4741,6 +4822,11 @@ MeshFilter:
 Transform:
   m_CorrespondingSourceObject: {fileID: 1633872098456797128, guid: 681cbb809427f574a9f0d40322b45c90, type: 3}
   m_PrefabInstance: {fileID: 149635351}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1787613217 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2546256042798749483, guid: 706bcf1cba7a2cf4882106658429b401, type: 3}
+  m_PrefabInstance: {fileID: 5882812818349574590}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &1798570604 stripped
 MonoBehaviour:
