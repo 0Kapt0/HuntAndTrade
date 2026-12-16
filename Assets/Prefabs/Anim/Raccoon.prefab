@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1049066302640989718}
+  - component: {fileID: -3506717495038891300}
   m_Layer: 0
   m_Name: Raccoon
   m_TagString: Untagged
@@ -32,6 +33,26 @@ Transform:
   - {fileID: 3729527492396755101}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &-3506717495038891300
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8205449095474921955}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e28b1febd908e6c4fbe9ab116c94618d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Raccoon
+  currentState: 0
+  animalData: {fileID: 11400000, guid: 0c4734ed9d6d71e4cb9b839fff412f22, type: 2}
+  player: {fileID: 0}
+  animator: {fileID: 0}
+  turnSharpness: 8
+  deathPush: 2
+  hidingSpot: {fileID: 0}
+  roamCenter: {fileID: 0}
 --- !u!1001 &3768184694888320886
 PrefabInstance:
   m_ObjectHideFlags: 0

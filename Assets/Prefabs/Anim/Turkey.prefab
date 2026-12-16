@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5906317332902978565}
+  - component: {fileID: 2983921215171300602}
   m_Layer: 0
   m_Name: Turkey
   m_TagString: Untagged
@@ -32,6 +33,26 @@ Transform:
   - {fileID: 6768119924879172015}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2983921215171300602
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2067077477321566063}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4a06de73380fc74494d721b4c0afee9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Turkey
+  currentState: 0
+  animalData: {fileID: 0}
+  player: {fileID: 0}
+  animator: {fileID: 0}
+  turnSharpness: 8
+  deathPush: 2
+  hopHeight: 0.5
+  hopCount: 2
 --- !u!1001 &6514325242005407300
 PrefabInstance:
   m_ObjectHideFlags: 0
