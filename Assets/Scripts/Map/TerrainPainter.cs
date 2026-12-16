@@ -18,6 +18,13 @@ public class TerrainPainter : MonoBehaviour
     [Header("Grass")]
     [SerializeField] private int grassDensity = 8;
 
+    [Header("Roads")]
+    [SerializeField] private RoadGenerator roadGenerator;
+    [SerializeField] private int roadLayerIndex; // index de la texture de route (Terrain Layer)
+
+    [Header("Border")]
+    [SerializeField] private MapBorder mapBorder;
+
     [Header("Transition")]
     [SerializeField] private float transitionDistance = 5f; // plus c'est grand, plus le dégradé entre deux biomes est large
 
@@ -112,12 +119,19 @@ public class TerrainPainter : MonoBehaviour
                 if (HasObject(point))
                     continue;
 
+                // Pas d'herbe au-delà de la bordure de la map
+                if (mapBorder != null && !mapBorder.IsInside(point))
+                    continue;
+
                 // Part de chaque biome autour de la cellule : chaque herbe pousse selon sa part (dégradé aux frontières)
                 float[] weights = GetBiomeWeights(point);
 
+                // Pas d'herbe sur la route, un peu d'herbe sur ses bords
+                float road = roadGenerator != null ? roadGenerator.GetRoadWeight(point) : 0f;
+
                 for (int i = 0; i < biomeZones.Length; i++)
                 {
-                    grassMaps[i][z, x] = Mathf.RoundToInt(weights[i] * grassDensity);
+                    grassMaps[i][z, x] = Mathf.RoundToInt(weights[i] * grassDensity * (1f - road));
                 }
             }
         }
@@ -176,6 +190,43 @@ public class TerrainPainter : MonoBehaviour
         terrainData.SetAlphamaps(0, 0, groundMap);
     }
 
+    // Peint la texture de route par-dessus le sol des biomes
+    private void PaintRoads()
+    {
+        if (roadGenerator == null)
+            return;
+
+        int resolution = terrainData.alphamapResolution;
+        int layers = terrainData.alphamapLayers;
+
+        if (roadLayerIndex >= layers)
+        {
+            Debug.LogWarning("TerrainPainter : roadLayerIndex " + roadLayerIndex + " n'existe pas dans les Terrain Layers.");
+            return;
+        }
+
+        float[,,] groundMap = terrainData.GetAlphamaps(0, 0, resolution, resolution);
+
+        for (int z = 0; z < resolution; z++)
+        {
+            for (int x = 0; x < resolution; x++)
+            {
+                float road = roadGenerator.GetRoadWeight(CellToWorldPoint(x, z, resolution));
+
+                if (road <= 0f)
+                    continue;
+
+                // On retire la part de la route aux autres textures pour que le total reste à 100%
+                for (int l = 0; l < layers; l++)
+                    groundMap[z, x, l] *= 1f - road;
+
+                groundMap[z, x, roadLayerIndex] += road;
+            }
+        }
+
+        terrainData.SetAlphamaps(0, 0, groundMap);
+    }
+
     private void ClearGrass()
     {
         for (int i = 0; i < terrainData.detailPrototypes.Length; i++)
@@ -186,16 +237,20 @@ public class TerrainPainter : MonoBehaviour
         }
     }
 
+
+
     private void Start()
     {
         terrainData = terrainGenerator.terrain.terrainData;
         terrainResolution = terrainGenerator.terrain.terrainData.detailResolution;
         PaintGround();
+        PaintRoads();
         PaintGrass();
     }
 
     private void OnApplicationQuit()
     {
         ClearGrass();
+        
     }
 }

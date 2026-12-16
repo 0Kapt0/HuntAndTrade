@@ -17,12 +17,16 @@ public struct Element
 
     public float radius;
 
+   
+
     [HideInInspector] public GameObject[] elementGenerated;
 }
 
 [CreateAssetMenu(fileName = "NewBiomeConfig", menuName = "Procedural Generation/Biome Config")]
 public class BiomeConfig : ScriptableObject 
 {
+    public BiomeType biomeType;
+    public GameObject spawnAnchor; // le point de spawn du biome (pour l'instant on a un seul point de spawn par biome)
     public Element[] elements; // la config de l'�l�ment qu'on veut faire pop
 
 

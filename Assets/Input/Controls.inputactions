@@ -77,6 +77,16 @@
                     "priority": 0
                 },
                 {
+                    "name": "Crouch",
+                    "type": "Button",
+                    "id": "ccc10d74-e052-40c1-8563-a7b077455546",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "Hold",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
                     "name": "Drop",
                     "type": "Button",
                     "id": "cf28c427-7fe3-4031-9150-7740601995eb",
@@ -454,6 +464,17 @@
                     "processors": "",
                     "groups": "Gamepad",
                     "action": "Interact",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "9b4f9f97-959c-4bd4-883f-f5ec1207d662",
+                    "path": "<Keyboard>/c",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard&Mouse",
+                    "action": "Crouch",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
