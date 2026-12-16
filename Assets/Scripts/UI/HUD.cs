@@ -28,9 +28,11 @@ public class HUD : MonoBehaviour
     [SerializeField] private GameObject ammoIcon;
     [SerializeField] private GameObject nameIcon;
 
-    [Header("status")]
-    [SerializeField] private GameObject playerStunnedIcon;
-    [SerializeField] private GameObject horseStunnedIcon;
+    [Header("stun")]
+    [SerializeField] private CanvasGroup stunPanel;
+    [SerializeField] private float fadeSpeed = 4f;
+    [SerializeField] private float pluseSpeed = 4f;
+    [SerializeField] private float pulseStrength = 0.1f;
 
     [Header("crosshair")]
     [SerializeField] private Image crosshairPlayer;
@@ -125,6 +127,18 @@ public class HUD : MonoBehaviour
         UpdateCrosshair();
     }
 
+    private string FormatQuestTime(QuestSO questSO)
+    {
+        if (questSO == null || !questSO.HasTimeLimit)
+            return "";
+
+        bool current = questManager.CurrentQuest != null && questManager.CurrentQuest.Definition == questSO;
+        float seconds = current ? questManager.CurrentQuest.TimeRemaining : questSO.TimeLimit;
+        int total = Mathf.CeilToInt(seconds);
+
+        return (total / 60) + ":" + (total % 60).ToString("00");
+    }
+
     private string FormatQuestTitle(QuestSO questSO)
     {
         if (questSO == null)
@@ -143,7 +157,7 @@ public class HUD : MonoBehaviour
         float seconds = current ? questManager.CurrentQuest.TimeRemaining : questSO.TimeLimit;
         int total = Mathf.CeilToInt(seconds);
 
-        return questSO.Title + "    " + (total / 60) + ":" + (total % 60).ToString("00");
+        return questSO.Title + "    " + FormatQuestTime(questSO);
     }
 
     private string FormatQuestProgress(QuestSO questSO)
@@ -179,7 +193,8 @@ public class HUD : MonoBehaviour
         {
             if (current != null)
             {
-                infoText.text = current.Title + "   " + "      Day " + currentDay;
+                string time = FormatQuestTime(current);
+                infoText.text = current.Title + "   " + (time != "" ? time + "  " : "") + "      Day " + currentDay;
             }
             else
             {
@@ -286,17 +301,22 @@ public class HUD : MonoBehaviour
         RefreshAll();
     }
 
-    private void UpdateStatusIcon()
+    private void UpdateStun()
     {
-        if (playerStunnedIcon != null && playerController != null)
+        if (stunPanel == null)
+            return;
+
+        bool stunned = (playerController != null && playerController.IsStunned) || (horseController != null && horseController.IsStunned) ;
+
+        float target = 0f;
+
+        if (stunned)
         {
-            playerStunnedIcon.SetActive(playerController.IsStunned);
+            float wave = Mathf.Sin(Time.unscaledTime * pluseSpeed);
+            target = 1f - Mathf.Abs(wave) * pulseStrength;
         }
 
-        if (horseStunnedIcon != null && horseController != null)
-        {
-            horseStunnedIcon.SetActive(horseController.IsStunned);
-        }
+        stunPanel.alpha = Mathf.MoveTowards(stunPanel.alpha, target, fadeSpeed * Time.unscaledDeltaTime);
     }
 
     private void RefreshAll()
@@ -319,8 +339,6 @@ public class HUD : MonoBehaviour
         {
             SetQuests("", "", "", "");
         }
-
-        UpdateStatusIcon();
     }
 
     public void SetDay(int day, int totalDays)
@@ -368,10 +386,22 @@ public class HUD : MonoBehaviour
     // Update is called once per frame
     private void Update()
     {
-        UpdateStatusIcon();
         ToggleQuestPanel();
+        UpdateStun();
 
         if (questManager != null)
+        {
             RefreshQuestUI();
+
+            var quest = questManager.CurrentQuest;
+            bool warning = quest != null && quest.Definition.HasTimeLimit && quest.TimeRemaining <= 60f;
+            Color color = (warning && Mathf.Repeat(Time.time, 0.5f) < 0.25f) ? Color.red : Color.white;
+
+            if (questTitle1 != null)
+                questTitle1.color = color;
+
+            if (infoText != null)
+                infoText.color = color;
+        }
     }
 }
