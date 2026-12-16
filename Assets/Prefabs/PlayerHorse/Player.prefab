@@ -113,6 +113,7 @@ GameObject:
   - component: {fileID: 2526637100671636788}
   - component: {fileID: 996487590878254739}
   - component: {fileID: 8014357333078646443}
+  - component: {fileID: 1931296114332650926}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -332,7 +333,7 @@ MonoBehaviour:
   mountedHeadbobMinSpeedRatio: 0.05
   recoilAmount: 39
   recoilSpeed: 6
-  returnSpeed: 50
+  returnSpeed: 70
   animator: {fileID: 7933276417574926478}
 --- !u!114 &7149725277047913885
 MonoBehaviour:
@@ -440,7 +441,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerFootsteps
   playerController: {fileID: 298310803057939892}
-  footstepSound: {fileID: 11400000, guid: 34c4436e2380e1f458f6e8683500a30a, type: 2}
   stepDistance: 1.5
   minimumSpeed: 0.1
 --- !u!114 &2526637100671636788
@@ -486,7 +486,23 @@ MonoBehaviour:
   interactMask:
     serializedVersion: 2
     m_Bits: 4294967295
-  promptText: {fileID: 0}
+  mountController: {fileID: 0}
+--- !u!114 &1931296114332650926
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2938861613952409219}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d23038e1654150488a6a0f9043ae400, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerDialogueLock
+  behavioursToDisable: []
+  body: {fileID: 0}
+  cameraTransform: {fileID: 0}
+  lookSpeed: 6
 --- !u!1 &3398046511797883593
 GameObject:
   m_ObjectHideFlags: 0
