@@ -22,14 +22,6 @@ public class SoundsManagerScript : MonoBehaviour
         instance = this;
     }
 
-    public AudioSource InitAudioSource(AudioMixerGroup group)
-    {
-        AudioSource source = gameObject.AddComponent<AudioSource>();
-        source.outputAudioMixerGroup = group;
-
-        return source;
-    }
-
     public void PlayMusic(AudioSource source, AudioClip clip, bool isLooping = true)
     {
         source.clip = clip;

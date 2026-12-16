@@ -51,7 +51,8 @@ public class PlayerShooting : MonoBehaviour
 
     private void Start()
     {
-        source = SoundsManagerScript.instance.InitAudioSource(SoundsManagerScript.instance.SFXGroup);
+        source = gameObject.AddComponent<AudioSource>();
+        source.outputAudioMixerGroup = SoundsManagerScript.instance.SFXGroup;
     }
 
     private void OnEnable()
@@ -71,7 +72,7 @@ public class PlayerShooting : MonoBehaviour
 
     private void OnDestroy()
     {
-        controls.Dispose(); // ca fais quoi ?
+        controls.Dispose();
     }
 
     private void Update()
@@ -122,14 +123,7 @@ public class PlayerShooting : MonoBehaviour
 
     private void ChickChick()
     {
-        if (weaponAmmo.IsMagazineEmpty)
-        {
-            return;
-        }
-        else
-        {
-            PlaySound(weaponData.ChickChickSound);
-        }
+        PlaySound(weaponData.ChickChickSound);
     }
 
     private void UpdateDrawTimer()
@@ -216,7 +210,6 @@ public class PlayerShooting : MonoBehaviour
         }
 
         Fire();
-        ChickChick();
     }
 
     private void HandleEmptyMagazine()
@@ -244,6 +237,7 @@ public class PlayerShooting : MonoBehaviour
         nextFireTime = Time.time + weaponData.FireInterval;
         playerController.AddRecoil();
         PlaySound(weaponData.FireSound);
+        StartCoroutine(PlayChickChick());
         StartCoroutine(ShotEffect());
 
         Vector3 rayOrigin = playerCamera.ViewportToWorldPoint(new Vector3(0.5f, 0.5f, 0f));
@@ -279,6 +273,7 @@ public class PlayerShooting : MonoBehaviour
 
     private void PlaySound(SoundData soundData)
     {
+        soundData.SetAllDatas(source);
         SoundsManagerScript.instance.PlaySFX(source, soundData.PickClip());
     }
 
@@ -291,5 +286,11 @@ public class PlayerShooting : MonoBehaviour
     private void ReloadBindings()
     {
         KeyBindingStorage.Load(controls.asset);
+    }
+    private IEnumerator PlayChickChick()
+    {
+        yield return new WaitForSeconds(weaponData.FireInterval);
+
+        ChickChick();
     }
 }

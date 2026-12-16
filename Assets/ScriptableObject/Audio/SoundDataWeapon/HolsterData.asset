@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9518e0c8e97de1142838dfd1d6999864, type: 3}
-  m_Name: DrawData
+  m_Name: HolsterData
   m_EditorClassIdentifier: Assembly-CSharp::SoundData
   clips:
-  - {fileID: 8300000, guid: 6dd4bb277490a304686901b439aa4b90, type: 3}
-  volume: 1
+  - {fileID: 8300000, guid: 5abe460a3bc7d3447bb88cbdb106c1ec, type: 3}
+  volume: 0.2
   volumeVariation: 0.05
   pitch: 1
   pitchVariation: 0.05

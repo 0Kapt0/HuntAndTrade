@@ -10,15 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9518e0c8e97de1142838dfd1d6999864, type: 3}
-  m_Name: FireData
+  m_Name: ChichickData
   m_EditorClassIdentifier: Assembly-CSharp::SoundData
   clips:
-  - {fileID: 8300000, guid: 32d760056b6d10d45b36f98496505e5b, type: 3}
-  - {fileID: 8300000, guid: b8d897a0f12866443a1af0bed05053d1, type: 3}
-  volume: 0.3
-  volumeVariation: 0.05
+  - {fileID: 8300000, guid: cb0dda0340674eb4a97ec57737b725cc, type: 3}
+  volume: 0.7
+  volumeVariation: 0.2
   pitch: 1
-  pitchVariation: 0.05
+  pitchVariation: 0.1
   spatialBlend: 0
   minimumDistance: 1
   maximumDistance: 30

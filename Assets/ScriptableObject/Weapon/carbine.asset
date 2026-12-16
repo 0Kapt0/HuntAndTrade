@@ -26,8 +26,9 @@ MonoBehaviour:
   aimFieldOfView: 30
   aimTransitionSpeed: 60
   fireSound: {fileID: 11400000, guid: 551d0f2ae5fce994db550340e5ea4a9a, type: 2}
-  dryFireSound: {fileID: 11400000, guid: 551d0f2ae5fce994db550340e5ea4a9a, type: 2}
-  drawSound: {fileID: 11400000, guid: 551d0f2ae5fce994db550340e5ea4a9a, type: 2}
-  holsterSound: {fileID: 11400000, guid: 551d0f2ae5fce994db550340e5ea4a9a, type: 2}
-  reloadSound: {fileID: 11400000, guid: 551d0f2ae5fce994db550340e5ea4a9a, type: 2}
+  dryFireSound: {fileID: 11400000, guid: 22ca57c33fa88f94c96d04ac456af6c4, type: 2}
+  drawSound: {fileID: 11400000, guid: dd8197704228f6e42a40e46d8af389a7, type: 2}
+  holsterSound: {fileID: 11400000, guid: a88666d9290ced34b847dbce05687833, type: 2}
+  chickChickSound: {fileID: 11400000, guid: 1090925296e4c744984da482e4532961, type: 2}
+  reloadSound: {fileID: 11400000, guid: cd2d34122485f5a4a9736f633b10dea8, type: 2}
   shotEffectDuration: 1

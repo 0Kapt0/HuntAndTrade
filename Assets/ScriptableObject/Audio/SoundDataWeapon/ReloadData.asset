@@ -10,14 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9518e0c8e97de1142838dfd1d6999864, type: 3}
-  m_Name: HolsterData
+  m_Name: ReloadData
   m_EditorClassIdentifier: Assembly-CSharp::SoundData
   clips:
-  - {fileID: 8300000, guid: 5abe460a3bc7d3447bb88cbdb106c1ec, type: 3}
-  volume: 1
-  volumeVariation: 0.05
+  - {fileID: 8300000, guid: ef4edbbac1e6e674483a422425ea1ec4, type: 3}
+  volume: 0.8
+  volumeVariation: 0.2
   pitch: 1
-  pitchVariation: 0.05
+  pitchVariation: 0
   spatialBlend: 0
   minimumDistance: 1
   maximumDistance: 30
