@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: FireData
   m_EditorClassIdentifier: Assembly-CSharp::SoundData
   clips:
-  - {fileID: 8300000, guid: beff238441a37c546b9508ba187a48ce, type: 3}
+  - {fileID: 8300000, guid: 32d760056b6d10d45b36f98496505e5b, type: 3}
+  - {fileID: 8300000, guid: b8d897a0f12866443a1af0bed05053d1, type: 3}
   volume: 0.3
   volumeVariation: 0.05
   pitch: 1

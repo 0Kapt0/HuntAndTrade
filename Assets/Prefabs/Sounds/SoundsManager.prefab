@@ -47,9 +47,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoundsManagerScript
   audioMixer: {fileID: 24100000, guid: 5929d17945dcd5443ab6f9a9f1e1483f, type: 2}
-  musicGroup: {fileID: 0}
-  SFXGroup: {fileID: 0}
-  ambienceGroup: {fileID: 0}
+  musicGroup: {fileID: 5951482609403457441, guid: 5929d17945dcd5443ab6f9a9f1e1483f, type: 2}
+  SFXGroup: {fileID: -2600782912511598478, guid: 5929d17945dcd5443ab6f9a9f1e1483f, type: 2}
+  ambienceGroup: {fileID: 7510932363503164189, guid: 5929d17945dcd5443ab6f9a9f1e1483f, type: 2}
 --- !u!1 &3713867087102910975
 GameObject:
   m_ObjectHideFlags: 0

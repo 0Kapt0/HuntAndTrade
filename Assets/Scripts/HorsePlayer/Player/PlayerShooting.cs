@@ -120,6 +120,18 @@ public class PlayerShooting : MonoBehaviour
         SetState(WeaponState.Holstered);
     }
 
+    private void ChickChick()
+    {
+        if (weaponAmmo.IsMagazineEmpty)
+        {
+            return;
+        }
+        else
+        {
+            PlaySound(weaponData.ChickChickSound);
+        }
+    }
+
     private void UpdateDrawTimer()
     {
         if (state != WeaponState.Drawing)
@@ -204,6 +216,7 @@ public class PlayerShooting : MonoBehaviour
         }
 
         Fire();
+        ChickChick();
     }
 
     private void HandleEmptyMagazine()
