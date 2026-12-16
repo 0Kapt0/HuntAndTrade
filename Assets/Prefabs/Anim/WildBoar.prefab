@@ -10,6 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 7414219821876145259}
   - component: {fileID: 7356216346397434412}
+  - component: {fileID: -8958485001260982521}
+  - component: {fileID: 2031592178736929932}
   m_Layer: 0
   m_Name: WildBoar
   m_TagString: Untagged
@@ -51,6 +53,31 @@ MonoBehaviour:
   animator: {fileID: 0}
   turnSharpness: 8
   deathPush: 2
+--- !u!114 &-8958485001260982521
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6901082366211223336}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf27512020bc9ef47b27d139e9866e2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShootableAnimal
+  currentHealth: 3
+--- !u!114 &2031592178736929932
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6901082366211223336}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 617840f45a7ce854fb9b8c579bb197f5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimalInteractable
 --- !u!1001 &8713584712814898080
 PrefabInstance:
   m_ObjectHideFlags: 0

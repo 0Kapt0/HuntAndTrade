@@ -1,23 +1,20 @@
 using UnityEngine;
 
-public class CoyoteBehavior : AnimalBase
+public class Coyote : AnimalBase
 {
-    // TEMPORARY: tick this box in the Inspector to test.
-    public bool rifleDrawn;
-
     protected override bool CheckTrigger()
     {
         float distance = DistanceToPlayer();
 
-        // Close trigger: reacts whatever the rifle is doing
-        if (distance <= animalData.closeTriggerDistance)
+        // Proximity trigger: reacts whatever the rifle is doing
+        if (distance <= AdjustForStance(animalData.closeTriggerDistance))
         {
             reactionDelay = animalData.closeReactionTime;
             return true;
         }
 
-        // Far trigger: only if the rifle is drawn
-        if (DistanceToPlayer() <= GetTriggerDistance())
+        // Rifle trigger: only if the rifle is drawn or rising
+        if (RifleUp && distance <= GetTriggerDistance())
         {
             reactionDelay = animalData.reactionTime;
             return true;
@@ -28,8 +25,8 @@ public class CoyoteBehavior : AnimalBase
 
     protected override void WhileAlert()
     {
-        // If the player gets within 7 m during the countdown, use the earlier deadline
-        if (DistanceToPlayer() <= animalData.closeTriggerDistance)
+        // proximity crossed during the countdown: the earlier deadline wins
+        if (DistanceToPlayer() <= AdjustForStance(animalData.closeTriggerDistance))
         {
             reactionDelay = Mathf.Min(reactionDelay, alertTimer + animalData.closeReactionTime);
         }

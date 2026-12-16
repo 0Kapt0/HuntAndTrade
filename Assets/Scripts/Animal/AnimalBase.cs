@@ -13,7 +13,7 @@ public class AnimalBase : MonoBehaviour
 {
     public AnimalState currentState = AnimalState.Idle;
     public AnimalData animalData;
-    public Transform player;
+    public Transform player;    // set by the script itself (the detection point)
 
     [SerializeField] private Animator animator;
     [SerializeField] private float turnSharpness = 8f;   // higher = snappier, lower = heavier
@@ -34,7 +34,10 @@ public class AnimalBase : MonoBehaviour
     private Vector3 originalScale;
     private Renderer[] renderers;
     private Rigidbody[] ragdollBodies;
+
     private float nextPlayerSearchTime;
+    private GameObject playerObject;
+    private IPlayerInfo playerInfo;      // optional: given by the player side
 
     // true only if the prefab really has an animation to play
     private bool HasAnimation
@@ -44,20 +47,67 @@ public class AnimalBase : MonoBehaviour
 
     public bool CanBeCollected => currentState == AnimalState.Down;
 
-    // Returns true once the player exists. Searches at most twice per second.
+    // ---------- Player link ----------
+
     protected bool EnsurePlayer()
     {
-        if (player != null) return true;
-        if (Time.time < nextPlayerSearchTime) return false;
-        nextPlayerSearchTime = Time.time + 0.5f;
-
-        GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
-        if (playerObject != null)
+        // 1. link to the player (searches at most twice per second)
+        if (playerObject == null)
         {
-            player = playerObject.transform;
+            if (player != null)
+            {
+                playerObject = player.gameObject;       // assigned by hand (tests)
+            }
+            else
+            {
+                if (Time.time < nextPlayerSearchTime) return false;
+                nextPlayerSearchTime = Time.time + 0.5f;
+
+                playerObject = GameObject.FindGameObjectWithTag("Player");
+                if (playerObject == null) return false;
+            }
+
+            playerInfo = playerObject.GetComponentInChildren<IPlayerInfo>();
         }
-        return player != null;
+
+        // 2. detection point: the horse when mounted, the player on foot
+        Transform point = playerInfo != null ? playerInfo.DetectionPoint : null;
+        player = point != null ? point : playerObject.transform;
+        return true;
     }
+
+    protected PlayerStance CurrentStance
+    {
+        get { return playerInfo != null ? playerInfo.Stance : PlayerStance.Mounted; }
+    }
+
+    protected bool RifleUp
+    {
+        get { return playerInfo != null && playerInfo.RifleUp; }
+    }
+
+    protected virtual float GetTriggerDistance()
+    {
+        switch (CurrentStance)
+        {
+            case PlayerStance.Standing: return animalData.StandingTriggerDistance;
+            case PlayerStance.Crouched: return animalData.CrouchedTriggerDistance;
+            default: return animalData.MountedTriggerDistance;
+        }
+    }
+
+    // The GDD rule: on foot = mounted - 3 m, crouched = another -2 m, never under 2 m.
+    protected float AdjustForStance(float mountedDistance)
+    {
+        switch (CurrentStance)
+        {
+            case PlayerStance.Standing: return mountedDistance - 3f;
+            case PlayerStance.Crouched: return Mathf.Max(mountedDistance - 5f, 2f);
+            default: return mountedDistance;
+        }
+    }
+
+    // ---------- Life cycle ----------
 
     protected virtual void Start()
     {
@@ -66,7 +116,6 @@ public class AnimalBase : MonoBehaviour
             animator = GetComponentInChildren<Animator>();
         }
 
-        // FIX: these two were never filled, which broke AttachTo, Detach and SetVisible
         originalScale = transform.localScale;
         renderers = GetComponentsInChildren<Renderer>();
 
@@ -89,7 +138,7 @@ public class AnimalBase : MonoBehaviour
     void Update()
     {
         if (currentState == AnimalState.Down) return;
-        if (!EnsurePlayer()) return;    // FIX: wait until the generated player exists
+        if (!EnsurePlayer()) return;    // wait until the generated player exists
 
         // IDLE: roam around, and wait for a trigger
         if (currentState == AnimalState.Idle)
@@ -139,6 +188,8 @@ public class AnimalBase : MonoBehaviour
         UpdateMovementEffects();
     }
 
+    // ---------- Roaming ----------
+
     // Default: roam around the spawn point. Children can replace it.
     protected virtual Vector3 GetRoamCenter()
     {
@@ -177,6 +228,8 @@ public class AnimalBase : MonoBehaviour
         }
     }
 
+    // ---------- Movement effects ----------
+
     protected void FaceDirection(Vector3 direction)
     {
         direction.y = 0f;
@@ -201,13 +254,15 @@ public class AnimalBase : MonoBehaviour
             FaceDirection(moved);
         }
 
-        if (HasAnimation)   // FIX: no warning when there is no controller
+        if (HasAnimation)
         {
             animator.SetFloat("Speed", speed);
         }
 
         lastPosition = transform.position;
     }
+
+    // ---------- Helpers ----------
 
     protected float DistanceToPlayer()
     {
@@ -220,7 +275,6 @@ public class AnimalBase : MonoBehaviour
         return marker != null ? marker.transform : null;
     }
 
-    // FIX: this method was missing (Raccoon and Badger need it)
     // Finds the closest object with a tag, within maxDistance. Returns null if none.
     protected Transform FindNearestWithTag(string tagName, float maxDistance)
     {
@@ -250,16 +304,11 @@ public class AnimalBase : MonoBehaviour
         return nearest;
     }
 
-    protected virtual float GetTriggerDistance()
-    {
-        // TODO: choose according to the player's posture (standing, mounted, crouched).
-        // For now the player is the horse, so we use the mounted distance.
-        return animalData.MountedTriggerDistance;
-    }
+    // ---------- Behaviour hooks (children can replace them) ----------
 
     protected virtual bool CheckTrigger()
     {
-        if (DistanceToPlayer() <= GetTriggerDistance())     // FIX: was StandingTriggerDistance
+        if (DistanceToPlayer() <= GetTriggerDistance())
         {
             reactionDelay = animalData.reactionTime;
             return true;
@@ -283,6 +332,8 @@ public class AnimalBase : MonoBehaviour
         away.y = 0f;
         return away.normalized;
     }
+
+    // ---------- Carrying (added by the team) ----------
 
     public void AttachTo(Transform parent)
     {
@@ -308,7 +359,6 @@ public class AnimalBase : MonoBehaviour
         foreach (Renderer r in renderers) r.enabled = visible;
     }
 
-    // FIX: now also covers the ragdoll bones and the Rigidbody added at death
     public void SetPhysicsEnabled(bool enabled)
     {
         foreach (Collider c in GetComponentsInChildren<Collider>())
@@ -318,13 +368,15 @@ public class AnimalBase : MonoBehaviour
             rb.isKinematic = !enabled;
     }
 
+    // ---------- Hit and death ----------
+
     public void Hit()
     {
         if (currentState == AnimalState.Down) return;
 
         currentState = AnimalState.Down;
 
-        // FIX: animation if the prefab has one, ragdoll otherwise
+        // animation if the prefab has one, ragdoll otherwise
         if (HasAnimation)
         {
             animator.SetBool("IsDead", true);
@@ -337,7 +389,6 @@ public class AnimalBase : MonoBehaviour
         Debug.Log(animalData.animalName + " is down!");
     }
 
-    // FIX: this method had disappeared
     protected virtual void Ragdoll()
     {
         // an Animator would keep controlling the bones and fight the physics

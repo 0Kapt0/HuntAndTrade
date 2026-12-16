@@ -10,6 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 5906317332902978565}
   - component: {fileID: 2983921215171300602}
+  - component: {fileID: 7185332382315213170}
+  - component: {fileID: -4471928341437775774}
   m_Layer: 0
   m_Name: Turkey
   m_TagString: Untagged
@@ -53,6 +55,31 @@ MonoBehaviour:
   deathPush: 2
   hopHeight: 0.5
   hopCount: 2
+--- !u!114 &7185332382315213170
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2067077477321566063}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf27512020bc9ef47b27d139e9866e2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShootableAnimal
+  currentHealth: 3
+--- !u!114 &-4471928341437775774
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2067077477321566063}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 617840f45a7ce854fb9b8c579bb197f5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimalInteractable
 --- !u!1001 &6514325242005407300
 PrefabInstance:
   m_ObjectHideFlags: 0

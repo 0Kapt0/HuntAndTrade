@@ -10,6 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 284592079902413994}
   - component: {fileID: -8819172326542599355}
+  - component: {fileID: -5841882239484094151}
+  - component: {fileID: 6539106636962986283}
   m_Layer: 0
   m_Name: Badger
   m_TagString: Untagged
@@ -54,6 +56,31 @@ MonoBehaviour:
   searchRadius: 25
   rockStopDistance: 1.5
   bluffDistance: 1
+--- !u!114 &-5841882239484094151
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1584753796751130984}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf27512020bc9ef47b27d139e9866e2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShootableAnimal
+  currentHealth: 3
+--- !u!114 &6539106636962986283
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1584753796751130984}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 617840f45a7ce854fb9b8c579bb197f5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimalInteractable
 --- !u!1001 &4597374863036648418
 PrefabInstance:
   m_ObjectHideFlags: 0

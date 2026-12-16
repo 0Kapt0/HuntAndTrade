@@ -10,6 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 8395687464326372666}
   - component: {fileID: -7340769117641352475}
+  - component: {fileID: -7482781282894860606}
+  - component: {fileID: -130113568712196758}
   m_Layer: 0
   m_Name: Fox
   m_TagString: Untagged
@@ -49,8 +51,35 @@ MonoBehaviour:
   animalData: {fileID: 11400000, guid: df2bffa5d6023f141b5e342e71ac9d29, type: 2}
   player: {fileID: 0}
   animator: {fileID: 3627689281705052271}
+  turnSharpness: 8
+  deathPush: 2
   dartRight: 1
   turnAngle: 90
+--- !u!114 &-7482781282894860606
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4904971307289563652}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf27512020bc9ef47b27d139e9866e2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShootableAnimal
+  currentHealth: 3
+--- !u!114 &-130113568712196758
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4904971307289563652}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 617840f45a7ce854fb9b8c579bb197f5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimalInteractable
 --- !u!1001 &8542302399270462522
 PrefabInstance:
   m_ObjectHideFlags: 0
