@@ -15,7 +15,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &2891159856834679989
 Transform:
   m_ObjectHideFlags: 0
@@ -791,7 +791,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 3.0000432, y: 0.25047475, z: 54}
   m_Center: {x: -0.000021576881, y: -0.12502158, z: 27}
@@ -1020,6 +1020,8 @@ MonoBehaviour:
     grassLayerIndex: 2
     groundLayerIndex: 2
   grassDensity: 600
+  roadGenerator: {fileID: 5034571574342822149}
+  roadLayerIndex: 0
   transitionDistance: 5
   terrainGenerator: {fileID: 2581479683754273392}
 --- !u!1 &6535602808128406775
@@ -1773,7 +1775,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 3.0000432, y: 0.25047475, z: 48}
   m_Center: {x: -0.000021576881, y: -0.12502158, z: 18}
@@ -2858,7 +2860,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 3.0000432, y: 0.25047475, z: 66}
   m_Center: {x: -0.000021576881, y: -0.12502158, z: 33}
@@ -2894,6 +2896,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7070064583870859265}
   - component: {fileID: 1526070250104340092}
+  - component: {fileID: 5034571574342822149}
   m_Layer: 0
   m_Name: BiomeGenerator
   m_TagString: Untagged
@@ -2929,6 +2932,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BiomeGenerator
   terrainGeneratorScript: {fileID: 2581479683754273392}
+  roadGenerator: {fileID: 0}
   seed: 1234
   randomSeed: 1
   biomesList:
@@ -2942,6 +2946,29 @@ MonoBehaviour:
   offsetY: 12.1
   randOffset: 1
   maxAttempts: 20
+--- !u!114 &5034571574342822149
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8639866684767965687}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4aaf97da0a85c2b4e95311131cc1ff2c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoadGenerator
+  terrainGenerator: {fileID: 2581479683754273392}
+  outpost: {fileID: 100879897531107131}
+  seed: 1234
+  randomSeed: 0
+  roadCount: 4
+  roadWidth: 6
+  edgeFade: 2
+  roadLength: 300
+  stepLength: 5
+  maxTurnAngle: 15
+  maxDeviation: 45
 --- !u!1001 &2213897001304533269
 PrefabInstance:
   m_ObjectHideFlags: 0

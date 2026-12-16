@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d64532ee1440d524a978179e15c18fad, type: 3}
   m_Name: Biome_Meadow
   m_EditorClassIdentifier: Assembly-CSharp::BiomeConfig
+  biomeType: 0
+  spawnAnchor: {fileID: 6906830690193866741, guid: 3595ba075729fec458abd9577f51845e, type: 3}
   elements:
   - prefab: {fileID: 6906830690193866741, guid: 3595ba075729fec458abd9577f51845e, type: 3}
     percentSpawn: 0.4
@@ -1910,7 +1912,7 @@ MonoBehaviour:
     - {fileID: 0}
     - {fileID: 0}
   - prefab: {fileID: 739240639354438539, guid: ab41e12e3193e5241a054da74ad6cee7, type: 3}
-    percentSpawn: 0.4
+    percentSpawn: 0.2
     radius: 2.5
     elementGenerated:
     - {fileID: 0}
@@ -2713,9 +2715,52 @@ MonoBehaviour:
     - {fileID: 0}
     - {fileID: 0}
   - prefab: {fileID: 6349486475167353718, guid: 15ddc642aad5d7e4489243dd22c050a2, type: 3}
-    percentSpawn: 0.05
+    percentSpawn: 0.1
     radius: 7
     elementGenerated:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
     - {fileID: 0}
     - {fileID: 0}
     - {fileID: 0}
