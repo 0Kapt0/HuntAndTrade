@@ -503,6 +503,10 @@ PrefabInstance:
       value: ButcherGuy
       objectReference: {fileID: 0}
     - target: {fileID: 6219381278916130722, guid: 92f0eb4da0dd5e84e8dc0d6081e669f5, type: 3}
+      propertyPath: playerShoot
+      value: 
+      objectReference: {fileID: 31614647}
+    - target: {fileID: 6219381278916130722, guid: 92f0eb4da0dd5e84e8dc0d6081e669f5, type: 3}
       propertyPath: questManager
       value: 
       objectReference: {fileID: 44449143}
@@ -725,6 +729,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 617840f45a7ce854fb9b8c579bb197f5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnimalInteractable
+  animalName: 0
 --- !u!114 &539560940
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -855,6 +860,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 617840f45a7ce854fb9b8c579bb197f5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnimalInteractable
+  animalName: 0
 --- !u!114 &552018289
 MonoBehaviour:
   m_ObjectHideFlags: 0

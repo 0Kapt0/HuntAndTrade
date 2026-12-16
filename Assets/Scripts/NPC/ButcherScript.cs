@@ -9,12 +9,24 @@ public class ButcherScript : MonoBehaviour, IInteractable
 
     [SerializeField] private Animator animator;
     [SerializeField] private QuestManager questManager;
+    [SerializeField] private PlayerShooting playerShoot;
 
     [Tooltip("Said when a quest is running, or when there is no quest left to give.")]
     [SerializeField, TextArea] private string loopDialogue;
 
     [Tooltip("Empty object placed at the butcher's head. The player looks at it during dialogues.")]
     [SerializeField] private Transform headTarget;
+
+
+    [Header("Ammo")]
+    [Tooltip("Said when player needs ammo.")]
+    [SerializeField, TextArea] private string playerAmmoDialogue;
+    [SerializeField, TextArea] private string ammoDialogue;
+
+    [Header("End of game")]
+    [SerializeField] private List<Dialogue> endGameDialogues;
+
+    private bool playerNeedsAmmo = false;
 
     private bool isTalking;
     private PlayerDialogueLock playerLock;
@@ -26,8 +38,14 @@ public class ButcherScript : MonoBehaviour, IInteractable
     /// </summary>
     public static event Action<IReadOnlyList<Dialogue>, Action> butcherTalking;
 
+    private void OnEnable()
+    {
+        playerShoot.WeaponAmmo.AmmoChanged += HandleAmmoChanged;
+    }
+
     private void OnDisable()
     {
+        playerShoot.WeaponAmmo.AmmoChanged -= HandleAmmoChanged;
         DialogueUI.lineStarted -= HandleLineStarted;
     }
 
@@ -46,6 +64,12 @@ public class ButcherScript : MonoBehaviour, IInteractable
         Interact();
     }
 
+    private void HandleAmmoChanged(int magazine, int reserve)
+    {
+        // The player needs ammo if they have none left in their magazine and reserve
+        playerNeedsAmmo = reserve <= 0;
+    }
+
     /// <summary>
     /// Decides what the butcher says: loop dialogue while a quest is running,
     /// otherwise hands in the finished quest and plays the next quest offer.
@@ -55,7 +79,15 @@ public class ButcherScript : MonoBehaviour, IInteractable
         // Safety net in case Interact is called without going through CanInteract
         if (isTalking) return;
 
-        if (questManager.HasActiveQuest)
+        if (playerNeedsAmmo)
+        {
+            // The player needs ammo: provide it
+            SayAmmo();
+            playerShoot.WeaponAmmo.AddReserveAmmo(10);
+            playerNeedsAmmo = false;
+            return;
+        }
+        else if (questManager.HasActiveQuest)
         {
             // Hunting is done: hand the quest in, then continue with the next offer
             // (whose first lines are the hand-in of the previous quest)
@@ -71,12 +103,31 @@ public class ButcherScript : MonoBehaviour, IInteractable
         if (next == null)
         {
             // No quest left to give
-            SayLoop();
+            SayEndDialogue();
             return;
         }
 
         // The quest starts only once the player has read the whole offer
         Talk(next.OfferDialogues, () => questManager.TryStartQuest(next));
+    }
+
+    private void SayAmmo()
+    {
+        Talk(new[] { new Dialogue { dialogue = playerAmmoDialogue, playerDialogue = true },
+                     new Dialogue { dialogue = ammoDialogue, playerDialogue = false } }, null);
+    }
+
+    private void SayEndDialogue()
+    {
+        //if ()
+        //Talk(new[] { new Dialogue { dialogue = endGameDialogues[0].dialogue, playerDialogue = true },
+        //             new Dialogue { dialogue = endGameDialogues[1].dialogue, playerDialogue = false } }, null);
+        //else if ()
+        //Talk(new[] { new Dialogue { dialogue = endGameDialogues[2].dialogue, playerDialogue = true },
+        //             new Dialogue { dialogue = endGameDialogues[3].dialogue, playerDialogue = false } }, null);
+        //else
+        //Talk(new[] { new Dialogue { dialogue = endGameDialogues[4].dialogue, playerDialogue = true },
+        //             new Dialogue { dialogue = endGameDialogues[5].dialogue, playerDialogue = false } }, null);
     }
 
     private void SayLoop()

@@ -280,4 +280,6 @@ public class PlayerShooting : MonoBehaviour
     {
         KeyBindingStorage.Load(controls.asset);
     }
+
+    public WeaponAmmo WeaponAmmo => weaponAmmo;
 }
