@@ -69,4 +69,28 @@ public class SoundsManagerScript : MonoBehaviour
     {
         audioMixer.SetFloat("Ambience_Volume", Mathf.Log10(Mathf.Max(level, 0.0001f)) * 20);
     }
+
+    public float GetMasterVolume()
+    {
+        audioMixer.GetFloat("MasterVolume", out float volume);
+        return Mathf.Pow(10, volume / 20f) * 100f;
+    }
+
+    public float GetSFXVolume()
+    {
+        audioMixer.GetFloat("SFX_Volume", out float volume);
+        return Mathf.Pow(10, volume / 20f) * 100f;
+    }
+
+    public float GetMusicsVolume()
+    {
+        audioMixer.GetFloat("Musics_Volume", out float volume);
+        return Mathf.Pow(10, volume / 20f) * 100f;
+    }
+
+    public float GetAmbienceVolume()
+    {
+        audioMixer.GetFloat("Ambience_Volume", out float volume);
+        return Mathf.Pow(10, volume / 20f) * 100f;
+    }
 }
