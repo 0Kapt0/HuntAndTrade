@@ -1063,6 +1063,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 15049cf338cd9e54cbb44322bb14eeac, type: 3}
+--- !u!1 &1340250520 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 983616182309215554, guid: 15049cf338cd9e54cbb44322bb14eeac, type: 3}
+  m_PrefabInstance: {fileID: 1323331059}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1419133532 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8627528160679030843, guid: 7afd3f860f2adc04f8a930a4ddc67e48, type: 3}
@@ -1089,7 +1094,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7499670543088561531, guid: 15049cf338cd9e54cbb44322bb14eeac, type: 3}
   m_PrefabInstance: {fileID: 1323331059}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1340250520}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
@@ -1434,7 +1439,20 @@ PrefabInstance:
       propertyPath: m_Volume
       value: 0.687
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    - target: {fileID: 8489507433888664953, guid: ee769706712df53499ae0c5c601bfa8e, type: 3}
+      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8489507433888664953, guid: ee769706712df53499ae0c5c601bfa8e, type: 3}
+      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1340250520}
+    - target: {fileID: 8489507433888664953, guid: ee769706712df53499ae0c5c601bfa8e, type: 3}
+      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 8489507433888664953, guid: ee769706712df53499ae0c5c601bfa8e, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 723491374803269109, guid: ee769706712df53499ae0c5c601bfa8e, type: 3}

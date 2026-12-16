@@ -72,7 +72,6 @@ GameObject:
   m_Component:
   - component: {fileID: 8447911130125895536}
   - component: {fileID: 1169317683736818930}
-  - component: {fileID: 7387751075449058744}
   - component: {fileID: 4395151421303478480}
   m_Layer: 0
   m_Name: HorsePouchBox
@@ -119,19 +118,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &7387751075449058744
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3176152822940721633}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f6781ce8a18e5004986a70daae99fc2b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Interactable
-  actionText: '[E] To put in pouch '
 --- !u!114 &4395151421303478480
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -516,6 +502,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interactable
   actionText: '[F] Ride Horse'
+  onInteract:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &8460508032366711712
 GameObject:
   m_ObjectHideFlags: 0

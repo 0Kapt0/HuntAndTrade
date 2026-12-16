@@ -157,6 +157,11 @@ public class PlayerController : MonoBehaviour
         moveInput = (IsStunned || isMounted) ? Vector2.zero : controls.Player.Move.ReadValue<Vector2>();
     }
 
+    private void Crouching()
+    {
+
+    }
+
     private void UpdateLook()
     {
         Vector2 lookInput = controls.Player.Look.ReadValue<Vector2>();
