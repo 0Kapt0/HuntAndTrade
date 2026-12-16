@@ -15,6 +15,17 @@ MonoBehaviour:
   questId: 11
   title: Last Light
   description: 
+  offerDialogues:
+  - dialogue: Morning butch yesterday was crazy, better be harder, these animals
+      have nothing on me.
+    playerDialogue: 1
+  - dialogue: Last day buddy. Bring me two rabbits, a fox and a turkey from the Meadow
+      in five minutes. The market cart needs them for its first run.
+    playerDialogue: 0
+  - dialogue: "That's one hell of a time limit butch, but I\u2019ll get the Meadow
+      order started."
+    playerDialogue: 1
+  biome: 0
   objectives:
   - animal: 0
     count: 2

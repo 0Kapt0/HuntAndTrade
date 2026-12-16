@@ -20,6 +20,7 @@ public class MountController : MonoBehaviour
     private void Awake()
     {
         controls = new Controls();
+        KeyBindingStorage.Load(controls.asset);
         playerBody = player.GetComponent<Rigidbody>();
 
         Collider[] playerColliders = player.GetComponentsInChildren<Collider>(true);
@@ -35,11 +36,14 @@ public class MountController : MonoBehaviour
 
     private void OnEnable()
     {
+        KeyBindingStorage.Load(controls.asset);
+        KeyBindingStorage.BindingsChanged += ReloadBindings;
         controls.Player.Enable();
     }
 
     private void OnDisable()
     {
+        KeyBindingStorage.BindingsChanged -= ReloadBindings;
         controls.Player.Disable();
     }
 
@@ -133,5 +137,9 @@ public class MountController : MonoBehaviour
             playerBody.linearVelocity = Vector3.zero;
             Physics.SyncTransforms();
         }
+    }
+    private void ReloadBindings()
+    {
+        KeyBindingStorage.Load(controls.asset);
     }
 }

@@ -15,6 +15,16 @@ MonoBehaviour:
   questId: 7
   title: Meadow Mix
   description: 
+  offerDialogues:
+  - dialogue: "What\u2019s up butch, what are hunting today?"
+    playerDialogue: 1
+  - dialogue: I need two foxes and a rabbit from the Meadow in five minutes. The
+      fur buyer and the cook are collecting their orders together.
+    playerDialogue: 0
+  - dialogue: "Damn twice the payload i see, I\u2019ll take the horse so I can bring
+      back two at a time."
+    playerDialogue: 1
+  biome: 0
   objectives:
   - animal: 6
     count: 2

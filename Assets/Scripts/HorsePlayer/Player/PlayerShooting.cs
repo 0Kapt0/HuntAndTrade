@@ -45,6 +45,7 @@ public class PlayerShooting : MonoBehaviour
         source = SoundsManagerScript.instance.InitAudioSource(SoundsManagerScript.instance.SFXGroup);
 
         controls = new Controls();
+        KeyBindingStorage.Load(controls.asset);
         shotEffectWait = new WaitForSeconds(weaponData.ShotEffectDuration);
         currentFieldOfView = weaponData.DefaultFieldOfView;
         weaponAmmo.Initialize(weaponData);
@@ -52,12 +53,16 @@ public class PlayerShooting : MonoBehaviour
 
     private void OnEnable()
     {
+        KeyBindingStorage.Load(controls.asset);
+        KeyBindingStorage.BindingsChanged += ReloadBindings;
+
         controls.Player.Enable();
         isWaitingForAttackRelease = true;
     }
 
     private void OnDisable()
     {
+        KeyBindingStorage.BindingsChanged -= ReloadBindings;
         controls.Player.Disable();
     }
 
@@ -266,5 +271,9 @@ public class PlayerShooting : MonoBehaviour
         laserLine.enabled = true;
         yield return shotEffectWait;
         laserLine.enabled = false;
+    }
+    private void ReloadBindings()
+    {
+        KeyBindingStorage.Load(controls.asset);
     }
 }

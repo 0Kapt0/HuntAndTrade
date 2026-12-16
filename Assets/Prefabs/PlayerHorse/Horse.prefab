@@ -482,7 +482,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f6781ce8a18e5004986a70daae99fc2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interactable
-  actionText: '[F] Ride Horse'
+  animalName: 1
 --- !u!1 &8460508032366711712
 GameObject:
   m_ObjectHideFlags: 0

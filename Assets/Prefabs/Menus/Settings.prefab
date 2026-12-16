@@ -898,6 +898,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef38af9517ed46e4e98398d3cd87b06e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SliderValueText
+  settingType: 0
   sliderValue: {fileID: 1615703086123824398}
 --- !u!1 &2473334110548897735
 GameObject:
@@ -1852,6 +1853,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef38af9517ed46e4e98398d3cd87b06e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SliderValueText
+  settingType: 0
   sliderValue: {fileID: 4220354482467936205}
 --- !u!1 &6054083100330055056
 GameObject:
@@ -2353,6 +2355,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef38af9517ed46e4e98398d3cd87b06e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SliderValueText
+  settingType: 0
   sliderValue: {fileID: 3340170124802367635}
 --- !u!1 &6480455952273897697
 GameObject:
@@ -3316,6 +3319,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef38af9517ed46e4e98398d3cd87b06e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SliderValueText
+  settingType: 0
   sliderValue: {fileID: 2625780022522079927}
 --- !u!1 &8608975188573297034
 GameObject:
