@@ -4699,6 +4699,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5381865606474220234, guid: a6e04c4339cddf341a76e2fd7a893927, type: 3}
   m_PrefabInstance: {fileID: 2140456336}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1578357264 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6369404009197959605, guid: 8645c0d38e000dd47a88d0389a1862db, type: 3}
+  m_PrefabInstance: {fileID: 2876618487253353321}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1592242078 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1633872098456797128, guid: 681cbb809427f574a9f0d40322b45c90, type: 3}
@@ -6469,6 +6474,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 207597779251419757, guid: 8645c0d38e000dd47a88d0389a1862db, type: 3}
+      propertyPath: sceneName
+      value: FinalScene
+      objectReference: {fileID: 0}
     - target: {fileID: 454174506583084175, guid: 8645c0d38e000dd47a88d0389a1862db, type: 3}
       propertyPath: m_Name
       value: LoadingScreen
@@ -6769,8 +6778,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BackgroundCapture
   backgroundCapture: {fileID: 1798570604}
   loadingScreen: {fileID: 1335880687}
-  m_EditorClassIdentifier: Assembly-CSharp::SceneRedirect
-  _sceneName: FinalScene
+  mainMenu: {fileID: 1578357264}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
