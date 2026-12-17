@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 33611457933047452}
   - component: {fileID: 23853830483524416}
   - component: {fileID: 136814996989071846}
+  - component: {fileID: 644850772689311475}
   m_Layer: 0
   m_Name: SM_Env_TreeDead_03
   m_TagString: Untagged
@@ -114,3 +115,23 @@ CapsuleCollider:
   m_Height: 6.206883
   m_Direction: 1
   m_Center: {x: 0, y: 2.94, z: 0}
+--- !u!114 &644850772689311475
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1793986438166388}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshModifier
+  m_SerializedVersion: 0
+  m_OverrideArea: 0
+  m_Area: 0
+  m_OverrideGenerateLinks: 0
+  m_GenerateLinks: 0
+  m_IgnoreFromBuild: 0
+  m_ApplyToChildren: 1
+  m_AffectedAgents: ffffffff

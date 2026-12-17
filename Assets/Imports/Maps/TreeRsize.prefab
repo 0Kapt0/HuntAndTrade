@@ -371,6 +371,7 @@ GameObject:
   - component: {fileID: 1621495262321268264}
   - component: {fileID: 5826157018954457433}
   - component: {fileID: 2104138323182639787}
+  - component: {fileID: -8818967601550252329}
   m_Layer: 0
   m_Name: TreeRsize
   m_TagString: Untagged
@@ -455,6 +456,26 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.4986819, y: 4.30603, z: 1.5753374}
   m_Center: {x: -0.24933977, y: 1.6530132, z: 0.08121615}
+--- !u!114 &-8818967601550252329
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2146921750331591826}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshModifier
+  m_SerializedVersion: 0
+  m_OverrideArea: 0
+  m_Area: 0
+  m_OverrideGenerateLinks: 0
+  m_GenerateLinks: 0
+  m_IgnoreFromBuild: 0
+  m_ApplyToChildren: 1
+  m_AffectedAgents: ffffffff
 --- !u!1 &3887806092207855691
 GameObject:
   m_ObjectHideFlags: 0

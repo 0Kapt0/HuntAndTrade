@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4326684989450594}
   - component: {fileID: 33726355765114118}
   - component: {fileID: 23075454023021956}
-  - component: {fileID: -8223563071883188097}
+  - component: {fileID: 4184426549341051177}
   m_Layer: 0
   m_Name: SM_Env_Cactus_10
   m_TagString: Untagged
@@ -91,7 +91,7 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &-8223563071883188097
+--- !u!114 &4184426549341051177
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -108,6 +108,6 @@ MonoBehaviour:
   m_Area: 0
   m_OverrideGenerateLinks: 0
   m_GenerateLinks: 0
-  m_IgnoreFromBuild: 1
+  m_IgnoreFromBuild: 0
   m_ApplyToChildren: 1
   m_AffectedAgents: ffffffff
