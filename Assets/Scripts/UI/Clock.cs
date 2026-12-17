@@ -28,6 +28,7 @@ public class Clock : MonoBehaviour
     [Header("days")]
     [SerializeField] private int totalDays = 6;
     [SerializeField] private EndScreen endScreen;
+    [SerializeField] private DodoEffect dodoEffect;
 
     private float elapsed;
     private int currentDay;
@@ -110,6 +111,7 @@ public class Clock : MonoBehaviour
             currentDay++;
             StartDay();
             UpdateDayText();
+            dodoEffect.StartDodoEffect();
         }
         else
         {
