@@ -14,6 +14,8 @@ public class WeaponAmmo : MonoBehaviour
     public bool IsMagazineEmpty => magazineAmmo <= 0;
     public bool CanReload => reserveAmmo > 0 && magazineAmmo < weaponData.MagazineSize;
 
+
+
     public void Initialize(WeaponData data)
     {
         weaponData = data;
