@@ -2,38 +2,63 @@ using UnityEngine;
 
 public class Raccoon : AnimalBase
 {
-    public Transform hidingSpot;    // where it runs to
-    public Transform roamCenter;    // center of its roaming circle
+    [SerializeField] private float searchRadius = 25f;        // how far it looks for a rock
+    [SerializeField] private float hideOffset = 1.5f;         // how far behind the rock
+    [SerializeField] private float fallbackRunDistance = 8f;  // if no rock: runs this far, then stops
 
-    protected override void Start()
+    private Vector3 hideTarget;
+    private bool hasHideTarget;
+
+    // Called once, when the run begins
+    protected override Vector3 ChooseDirection()
     {
-        base.Start();   // keeps the player search, the Animator, etc.
+        Transform rock = FindNearestWithTag("Rock", searchRadius);
+        if (rock == null)
+        {
+            hasHideTarget = false;
+            return base.ChooseDirection();      // no rock: run away like a rabbit
+        }
 
-        // a spawned copy loses its scene references, so it finds the markers by name
-        if (hidingSpot == null) hidingSpot = FindMarker("RaccoonHidingSpot");
-        if (roamCenter == null) roamCenter = FindMarker("RaccoonRoamCenter");
+        // the point on the far side of the rock, seen from the player
+        Vector3 behind = rock.position - player.position;
+        behind.y = 0f;
+        hideTarget = rock.position + behind.normalized * hideOffset;
+        hideTarget.y = transform.position.y;
+        hasHideTarget = true;
+
+        Vector3 direction = hideTarget - transform.position;
+        direction.y = 0f;
+        return direction.normalized;
     }
 
-    protected override Vector3 GetRoamCenter()
-    {
-        return roamCenter != null ? roamCenter.position : base.GetRoamCenter();
-    }
-    
     protected override void Flee()
     {
-        // keep the raccoon's own height, so it doesn't sink or float
-        Vector3 target = hidingSpot.position;
-        target.y = transform.position.y;
+        // no rock found: normal straight run, then stop
+        if (!hasHideTarget)
+        {
+            base.Flee();
+            if (Vector3.Distance(transform.position, moveStartPosition) >= fallbackRunDistance)
+            {
+                currentState = AnimalState.Stopped;
+            }
+            return;
+        }
 
-        // move toward the target, never beyond it
+        // move toward the hiding point, never beyond it
         transform.position = Vector3.MoveTowards(
-            transform.position, target, animalData.runSpeed * Time.deltaTime);
+            transform.position, hideTarget, animalData.runSpeed * Time.deltaTime);
 
-        // arrived: stop here
-        if (Vector3.Distance(transform.position, target) < 0.05f)
+        if (Vector3.Distance(transform.position, hideTarget) < 0.05f)
         {
             currentState = AnimalState.Stopped;
             Debug.Log("Raccoon is hiding.");
         }
+    }
+
+    // Roams around the closest rock if there is one, else around its spawn point
+    protected override Vector3 GetRoamCenter()
+    {
+        Transform rock = FindNearestWithTag("Rock", searchRadius);
+        return rock != null ? rock.position : base.GetRoamCenter();
     }
 }
