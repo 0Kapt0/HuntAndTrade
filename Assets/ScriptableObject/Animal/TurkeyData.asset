@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AnimalData
   animalName: Turkey
   animalType: 1
-  animalPrefab: {fileID: 2068054829247033417, guid: ec980e97827f9184bab9be1fc53a9ed2, type: 3}
+  animalPrefab: {fileID: 2067077477321566063, guid: d724cbe1e47aadb4199427684d13eb9c, type: 3}
   spawnBiomes: 00000000
   reactionTime: 0.7
   runSpeed: 3
