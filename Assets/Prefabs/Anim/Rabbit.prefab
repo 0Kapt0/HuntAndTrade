@@ -10,9 +10,11 @@ GameObject:
   m_Component:
   - component: {fileID: 6034619993435428749}
   - component: {fileID: 3010680423236137662}
-  - component: {fileID: 7738261034377258504}
-  - component: {fileID: 1257904203229392678}
-  - component: {fileID: 4573411512782002571}
+  - component: {fileID: -2214738854286566621}
+  - component: {fileID: 6331696965400562229}
+  - component: {fileID: -1103840989935604091}
+  - component: {fileID: -8031593179563133800}
+  - component: {fileID: 3322065433216569547}
   m_Layer: 0
   m_Name: Rabbit
   m_TagString: Untagged
@@ -52,7 +54,56 @@ MonoBehaviour:
   animalData: {fileID: 11400000, guid: 2219544de5af457439c3fb7a30813f47, type: 2}
   player: {fileID: 0}
   animator: {fileID: 6787843098941747584}
---- !u!54 &7738261034377258504
+  turnSharpness: 8
+  deathPush: 2
+--- !u!114 &-2214738854286566621
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8627528160679030843}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf27512020bc9ef47b27d139e9866e2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShootableAnimal
+  currentHealth: 3
+--- !u!114 &6331696965400562229
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8627528160679030843}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 617840f45a7ce854fb9b8c579bb197f5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimalInteractable
+--- !u!195 &-1103840989935604091
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8627528160679030843}
+  m_Enabled: 1
+  m_AgentTypeID: 0
+  m_Radius: 0.5
+  m_Speed: 3.5
+  m_Acceleration: 8
+  avoidancePriority: 50
+  m_AngularSpeed: 120
+  m_StoppingDistance: 0
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 1
+  m_AutoRepath: 1
+  m_Height: 2
+  m_BaseOffset: 0
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 4
+--- !u!54 &-8031593179563133800
 Rigidbody:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -75,11 +126,11 @@ Rigidbody:
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 1
-  m_IsKinematic: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
-  m_Constraints: 64
+  m_Constraints: 0
   m_CollisionDetection: 0
---- !u!65 &1257904203229392678
+--- !u!65 &3322065433216569547
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -98,21 +149,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 0.88, z: 0.97}
-  m_Center: {x: 0, y: 0.45, z: 0.12}
---- !u!114 &4573411512782002571
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8627528160679030843}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b6638390ea5601d42af2e6d4644ba9c3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShootableThing
-  currentHealth: 1
+  m_Size: {x: 1, y: 0.978897, z: 1.0480995}
+  m_Center: {x: 0, y: 0.41737646, z: 0.07649803}
 --- !u!1001 &1559273544163615428
 PrefabInstance:
   m_ObjectHideFlags: 0

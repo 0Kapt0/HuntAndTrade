@@ -2,26 +2,20 @@ using UnityEngine;
 
 public class Badger : AnimalBase
 {
-    public Transform rocks;
-    public Transform roamCenter;
+    [SerializeField] private float searchRadius = 25f;      // how far it looks for a rock
+    [SerializeField] private float rockStopDistance = 1.5f; // stops this far from the rock, not inside it
     public float bluffDistance = 1f;
+
+    private Transform rocks;    // the closest rock, found when needed
     private bool bluffDone;
 
-    protected override void Start()
-    {
-        base.Start();
-
-        if (rocks == null) rocks = FindMarker("BadgerRocks");
-        if (roamCenter == null) roamCenter = FindMarker("BadgerRoamCenter");
-    }
-
+    // Roams around the closest rock if there is one, else around its spawn point
     protected override Vector3 GetRoamCenter()
     {
-        return roamCenter != null ? roamCenter.position : base.GetRoamCenter();
+        Transform rock = FindNearestWithTag("Rock", searchRadius);
+        return rock != null ? rock.position : base.GetRoamCenter();
     }
 
-    
-    
     protected override void Flee()
     {
         // PHASE 1: the bluff, a short step toward the player
@@ -38,16 +32,25 @@ public class Badger : AnimalBase
             return; // phase 2 waits for the next frame
         }
 
-        // PHASE 2: turn toward the rocks and go there
+        // PHASE 2: turn toward the closest rock and go there
+        if (rocks == null) rocks = FindNearestWithTag("Rock", searchRadius);
+        if (rocks == null)
+        {
+            currentState = AnimalState.Stopped;     // no rock around: it just stops after its bluff
+            return;
+        }
+
         Vector3 target = rocks.position;
         target.y = transform.position.y;
-        transform.position = Vector3.MoveTowards(
-            transform.position, target, animalData.runSpeed * Time.deltaTime);
 
-        if (Vector3.Distance(transform.position, target) < 0.05f)
+        if (Vector3.Distance(transform.position, target) <= rockStopDistance)
         {
             currentState = AnimalState.Stopped;
             Debug.Log("Badger reached the rocks.");
+            return;
         }
+
+        transform.position = Vector3.MoveTowards(
+            transform.position, target, animalData.runSpeed * Time.deltaTime);
     }
 }

@@ -16,11 +16,17 @@ MonoBehaviour:
   animalType: 3
   animalPrefab: {fileID: 946400034973962226, guid: eb084f1d6c16b554f8845dc0e63ec159, type: 3}
   spawnBiomes: 01000000
-  triggerDistance: 6
   reactionTime: 0.9
   runSpeed: 4
   runDistance: 50
   turnDistance: 0
+  MountedTriggerDistance: 6
+  StandingTriggerDistance: 3
+  CrouchedTriggerDistance: 2
+  roamRadius: 3
+  walkSpeed: 1.5
+  roamPauseTime: 2
   closeTriggerDistance: 0
   closeReactionTime: 0
   stunDuration: 0
+  isLarge: 0
