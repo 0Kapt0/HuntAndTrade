@@ -11,8 +11,7 @@ public class HUD : MonoBehaviour
     public enum CrosshairState
     {
         PlayerUnequipped,
-        PlayerEquipped,
-        Aiming
+        PlayerEquipped
     }
 
     [Header("references")]
@@ -37,7 +36,6 @@ public class HUD : MonoBehaviour
     [Header("crosshair")]
     [SerializeField] private Image crosshairPlayer;
     [SerializeField] private RawImage crosshairHorse;
-    [SerializeField] private RawImage crosshairFocus;
 
     [Header("quests")]
     [SerializeField] private GameObject questPanel;
@@ -101,12 +99,8 @@ public class HUD : MonoBehaviour
     {
         if (playerShooting == null)
             return;
-
-        if (playerShooting.IsAiming)
-        {
-            SetCrosshair(CrosshairState.Aiming);
-        }
-        else if (playerShooting.State != WeaponState.Holstered)
+        
+        if (playerShooting.State != WeaponState.Holstered)
         {
             SetCrosshair(CrosshairState.PlayerEquipped);
         }
@@ -398,9 +392,6 @@ public class HUD : MonoBehaviour
 
         if (crosshairHorse != null)
             crosshairHorse.gameObject.SetActive(state == CrosshairState.PlayerEquipped);
-
-        if (crosshairFocus != null)
-            crosshairFocus.gameObject.SetActive(state == CrosshairState.Aiming);
     }
 
     public void ReloadBindings()
