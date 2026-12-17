@@ -175,42 +175,6 @@ PrefabInstance:
       propertyPath: animalManager
       value: 
       objectReference: {fileID: 1405711929}
-    - target: {fileID: 5812894668503892835, guid: aa39b8346a1600a4b946be801a2d2bd9, type: 3}
-      propertyPath: 'allQuests.Array.data[0]'
-      value: 
-      objectReference: {fileID: 11400000, guid: f9fcd8874235a0b4d92d868cc8d8582a, type: 2}
-    - target: {fileID: 5812894668503892835, guid: aa39b8346a1600a4b946be801a2d2bd9, type: 3}
-      propertyPath: 'allQuests.Array.data[1]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 965b8dae6481f724487e9bdb9e33860a, type: 2}
-    - target: {fileID: 5812894668503892835, guid: aa39b8346a1600a4b946be801a2d2bd9, type: 3}
-      propertyPath: 'allQuests.Array.data[2]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 16de7f7781c40654289387ef08c34908, type: 2}
-    - target: {fileID: 5812894668503892835, guid: aa39b8346a1600a4b946be801a2d2bd9, type: 3}
-      propertyPath: 'allQuests.Array.data[3]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 7895f7dbe6fd5bc42b2e053ac2b8b9de, type: 2}
-    - target: {fileID: 5812894668503892835, guid: aa39b8346a1600a4b946be801a2d2bd9, type: 3}
-      propertyPath: 'allQuests.Array.data[4]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 24b4bd463e5993644bc1891fe27899e5, type: 2}
-    - target: {fileID: 5812894668503892835, guid: aa39b8346a1600a4b946be801a2d2bd9, type: 3}
-      propertyPath: 'allQuests.Array.data[5]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 9b61558886f26f84ba7a53aeee3bd0be, type: 2}
-    - target: {fileID: 5812894668503892835, guid: aa39b8346a1600a4b946be801a2d2bd9, type: 3}
-      propertyPath: 'allQuests.Array.data[6]'
-      value: 
-      objectReference: {fileID: 11400000, guid: f865578352c5c4643ae579a5391653af, type: 2}
-    - target: {fileID: 5812894668503892835, guid: aa39b8346a1600a4b946be801a2d2bd9, type: 3}
-      propertyPath: 'allQuests.Array.data[7]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 618ec82ad0db7ca458df2f787a1f58cd, type: 2}
-    - target: {fileID: 5812894668503892835, guid: aa39b8346a1600a4b946be801a2d2bd9, type: 3}
-      propertyPath: 'allQuests.Array.data[8]'
-      value: 
-      objectReference: {fileID: 11400000, guid: b1420f67b75878b42baec6abc2995640, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3375,6 +3339,9 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 6484534895098069406, guid: 24cf6e3fb22ad8948a28f1bddd8e2022, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 2126205145}
+    - targetCorrespondingSourceObject: {fileID: 6484534895098069406, guid: 24cf6e3fb22ad8948a28f1bddd8e2022, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 2126205140}
     - targetCorrespondingSourceObject: {fileID: 8401727936655444745, guid: 24cf6e3fb22ad8948a28f1bddd8e2022, type: 3}
       insertIndex: -1
@@ -3428,6 +3395,19 @@ MonoBehaviour:
   m_MinRegionArea: 2
   m_NavMeshData: {fileID: 23800000, guid: c9a83df718f37f54c83614803a9677ac, type: 2}
   m_BuildHeightMesh: 0
+--- !u!114 &2126205145
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1554609756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58353f12be275634698c8555be3b148f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MapNavMeshBuilder
+  surface: {fileID: 2126205140}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

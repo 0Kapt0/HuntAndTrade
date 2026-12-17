@@ -70,6 +70,8 @@ public class QuestManager : MonoBehaviour
         if (!HasActiveQuest) return;
 
         var quest = currentQuest;
+        completedQuestIds.Add(quest.Definition.QuestId);
+        animalManager.DestroyAnimals();
         ClearCurrent();
         QuestAbandoned?.Invoke(quest);
     }
