@@ -7,7 +7,7 @@ public class Turkey : AnimalBase
 
     protected override void Flee()
     {
-        base.Flee(); // the normal straight run
+        base.Flee(); 
 
         // how far through the run are we? 0 at the start, 1 at the end
         Vector3 flat = transform.position - moveStartPosition;

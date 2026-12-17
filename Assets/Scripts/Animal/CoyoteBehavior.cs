@@ -25,7 +25,7 @@ public class Coyote : AnimalBase
 
     protected override void WhileAlert()
     {
-        // proximity crossed during the countdown: the earlier deadline wins
+       
         if (DistanceToPlayer() <= AdjustForStance(animalData.closeTriggerDistance))
         {
             reactionDelay = Mathf.Min(reactionDelay, alertTimer + animalData.closeReactionTime);

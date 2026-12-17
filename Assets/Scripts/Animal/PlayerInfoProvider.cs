@@ -11,10 +11,8 @@ public class PlayerInfoProvider : MonoBehaviour, IPlayerInfo
     {
         get
         {
-            // TODO: replace IsMounted with the real name of your "on the horse" bool
             if (playerController.IsMounted) return PlayerStance.Mounted;
 
-            // crouching does not exist yet: add the check here when it does
             return PlayerStance.Standing;
         }
     }
@@ -26,7 +24,7 @@ public class PlayerInfoProvider : MonoBehaviour, IPlayerInfo
 
     public Transform DetectionPoint
     {
-        // TODO: same bool as above
+       
         get { return playerController.IsMounted ? horse : transform; }
     }
 }
