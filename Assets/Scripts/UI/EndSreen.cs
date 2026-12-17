@@ -19,12 +19,15 @@ public class EndScreen : MonoBehaviour
     [SerializeField] private int questsToWin = 9;
     [SerializeField] private int totalQuests = 12;
 
+    private bool talkedToButcher = false;
     private int questsCompleted;
 
     private void HandleQuestCompleted(RuntimeQuestData quest)
     {
         questsCompleted++;
     }
+
+    public int GetQuestsCompleted => questsCompleted;
 
     private void OnEnable()
     {
@@ -50,6 +53,11 @@ public class EndScreen : MonoBehaviour
 
     public void ShowResult()
     {
+        while (talkedToButcher)
+        {
+
+        }
+
         string text = "Quests completed: " + questsCompleted + " / " + totalQuests;
 
         if (questsCompleted >= questsToWin)
@@ -66,6 +74,8 @@ public class EndScreen : MonoBehaviour
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
     }
+
+    public bool GetTalkedButcher => talkedToButcher;
 
     public void Restart()
     {
