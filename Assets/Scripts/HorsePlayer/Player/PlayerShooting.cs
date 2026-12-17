@@ -18,9 +18,12 @@ public class PlayerShooting : MonoBehaviour
     [SerializeField] private WeaponData weaponData;
     [SerializeField] private WeaponAmmo weaponAmmo;
     [SerializeField] private Transform gunEnd;
+    [SerializeField] private ParticleSystem muzzleFlash;
+    [SerializeField] private GameObject flashObject;
 
     [Header("References")]
     [SerializeField] private LineRenderer laserLine;
+
     [SerializeField] private Camera playerCamera;
     [SerializeField] private PlayerController playerController;
 
@@ -295,8 +298,11 @@ public class PlayerShooting : MonoBehaviour
     private IEnumerator ShotEffect()
     {
         laserLine.enabled = true;
+        flashObject.SetActive(true);
+        muzzleFlash.Play();
         yield return shotEffectWait;
         laserLine.enabled = false;
+        flashObject.SetActive(false);
     }
     private void ReloadBindings()
     {

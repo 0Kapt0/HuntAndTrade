@@ -32,4 +32,4 @@ MonoBehaviour:
   chickChickSound: {fileID: 11400000, guid: 1090925296e4c744984da482e4532961, type: 2}
   reloadSound: {fileID: 11400000, guid: cd2d34122485f5a4a9736f633b10dea8, type: 2}
   aimSound: {fileID: 11400000, guid: 7dc8c258866d9324ea6a0f31b08dd0d5, type: 2}
-  shotEffectDuration: 1
+  shotEffectDuration: 0.02
