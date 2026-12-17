@@ -11,12 +11,16 @@ public class AnimalData : ScriptableObject
     public List<BiomeType> spawnBiomes;
 
     [Header("Animal Stats")]
-    public float triggerDistance;
     public float reactionTime;
     public float runSpeed;
     public float runDistance;
     public float turnDistance;
 
+    public float MountedTriggerDistance;
+    public float StandingTriggerDistance;
+    public float CrouchedTriggerDistance;
+
+    /*public float idle*/
     [Header("Roaming")]
     public float roamRadius;       
     public float walkSpeed;        
