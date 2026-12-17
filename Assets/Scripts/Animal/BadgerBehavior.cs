@@ -2,14 +2,14 @@ using UnityEngine;
 
 public class Badger : AnimalBase
 {
-    [SerializeField] private float searchRadius = 25f;      // how far it looks for a rock
-    [SerializeField] private float rockStopDistance = 1.5f; // stops this far from the rock, not inside it
+    [SerializeField] private float searchRadius = 25f;     
+    [SerializeField] private float rockStopDistance = 1.5f; 
     public float bluffDistance = 1f;
 
-    private Transform rocks;    // the closest rock, found when needed
+    private Transform rocks;    
     private bool bluffDone;
 
-    // Roams around the closest rock if there is one, else around its spawn point
+    
     protected override Vector3 GetRoamCenter()
     {
         Transform rock = FindNearestWithTag("Rock", searchRadius);
@@ -29,14 +29,14 @@ public class Badger : AnimalBase
             {
                 bluffDone = true;
             }
-            return; // phase 2 waits for the next frame
+            return; 
         }
 
         // PHASE 2: turn toward the closest rock and go there
         if (rocks == null) rocks = FindNearestWithTag("Rock", searchRadius);
         if (rocks == null)
         {
-            currentState = AnimalState.Stopped;     // no rock around: it just stops after its bluff
+            currentState = AnimalState.Stopped;    
             return;
         }
 

@@ -1,6 +1,5 @@
 using UnityEngine;
-using UnityEngine.AI;   // NEW: for NavMeshAgent
-
+using UnityEngine.AI;  
 public enum AnimalState
 {
     Idle,
@@ -14,12 +13,10 @@ public class AnimalBase : MonoBehaviour
 {
     public AnimalState currentState = AnimalState.Idle;
     public AnimalData animalData;
-    public Transform player;    // set by the script itself (the detection point)
-
+    [HideInInspector] public Transform player;   
     [SerializeField] private Animator animator;
-    [SerializeField] private float turnSharpness = 8f;   // higher = snappier, lower = heavier
-    [SerializeField] private float deathPush = 2f;       // strength of the shove when the animal dies
-
+    [SerializeField] private float turnSharpness = 8f;   
+    [SerializeField] private float deathPush = 2f;       
     protected float alertTimer;
     protected float reactionDelay;
     protected Vector3 moveStartPosition;
@@ -38,11 +35,10 @@ public class AnimalBase : MonoBehaviour
 
     private float nextPlayerSearchTime;
     private GameObject playerObject;
-    private IPlayerInfo playerInfo;      // optional: given by the player side
+    private IPlayerInfo playerInfo;      
 
-    private NavMeshAgent agent;          // NEW: optional, roaming goes around obstacles if present
-
-    // true only if the prefab really has an animation to play
+    private NavMeshAgent agent;          
+    
     private bool HasAnimation
     {
         get { return animator != null && animator.runtimeAnimatorController != null; }
@@ -54,12 +50,12 @@ public class AnimalBase : MonoBehaviour
 
     protected bool EnsurePlayer()
     {
-        // 1. link to the player (searches at most twice per second)
+        // 1. link to the player 
         if (playerObject == null)
         {
             if (player != null)
             {
-                playerObject = player.gameObject;       // assigned by hand (tests)
+                playerObject = player.gameObject;      
             }
             else
             {
@@ -99,7 +95,7 @@ public class AnimalBase : MonoBehaviour
         }
     }
 
-    // The GDD rule: on foot = mounted - 3 m, crouched = another -2 m, never under 2 m.
+    
     protected float AdjustForStance(float mountedDistance)
     {
         switch (CurrentStance)
@@ -129,7 +125,7 @@ public class AnimalBase : MonoBehaviour
             body.isKinematic = true;
         }
 
-        // NEW: the agent only walks the roaming; our scripts handle the rotation
+
         agent = GetComponent<NavMeshAgent>();
         if (agent != null)
         {
@@ -149,7 +145,7 @@ public class AnimalBase : MonoBehaviour
     void Update()
     {
         if (currentState == AnimalState.Down) return;
-        if (!EnsurePlayer()) return;    // wait until the generated player exists
+        if (!EnsurePlayer()) return;    
 
         // IDLE: roam around, and wait for a trigger
         if (currentState == AnimalState.Idle)
@@ -158,7 +154,7 @@ public class AnimalBase : MonoBehaviour
             {
                 currentState = AnimalState.Alert;
                 alertTimer = 0f;
-                ReleaseAgent();     // NEW: from now on our scripts move the animal
+                ReleaseAgent();    
                 Debug.Log(animalData.animalName + " is now alert!");
             }
             else
@@ -210,23 +206,20 @@ public class AnimalBase : MonoBehaviour
 
     protected virtual void Roam()
     {
-        if (animalData.roamRadius <= 0f) return;    // roaming disabled for this animal
+        if (animalData.roamRadius <= 0f) return;   
 
-        // resting between two walks
         if (roamPauseTimer > 0f)
         {
             roamPauseTimer -= Time.deltaTime;
             return;
         }
 
-        // NEW: with a NavMesh, the agent walks around obstacles
         if (agent != null && agent.enabled && agent.isOnNavMesh)
         {
             RoamWithAgent();
             return;
         }
 
-        // without a NavMesh: straight walk (the old behaviour)
         if (!hasRoamTarget)
         {
             Vector2 offset = Random.insideUnitCircle * animalData.roamRadius;
@@ -245,7 +238,7 @@ public class AnimalBase : MonoBehaviour
         }
     }
 
-    // NEW
+    
     private void RoamWithAgent()
     {
         if (!hasRoamTarget)
@@ -253,7 +246,7 @@ public class AnimalBase : MonoBehaviour
             Vector2 offset = Random.insideUnitCircle * animalData.roamRadius;
             Vector3 wanted = GetRoamCenter() + new Vector3(offset.x, 0f, offset.y);
 
-            // snap the wanted point onto the NavMesh
+           
             if (NavMesh.SamplePosition(wanted, out NavMeshHit hit, 5f, NavMesh.AllAreas))
             {
                 agent.speed = animalData.walkSpeed;
@@ -263,7 +256,7 @@ public class AnimalBase : MonoBehaviour
             return;
         }
 
-        // arrived (or the path is impossible): rest, then choose a new point
+        
         bool arrived = !agent.pathPending && agent.remainingDistance <= agent.stoppingDistance + 0.1f;
         if (arrived || agent.pathStatus == NavMeshPathStatus.PathInvalid)
         {
@@ -272,7 +265,7 @@ public class AnimalBase : MonoBehaviour
         }
     }
 
-    // NEW: gives the movement back to our scripts (flee, ragdoll)
+    
     private void ReleaseAgent()
     {
         if (agent != null && agent.enabled)
@@ -432,7 +425,7 @@ public class AnimalBase : MonoBehaviour
         if (currentState == AnimalState.Down) return;
 
         currentState = AnimalState.Down;
-        ReleaseAgent();     // NEW: the agent must not fight the physics
+        ReleaseAgent();     
 
         // animation if the prefab has one, ragdoll otherwise
         if (HasAnimation)
@@ -474,7 +467,7 @@ public class AnimalBase : MonoBehaviour
             }
             ragdollBodies[0].AddForce(push, ForceMode.Impulse);
 
-            // NEW: a single body (no bones): tip it over
+         
             if (ragdollBodies.Length == 1)
             {
                 ragdollBodies[0].AddTorque(Random.insideUnitSphere * deathPush, ForceMode.Impulse);

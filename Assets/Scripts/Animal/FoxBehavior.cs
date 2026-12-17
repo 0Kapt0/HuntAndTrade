@@ -2,9 +2,9 @@ using UnityEngine;
 
 public class Fox : AnimalBase
 {
-    public bool dartRight = true;       // which side the fox darts to (preset path)
-    public float turnAngle = 90f;       // the sharp turn, in degrees
-    private bool hasTurned;             // the path has only one turn
+    public bool dartRight = true;      
+    public float turnAngle = 90f;       
+    private bool hasTurned;             
 
     // Dart SIDEWAYS: perpendicular to the line between the player and the fox.
     protected override Vector3 ChooseDirection()
