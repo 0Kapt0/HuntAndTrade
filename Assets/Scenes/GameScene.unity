@@ -313,6 +313,26 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 6905684348122492870, guid: 24cf6e3fb22ad8948a28f1bddd8e2022, type: 3}
+      propertyPath: m_DrawInstanced
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6905684348122492870, guid: 24cf6e3fb22ad8948a28f1bddd8e2022, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6905684348122492870, guid: 24cf6e3fb22ad8948a28f1bddd8e2022, type: 3}
+      propertyPath: m_AllowAutoConnect
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6905684348122492870, guid: 24cf6e3fb22ad8948a28f1bddd8e2022, type: 3}
+      propertyPath: m_HeightmapPixelError
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6905684348122492870, guid: 24cf6e3fb22ad8948a28f1bddd8e2022, type: 3}
+      propertyPath: m_DetailObjectDistance
+      value: 250
+      objectReference: {fileID: 0}
     - target: {fileID: 7132374462831957469, guid: 24cf6e3fb22ad8948a28f1bddd8e2022, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -1932,12 +1952,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MapBorder
   terrainGenerator: {fileID: 1132623177}
-  borderPrefab: {fileID: 1016392496237815170, guid: f8b47c2401a09be4f87efe27b925b3fd, type: 3}
-  spacing: 0.7
-  inset: 3
-  jitter: 1
-  minScale: 0.9
-  maxScale: 1.2
+  paintTrees: 1
+  treePrototypeIndex: 0
+  bandWidth: 10
+  treeDensity: 20
+  treeMinScale: 0.9
+  treeMaxScale: 1.3
+  inset: 10
+  jitter: 0
   insideMargin: 2
   wallHeight: 100
   wallThickness: 2
