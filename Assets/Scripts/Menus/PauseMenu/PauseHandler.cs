@@ -4,6 +4,7 @@ public class PauseHandler : MonoBehaviour
 {
     [SerializeField] GameObject Settings;
     [SerializeField] GameObject Controls;
+    [SerializeField] GameObject TitleScreen;
     [SerializeField] bool isTitleScreen;
 
     private void Awake()
@@ -30,6 +31,18 @@ public class PauseHandler : MonoBehaviour
         {
             Settings.SetActive(true);
             Controls.SetActive(false);
+        }
+    }
+
+    private void OnDisable()
+    {
+        if(isTitleScreen)
+        {
+            if(TitleScreen != null)
+            {
+                TitleScreen.SetActive(true);
+                Debug.Log("TitleScreen affiché");
+            }
         }
     }
 }
