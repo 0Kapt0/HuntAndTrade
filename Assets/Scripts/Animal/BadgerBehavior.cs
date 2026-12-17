@@ -27,6 +27,7 @@ public class Badger : AnimalBase
 
             if (Vector3.Distance(transform.position, moveStartPosition) >= bluffDistance)
             {
+                SoundsManagerScript.instance.PlaySFX();
                 bluffDone = true;
             }
             return; // phase 2 waits for the next frame
