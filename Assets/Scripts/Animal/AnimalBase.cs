@@ -1,5 +1,6 @@
 using UnityEngine;
-using UnityEngine.AI;  
+using UnityEngine.AI;
+
 public enum AnimalState
 {
     Idle,
@@ -13,10 +14,13 @@ public class AnimalBase : MonoBehaviour
 {
     public AnimalState currentState = AnimalState.Idle;
     public AnimalData animalData;
-    [HideInInspector] public Transform player;   
+    [HideInInspector] public Transform player;
+
     [SerializeField] private Animator animator;
-    [SerializeField] private float turnSharpness = 8f;   
-    [SerializeField] private float deathPush = 2f;       
+    [SerializeField] private float turnSharpness = 8f;   // higher = snappier, lower = heavier
+    [SerializeField] private float deathPush = 2f;       // strength of the shove when the animal dies
+    [SerializeField] private float roamAfterFleeDelay = 2f; 
+
     protected float alertTimer;
     protected float reactionDelay;
     protected Vector3 moveStartPosition;
@@ -29,16 +33,21 @@ public class AnimalBase : MonoBehaviour
     private bool hasRoamTarget;
     private float roamPauseTimer;
 
+    private float stoppedTimer;        
+    private bool roamingAfterFlee;     
+    private bool isPanicking;          
+    private float nextPanicPathTime;   
+
     private Vector3 originalScale;
     private Renderer[] renderers;
     private Rigidbody[] ragdollBodies;
 
     private float nextPlayerSearchTime;
     private GameObject playerObject;
-    private IPlayerInfo playerInfo;      
+    private IPlayerInfo playerInfo;
 
-    private NavMeshAgent agent;          
-    
+    private NavMeshAgent agent;
+
     private bool HasAnimation
     {
         get { return animator != null && animator.runtimeAnimatorController != null; }
@@ -46,16 +55,21 @@ public class AnimalBase : MonoBehaviour
 
     public bool CanBeCollected => currentState == AnimalState.Down;
 
+    protected virtual bool CanPanic
+    {
+        get { return true; }
+    }
+
     // ---------- Player link ----------
 
     protected bool EnsurePlayer()
     {
-        // 1. link to the player 
+        // 1. link to the player (searches at most twice per second)
         if (playerObject == null)
         {
             if (player != null)
             {
-                playerObject = player.gameObject;      
+                playerObject = player.gameObject;
             }
             else
             {
@@ -85,6 +99,15 @@ public class AnimalBase : MonoBehaviour
         get { return playerInfo != null && playerInfo.RifleUp; }
     }
 
+    // Freezes the player for a few seconds (the buck's hit).
+    protected void StunPlayer(float seconds)
+    {
+        if (playerInfo != null)
+        {
+            playerInfo.Stun(seconds);
+        }
+    }
+    
     protected virtual float GetTriggerDistance()
     {
         switch (CurrentStance)
@@ -95,7 +118,7 @@ public class AnimalBase : MonoBehaviour
         }
     }
 
-    
+    // The GDD rule: on foot = mounted - 3 m, crouched = another -2 m, never under 2 m.
     protected float AdjustForStance(float mountedDistance)
     {
         switch (CurrentStance)
@@ -125,11 +148,10 @@ public class AnimalBase : MonoBehaviour
             body.isKinematic = true;
         }
 
-
         agent = GetComponent<NavMeshAgent>();
         if (agent != null)
         {
-            agent.updateRotation = false;
+            agent.updateRotation = false;   // our FaceDirection handles the rotation
             agent.speed = animalData.walkSpeed;
         }
 
@@ -145,7 +167,7 @@ public class AnimalBase : MonoBehaviour
     void Update()
     {
         if (currentState == AnimalState.Down) return;
-        if (!EnsurePlayer()) return;    
+        if (!EnsurePlayer()) return;    // wait until the generated player exists
 
         // IDLE: roam around, and wait for a trigger
         if (currentState == AnimalState.Idle)
@@ -154,7 +176,7 @@ public class AnimalBase : MonoBehaviour
             {
                 currentState = AnimalState.Alert;
                 alertTimer = 0f;
-                ReleaseAgent();    
+                ReleaseAgent();
                 Debug.Log(animalData.animalName + " is now alert!");
             }
             else
@@ -176,6 +198,11 @@ public class AnimalBase : MonoBehaviour
 
                 moveStartPosition = transform.position;
                 currentState = AnimalState.Moving;
+
+                stoppedTimer = 0f;
+                roamingAfterFlee = false;
+                isPanicking = false;
+
                 Debug.Log(animalData.animalName + " starts moving!");
             }
         }
@@ -193,7 +220,82 @@ public class AnimalBase : MonoBehaviour
             }
         }
 
+        if (currentState == AnimalState.Stopped)
+        {
+            // the player is inside the trigger zone: it runs, and keeps running while he stays inside
+            if (CanPanic && CheckTrigger())
+            {
+                Panic();
+            }
+            else
+            {
+                // the player left the zone: it stops running right away
+                if (isPanicking) CalmDown();
+
+                stoppedTimer += Time.deltaTime;
+                if (stoppedTimer >= roamAfterFleeDelay)
+                {
+                    if (!roamingAfterFlee)
+                    {
+                        roamingAfterFlee = true;
+                        spawnPosition = transform.position;   // roam around where it stopped
+                        hasRoamTarget = false;
+                        roamPauseTimer = 0f;
+                        ResumeAgent();
+                    }
+
+                    Roam();
+                }
+            }
+        }
+
         UpdateMovementEffects();
+    }
+
+    // ---------- Panic (NEW) ----------
+
+    // Runs away from the player. Called every frame while the player is inside the zone.
+    private void Panic()
+    {
+        isPanicking = true;
+        ResumeAgent();      // no effect if the agent is already active or there is no NavMesh
+
+        Vector3 away = transform.position - player.position;
+        away.y = 0f;
+        away.Normalize();
+
+        // with an active agent: it runs around obstacles
+        if (agent != null && agent.enabled && agent.isOnNavMesh)
+        {
+            if (Time.time >= nextPanicPathTime)
+            {
+                nextPanicPathTime = Time.time + 0.2f;   // no need to recompute the path every frame
+
+                Vector3 wanted = transform.position + away * 6f;
+                if (NavMesh.SamplePosition(wanted, out NavMeshHit hit, 4f, NavMesh.AllAreas))
+                {
+                    agent.speed = animalData.runSpeed;
+                    agent.SetDestination(hit.position);
+                }
+            }
+            return;     // cornered: it stays put
+        }
+
+        // without an agent: straight run
+        transform.position += away * animalData.runSpeed * Time.deltaTime;
+    }
+
+    // The player is out of the zone: stop running, rest, then roam again.
+    private void CalmDown()
+    {
+        isPanicking = false;
+        stoppedTimer = 0f;          // it rests again before roaming
+        roamingAfterFlee = false;   // the roaming restarts around where it calmed down
+
+        if (agent != null && agent.enabled && agent.isOnNavMesh)
+        {
+            agent.ResetPath();      // the agent stops right now
+        }
     }
 
     // ---------- Roaming ----------
@@ -206,20 +308,23 @@ public class AnimalBase : MonoBehaviour
 
     protected virtual void Roam()
     {
-        if (animalData.roamRadius <= 0f) return;   
+        if (animalData.roamRadius <= 0f) return;    // roaming disabled for this animal
 
+        // resting between two walks
         if (roamPauseTimer > 0f)
         {
             roamPauseTimer -= Time.deltaTime;
             return;
         }
 
+        // with a NavMesh: the agent walks around obstacles
         if (agent != null && agent.enabled && agent.isOnNavMesh)
         {
             RoamWithAgent();
             return;
         }
 
+        // without a NavMesh: straight walk
         if (!hasRoamTarget)
         {
             Vector2 offset = Random.insideUnitCircle * animalData.roamRadius;
@@ -238,7 +343,6 @@ public class AnimalBase : MonoBehaviour
         }
     }
 
-    
     private void RoamWithAgent()
     {
         if (!hasRoamTarget)
@@ -246,7 +350,7 @@ public class AnimalBase : MonoBehaviour
             Vector2 offset = Random.insideUnitCircle * animalData.roamRadius;
             Vector3 wanted = GetRoamCenter() + new Vector3(offset.x, 0f, offset.y);
 
-           
+            // snap the wanted point onto the NavMesh
             if (NavMesh.SamplePosition(wanted, out NavMeshHit hit, 5f, NavMesh.AllAreas))
             {
                 agent.speed = animalData.walkSpeed;
@@ -256,7 +360,7 @@ public class AnimalBase : MonoBehaviour
             return;
         }
 
-        
+        // arrived (or the path is impossible): rest, then choose a new point
         bool arrived = !agent.pathPending && agent.remainingDistance <= agent.stoppingDistance + 0.1f;
         if (arrived || agent.pathStatus == NavMeshPathStatus.PathInvalid)
         {
@@ -265,7 +369,7 @@ public class AnimalBase : MonoBehaviour
         }
     }
 
-    
+    // Gives the movement back to our scripts (flee, ragdoll).
     private void ReleaseAgent()
     {
         if (agent != null && agent.enabled)
@@ -276,6 +380,19 @@ public class AnimalBase : MonoBehaviour
             }
             agent.enabled = false;
         }
+    }
+
+    private void ResumeAgent()
+    {
+        if (agent == null || agent.enabled) return;
+
+        if (NavMesh.SamplePosition(transform.position, out NavMeshHit hit, 2f, NavMesh.AllAreas))
+        {
+            agent.enabled = true;
+            agent.Warp(hit.position);
+            agent.speed = animalData.walkSpeed;
+        }
+        // else: the animal is off the NavMesh, and it falls back to straight movement
     }
 
     // ---------- Movement effects ----------
@@ -383,7 +500,7 @@ public class AnimalBase : MonoBehaviour
         return away.normalized;
     }
 
-    // ---------- Carrying // ----------
+    // ---------- Carrying (added by the team) ----------
 
     public void AttachTo(Transform parent)
     {
@@ -425,7 +542,7 @@ public class AnimalBase : MonoBehaviour
         if (currentState == AnimalState.Down) return;
 
         currentState = AnimalState.Down;
-        ReleaseAgent();     
+        ReleaseAgent();
 
         // animation if the prefab has one, ragdoll otherwise
         if (HasAnimation)
@@ -467,7 +584,7 @@ public class AnimalBase : MonoBehaviour
             }
             ragdollBodies[0].AddForce(push, ForceMode.Impulse);
 
-         
+            // a single body (no bones): tip it over
             if (ragdollBodies.Length == 1)
             {
                 ragdollBodies[0].AddTorque(Random.insideUnitSphere * deathPush, ForceMode.Impulse);
