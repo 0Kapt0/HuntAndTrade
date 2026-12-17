@@ -31,7 +31,9 @@ public class WeaponData : ScriptableObject
     [SerializeField] private SoundData dryFireSound;
     [SerializeField] private SoundData drawSound;
     [SerializeField] private SoundData holsterSound;
+    [SerializeField] private SoundData chickChickSound;
     [SerializeField] private SoundData reloadSound;
+    [SerializeField] private SoundData aimSound;
 
     [Header("Debug")]
     [SerializeField] private float shotEffectDuration = 0.07f;
@@ -54,6 +56,7 @@ public class WeaponData : ScriptableObject
     public SoundData DryFireSound => dryFireSound;
     public SoundData DrawSound => drawSound;
     public SoundData HolsterSound => holsterSound;
+    public SoundData ChickChickSound => chickChickSound;
     public SoundData ReloadSound => reloadSound;
-
+    public SoundData AimSound => aimSound;
 }

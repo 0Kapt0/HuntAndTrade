@@ -11,6 +11,8 @@ public class SoundsManagerScript : MonoBehaviour
     public AudioMixerGroup SFXGroup;
     public AudioMixerGroup ambienceGroup;
 
+    [HideInInspector] public AudioSource globalSource;
+
     void Awake()
     {
         if (instance != null && instance != this)
@@ -20,14 +22,9 @@ public class SoundsManagerScript : MonoBehaviour
         }
 
         instance = this;
-    }
 
-    public AudioSource InitAudioSource(AudioMixerGroup group)
-    {
-        AudioSource source = gameObject.AddComponent<AudioSource>();
-        source.outputAudioMixerGroup = group;
-
-        return source;
+        globalSource = gameObject.AddComponent<AudioSource>();
+        globalSource.outputAudioMixerGroup = SFXGroup;
     }
 
     public void PlayMusic(AudioSource source, AudioClip clip, bool isLooping = true)
@@ -46,6 +43,7 @@ public class SoundsManagerScript : MonoBehaviour
 
     public void PlaySFX(AudioSource source, AudioClip clip)
     {
+        if (source == null) return;
         source.PlayOneShot(clip);
     }
 

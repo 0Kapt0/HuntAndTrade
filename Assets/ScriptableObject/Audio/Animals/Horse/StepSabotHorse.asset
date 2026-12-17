@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9518e0c8e97de1142838dfd1d6999864, type: 3}
+  m_Name: StepSabotHorse
+  m_EditorClassIdentifier: Assembly-CSharp::SoundData
+  clips:
+  - {fileID: 8300000, guid: b40b941794b18dd4eba603c9a784b5ef, type: 3}
+  - {fileID: 8300000, guid: ba82099fabe314b4c8889ef9447cd8e8, type: 3}
+  - {fileID: 8300000, guid: c3df54d86fa17ae4083825a80a5033e6, type: 3}
+  - {fileID: 8300000, guid: 9d9af33a8ad9c4e44b23fc2331beab34, type: 3}
+  - {fileID: 8300000, guid: c0100f1e2ffd60f42a1ecad82c125d96, type: 3}
+  - {fileID: 8300000, guid: b50f89271ec2f724da3ed337819cf0bd, type: 3}
+  volume: 0.5
+  volumeVariation: 0.2
+  pitch: 1
+  pitchVariation: 0.2
+  spatialBlend: 0
+  minimumDistance: 1
+  maximumDistance: 20

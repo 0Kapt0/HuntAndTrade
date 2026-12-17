@@ -152,6 +152,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: WindowDisplay, Assembly-CSharp
       objectReference: {fileID: 0}
+    - target: {fileID: 333695189728095251, guid: 9c0f96b4eec641c40bbf37fae54209cf, type: 3}
+      propertyPath: soundData
+      value: 
+      objectReference: {fileID: 11400000, guid: 779641d9773d7624abe923e40e00a687, type: 2}
     - target: {fileID: 362040934207757727, guid: 9c0f96b4eec641c40bbf37fae54209cf, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -252,6 +256,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1711224492584367200, guid: 9c0f96b4eec641c40bbf37fae54209cf, type: 3}
+      propertyPath: soundData
+      value: 
+      objectReference: {fileID: 11400000, guid: 779641d9773d7624abe923e40e00a687, type: 2}
     - target: {fileID: 1821315554676194055, guid: 9c0f96b4eec641c40bbf37fae54209cf, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -384,6 +392,10 @@ PrefabInstance:
       propertyPath: m_Size
       value: 0.3343643
       objectReference: {fileID: 0}
+    - target: {fileID: 3262721661271926876, guid: 9c0f96b4eec641c40bbf37fae54209cf, type: 3}
+      propertyPath: soundData
+      value: 
+      objectReference: {fileID: 11400000, guid: 779641d9773d7624abe923e40e00a687, type: 2}
     - target: {fileID: 3329629854881629534, guid: 9c0f96b4eec641c40bbf37fae54209cf, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -712,6 +724,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5729894670776428841, guid: 9c0f96b4eec641c40bbf37fae54209cf, type: 3}
+      propertyPath: soundData
+      value: 
+      objectReference: {fileID: 11400000, guid: 779641d9773d7624abe923e40e00a687, type: 2}
     - target: {fileID: 5799397155556123796, guid: 9c0f96b4eec641c40bbf37fae54209cf, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1
@@ -820,6 +836,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -355.035
       objectReference: {fileID: 0}
+    - target: {fileID: 7091924199164039115, guid: 9c0f96b4eec641c40bbf37fae54209cf, type: 3}
+      propertyPath: soundData
+      value: 
+      objectReference: {fileID: 11400000, guid: 779641d9773d7624abe923e40e00a687, type: 2}
     - target: {fileID: 7095962274777184900, guid: 9c0f96b4eec641c40bbf37fae54209cf, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1
@@ -844,6 +864,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -955.09503
       objectReference: {fileID: 0}
+    - target: {fileID: 7156104501851645153, guid: 9c0f96b4eec641c40bbf37fae54209cf, type: 3}
+      propertyPath: soundData
+      value: 
+      objectReference: {fileID: 11400000, guid: 779641d9773d7624abe923e40e00a687, type: 2}
     - target: {fileID: 7168620131774915407, guid: 9c0f96b4eec641c40bbf37fae54209cf, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -896,6 +920,10 @@ PrefabInstance:
       propertyPath: _blinkingTime
       value: 0.5
       objectReference: {fileID: 0}
+    - target: {fileID: 7508672583469885879, guid: 9c0f96b4eec641c40bbf37fae54209cf, type: 3}
+      propertyPath: soundData
+      value: 
+      objectReference: {fileID: 11400000, guid: 779641d9773d7624abe923e40e00a687, type: 2}
     - target: {fileID: 7695162291189508027, guid: 9c0f96b4eec641c40bbf37fae54209cf, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -920,6 +948,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7926347950622180943, guid: 9c0f96b4eec641c40bbf37fae54209cf, type: 3}
+      propertyPath: soundData
+      value: 
+      objectReference: {fileID: 11400000, guid: 779641d9773d7624abe923e40e00a687, type: 2}
     - target: {fileID: 8100954918070954851, guid: 9c0f96b4eec641c40bbf37fae54209cf, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1
