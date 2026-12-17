@@ -12,7 +12,7 @@ public class PlayerInfoProvider : MonoBehaviour, IPlayerInfo
         get
         {
             if (playerController.IsMounted) return PlayerStance.Mounted;
-
+            if (playerController.IsCrouching) return PlayerStance.Crouched;   // NEW
             return PlayerStance.Standing;
         }
     }
@@ -24,7 +24,12 @@ public class PlayerInfoProvider : MonoBehaviour, IPlayerInfo
 
     public Transform DetectionPoint
     {
-       
         get { return playerController.IsMounted ? horse : transform; }
+    }
+
+    // NEW
+    public void Stun(float seconds)
+    {
+        playerController.Stun(seconds);
     }
 }

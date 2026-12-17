@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class QuestManager : MonoBehaviour
 {
+    [SerializeField] AnimalManager animalManager;
+
     // Catalogue of every quest in the game
     [SerializeField] private List<QuestSO> allQuests = new List<QuestSO>();
 
@@ -68,6 +70,8 @@ public class QuestManager : MonoBehaviour
         if (!HasActiveQuest) return;
 
         var quest = currentQuest;
+        completedQuestIds.Add(quest.Definition.QuestId);
+        animalManager.DestroyAnimals();
         ClearCurrent();
         QuestAbandoned?.Invoke(quest);
     }
@@ -98,6 +102,8 @@ public class QuestManager : MonoBehaviour
 
     private void HandleFailed(RuntimeQuestData quest)
     {
+        completedQuestIds.Add(quest.Definition.QuestId);
+        animalManager.DestroyAnimals();
         ClearCurrent();
         QuestFailed?.Invoke(quest);
     }

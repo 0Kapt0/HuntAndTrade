@@ -339,4 +339,17 @@ public class PlayerController : MonoBehaviour
     {
         KeyBindingStorage.Load(controls.asset);
     }
+
+    public void StopImmediately()
+    {
+        moveInput = Vector2.zero;
+        IsSprinting = false;
+        animator.SetFloat("Speed", 0f);
+
+        if (!body.isKinematic)
+        {
+            body.linearVelocity = Vector3.zero;
+            body.angularVelocity = Vector3.zero;
+        }
+    }
 }

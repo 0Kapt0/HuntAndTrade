@@ -13,6 +13,8 @@ public class AnimalManager : MonoBehaviour
     [SerializeField] private List<AnimalData> animalsDataList;
     [SerializeField] private List<Biomes> biomeList;
 
+    private List<GameObject> spawnedAnimals = new List<GameObject>();
+
     private readonly Dictionary<HuntedAnimal, AnimalData> animalsByType = new Dictionary<HuntedAnimal, AnimalData>();
     private readonly Dictionary<BiomeType, List<Transform>> spawnPointsByBiome = new Dictionary<BiomeType, List<Transform>>();
 
@@ -55,7 +57,7 @@ public class AnimalManager : MonoBehaviour
                 continue;
             }
 
-            for (int i = 0; i < objective.Required; i++)
+            for (int i = 0; i < objective.Required + 2; i++)
                 SpawnAnimal(objective.Animal, points);
         }
     }
@@ -70,6 +72,14 @@ public class AnimalManager : MonoBehaviour
         }
 
         Transform point = points[Random.Range(0, points.Count)];
-        Instantiate(data.animalPrefab, point.position, point.rotation);
+        GameObject animalOBJ = Instantiate(data.animalPrefab, point.position, point.rotation);
+        spawnedAnimals.Add(animalOBJ);
+    }
+
+    public void DestroyAnimals()
+    {
+        foreach (var animal in spawnedAnimals)
+            Destroy(animal);
+        spawnedAnimals.Clear();
     }
 }
