@@ -6,6 +6,7 @@ public class HorseController : MonoBehaviour
     [Header("Movement")]
     [SerializeField] private float maxForwardSpeed = 6f;
     [SerializeField] private float maxReverseSpeed = 2f;
+    [SerializeField] private float walksSpeed = 2f;
     [SerializeField] private float accelerationDuration = 1.5f;
     [SerializeField] private float coastDuration = 1f;
     [SerializeField] private float brakeDeceleration = 8f;
@@ -90,20 +91,41 @@ public class HorseController : MonoBehaviour
         float reverseAcceleration = maxReverseSpeed / accelerationDuration;
         float step = Time.fixedDeltaTime;
 
-        if (moveInput.y > 0.1f)
+        if (controls.Player.Sprint.IsPressed())
         {
-            float rate = currentSpeed < 0f ? brakeDeceleration : acceleration;
-            currentSpeed = Mathf.MoveTowards(currentSpeed, maxForwardSpeed, rate * step);
-        }
-        else if (moveInput.y < -0.1f)
-        {
-            float rate = currentSpeed > 0f ? brakeDeceleration : reverseAcceleration;
-            currentSpeed = Mathf.MoveTowards(currentSpeed, -maxReverseSpeed, rate * step);
+            if (moveInput.y > 0.1f)
+            {
+                float rate = currentSpeed < 0f ? brakeDeceleration : acceleration;
+                currentSpeed = Mathf.MoveTowards(currentSpeed, maxForwardSpeed, rate * step);
+            }
+            else if (moveInput.y < -0.1f)
+            {
+                float rate = currentSpeed > 0f ? brakeDeceleration : reverseAcceleration;
+                currentSpeed = Mathf.MoveTowards(currentSpeed, -maxReverseSpeed, rate * step);
+            }
+            else
+            {
+                currentSpeed = Mathf.MoveTowards(currentSpeed, 0f, coastDeceleration * step);
+            }
         }
         else
         {
-            currentSpeed = Mathf.MoveTowards(currentSpeed, 0f, coastDeceleration * step);
+            if (moveInput.y > 0.1f)
+            {
+                float rate = currentSpeed < 0f ? brakeDeceleration : acceleration;
+                currentSpeed = Mathf.MoveTowards(currentSpeed, walksSpeed, rate * step);
+            }
+            else if (moveInput.y < -0.1f)
+            {
+                float rate = currentSpeed > 0f ? brakeDeceleration : reverseAcceleration;
+                currentSpeed = Mathf.MoveTowards(currentSpeed, walksSpeed, rate * step);
+            }
+            else
+            {
+                currentSpeed = Mathf.MoveTowards(currentSpeed, 0f, coastDeceleration * step);
+            }
         }
+
     }
 
     private void ApplySteering()
