@@ -138,6 +138,32 @@ public class MountController : MonoBehaviour
             Physics.SyncTransforms();
         }
     }
+
+    public void StopMovement()
+    {
+        player.StopImmediately();
+        horse.StopImmediately();
+    }
+
+    public void TeleportToSpawn(Transform playerSpawnPoint, Transform horseSpawnPoint)
+    {
+        TeleportBody(horse.GetComponent<Rigidbody>(), horseSpawnPoint);
+        TeleportBody(playerBody, isMounted ? saddlePoint : playerSpawnPoint);
+    }
+
+    private void TeleportBody(Rigidbody targetBody, Transform destination)
+    {
+        RigidbodyInterpolation previousInterpolation = targetBody.interpolation;
+        targetBody.interpolation = RigidbodyInterpolation.None;
+
+        targetBody.position = destination.position;
+        targetBody.rotation = destination.rotation;
+        targetBody.transform.SetPositionAndRotation(destination.position, destination.rotation);
+        Physics.SyncTransforms();
+
+        targetBody.interpolation = previousInterpolation;
+    }
+
     private void ReloadBindings()
     {
         KeyBindingStorage.Load(controls.asset);
