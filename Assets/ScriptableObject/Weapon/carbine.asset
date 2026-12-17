@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: carbine
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
   displayName: Carbine
-  damage: 1
-  range: 9
+  damage: 100
+  range: 14
   hitForce: 100
   fireInterval: 1.5
   drawDuration: 1.2
