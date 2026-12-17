@@ -27,7 +27,6 @@ public class Badger : AnimalBase
 
             if (Vector3.Distance(transform.position, moveStartPosition) >= bluffDistance)
             {
-                SoundsManagerScript.instance.PlaySFX();
                 bluffDone = true;
             }
             return; 
