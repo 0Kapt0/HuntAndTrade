@@ -260,6 +260,10 @@ PrefabInstance:
       propertyPath: soundData
       value: 
       objectReference: {fileID: 11400000, guid: 779641d9773d7624abe923e40e00a687, type: 2}
+    - target: {fileID: 1733123733764912439, guid: 9c0f96b4eec641c40bbf37fae54209cf, type: 3}
+      propertyPath: m_text
+      value: MAIN MENU
+      objectReference: {fileID: 0}
     - target: {fileID: 1821315554676194055, guid: 9c0f96b4eec641c40bbf37fae54209cf, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
