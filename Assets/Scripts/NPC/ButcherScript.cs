@@ -24,9 +24,11 @@ public class ButcherScript : MonoBehaviour, IInteractable
     [SerializeField, TextArea] private string ammoDialogue;
 
     [Header("End of game")]
+    [SerializeField] private EndScreen endScreen;
     [SerializeField] private List<Dialogue> endGameDialogues;
 
     private bool playerNeedsAmmo = false;
+    private bool isEndDialogue = false;
 
     private bool isTalking;
     private PlayerDialogueLock playerLock;
@@ -103,6 +105,7 @@ public class ButcherScript : MonoBehaviour, IInteractable
         if (next == null)
         {
             // No quest left to give
+            isEndDialogue = true;
             SayEndDialogue();
             return;
         }
@@ -119,15 +122,15 @@ public class ButcherScript : MonoBehaviour, IInteractable
 
     private void SayEndDialogue()
     {
-        //if ()
-        //Talk(new[] { new Dialogue { dialogue = endGameDialogues[0].dialogue, playerDialogue = true },
-        //             new Dialogue { dialogue = endGameDialogues[1].dialogue, playerDialogue = false } }, null);
-        //else if ()
-        //Talk(new[] { new Dialogue { dialogue = endGameDialogues[2].dialogue, playerDialogue = true },
-        //             new Dialogue { dialogue = endGameDialogues[3].dialogue, playerDialogue = false } }, null);
-        //else
-        //Talk(new[] { new Dialogue { dialogue = endGameDialogues[4].dialogue, playerDialogue = true },
-        //             new Dialogue { dialogue = endGameDialogues[5].dialogue, playerDialogue = false } }, null);
+        if (endScreen.GetQuestsCompleted == 12)
+        Talk(new[] { new Dialogue { dialogue = endGameDialogues[0].dialogue, playerDialogue = true },
+                     new Dialogue { dialogue = endGameDialogues[1].dialogue, playerDialogue = false } }, null);
+        else if (endScreen.GetQuestsCompleted >= 9)
+        Talk(new[] { new Dialogue { dialogue = endGameDialogues[2].dialogue, playerDialogue = true },
+                     new Dialogue { dialogue = endGameDialogues[3].dialogue, playerDialogue = false } }, null);
+        else
+        Talk(new[] { new Dialogue { dialogue = endGameDialogues[4].dialogue, playerDialogue = true },
+                     new Dialogue { dialogue = endGameDialogues[5].dialogue, playerDialogue = false } }, null);
     }
 
     private void SayLoop()
@@ -167,6 +170,8 @@ public class ButcherScript : MonoBehaviour, IInteractable
             DialogueUI.lineStarted -= HandleLineStarted;
 
             // Give the control back to the player
+            endScreen.SetTalkedButcher(true);
+
             if (playerLock != null)
                 playerLock.Unlock();
 
