@@ -321,15 +321,15 @@ LODGroup:
   m_AnimateCrossFading: 0
   m_LastLODIsBillboard: 0
   m_LODs:
-  - screenRelativeHeight: 0.14930135
+  - screenRelativeHeight: 0.5018942
     fadeTransitionWidth: 0.1
     renderers:
     - renderer: {fileID: 701419176071098838}
-  - screenRelativeHeight: 0.051724106
+  - screenRelativeHeight: 0.19944641
     fadeTransitionWidth: 0.1
     renderers:
     - renderer: {fileID: 1557191909856937581}
-  - screenRelativeHeight: 0.01
+  - screenRelativeHeight: 0.054363325
     fadeTransitionWidth: 0.1
     renderers:
     - renderer: {fileID: 7726420350789803330}
@@ -368,8 +368,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshModifier
   m_SerializedVersion: 0
-  m_OverrideArea: 0
-  m_Area: 0
+  m_OverrideArea: 1
+  m_Area: 1
   m_OverrideGenerateLinks: 0
   m_GenerateLinks: 0
   m_IgnoreFromBuild: 0

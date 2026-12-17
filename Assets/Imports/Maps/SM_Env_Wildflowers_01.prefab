@@ -57,7 +57,7 @@ LODGroup:
     fadeTransitionWidth: 0.1
     renderers:
     - renderer: {fileID: 2309880613251582699}
-  - screenRelativeHeight: 0.0052238298
+  - screenRelativeHeight: 0.013946787
     fadeTransitionWidth: 0.1
     renderers:
     - renderer: {fileID: 3985497998431930066}

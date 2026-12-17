@@ -56,6 +56,10 @@ MonoBehaviour:
   animator: {fileID: 0}
   turnSharpness: 8
   deathPush: 2
+  walkingSoundData: {fileID: 11400000, guid: 920642f5f3ec64a4b8b85788d166aaf1, type: 2}
+  crySoundData: {fileID: 11400000, guid: 2787a6667a13bfb4c8368f26f8204779, type: 2}
+  dyingSoundData: {fileID: 11400000, guid: 52aae71e0424bf54889f65636833cda8, type: 2}
+  stepDistance: 0.1
   searchRadius: 25
   rockStopDistance: 1.5
   bluffDistance: 1
@@ -71,7 +75,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf27512020bc9ef47b27d139e9866e2d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShootableAnimal
-  currentHealth: 3
+  currentHealth: 1
 --- !u!114 &6539106636962986283
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -129,10 +133,10 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
+  m_UseGravity: 0
   m_IsKinematic: 1
   m_Interpolate: 0
-  m_Constraints: 0
+  m_Constraints: 64
   m_CollisionDetection: 0
 --- !u!65 &-2142823654807055276
 BoxCollider:

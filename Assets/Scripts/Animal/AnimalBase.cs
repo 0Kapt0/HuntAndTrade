@@ -13,10 +13,10 @@ public class AnimalBase : MonoBehaviour
 {
     public AnimalState currentState = AnimalState.Idle;
     public AnimalData animalData;
-    [HideInInspector] public Transform player;   
+    [HideInInspector] public Transform player;
     [SerializeField] private Animator animator;
-    [SerializeField] private float turnSharpness = 8f;   
-    [SerializeField] private float deathPush = 2f;       
+    [SerializeField] private float turnSharpness = 8f;
+    [SerializeField] private float deathPush = 2f;
     protected float alertTimer;
     protected float reactionDelay;
     protected Vector3 moveStartPosition;
@@ -39,9 +39,17 @@ public class AnimalBase : MonoBehaviour
 
     private NavMeshAgent agent;
 
-    // Sound Part
-    [HideInInspector] public AudioSource source;
+    [Header("Sounds")]
+    private AudioSource sourceCry;
+    private AudioSource sourceDie;
+    private AudioSource sourceWalk;
+    public SoundData walkingSoundData;
+    public SoundData crySoundData;
+    public SoundData dyingSoundData;
+    public float stepDistance = 0.1f; // pour la distance entre les sons des bruits de pas
     private float distanceSinceLastStep;
+    private float cryTimer;
+    private float nextCryDelay;
 
     private bool HasAnimation
     {
@@ -112,8 +120,24 @@ public class AnimalBase : MonoBehaviour
 
     // ---------- Life cycle ----------
 
+    private AudioSource InitSounds(SoundData data)
+    {
+        AudioSource source = gameObject.AddComponent<AudioSource>();
+
+        source.outputAudioMixerGroup = SoundsManagerScript.instance.SFXGroup;
+        data.SetAllDatas(source);
+
+        return source;
+    }
+
     protected virtual void Start()
     {
+        sourceCry = InitSounds(crySoundData);
+        sourceDie = InitSounds(dyingSoundData);
+        sourceWalk = InitSounds(walkingSoundData);
+
+        nextCryDelay = Random.Range(5f, 15f);
+
         if (animator == null)
         {
             animator = GetComponentInChildren<Animator>();
@@ -149,6 +173,16 @@ public class AnimalBase : MonoBehaviour
     void Update()
     {
         if (currentState == AnimalState.Down) return;
+
+        cryTimer += Time.deltaTime;
+
+        if (cryTimer >= nextCryDelay)
+        {
+            PlayCrySound();
+            cryTimer = 0;
+            nextCryDelay = Random.Range(5, 15);
+        }
+
         if (!EnsurePlayer()) return;    
 
         // IDLE: roam around, and wait for a trigger
@@ -159,7 +193,7 @@ public class AnimalBase : MonoBehaviour
                 currentState = AnimalState.Alert;
                 alertTimer = 0f;
                 ReleaseAgent();    
-                Debug.Log(animalData.animalName + " is now alert!");
+                //Debug.Log(animalData.animalName + " is now alert!");
             }
             else
             {
@@ -180,7 +214,7 @@ public class AnimalBase : MonoBehaviour
 
                 moveStartPosition = transform.position;
                 currentState = AnimalState.Moving;
-                Debug.Log(animalData.animalName + " starts moving!");
+                //Debug.Log(animalData.animalName + " starts moving!");
             }
         }
 
@@ -193,7 +227,7 @@ public class AnimalBase : MonoBehaviour
             if (distanceRun >= animalData.runDistance)
             {
                 currentState = AnimalState.Stopped;
-                Debug.Log(animalData.animalName + " has stopped.");
+                //Debug.Log(animalData.animalName + " has stopped.");
             }
         }
 
@@ -430,7 +464,10 @@ public class AnimalBase : MonoBehaviour
         if (currentState == AnimalState.Down) return;
 
         currentState = AnimalState.Down;
-        ReleaseAgent();     
+        ReleaseAgent();
+
+        Debug.Log("Animal touché : lecture du son de mort");
+        PlayDyingSound();
 
         // animation if the prefab has one, ragdoll otherwise
         if (HasAnimation)
@@ -442,7 +479,7 @@ public class AnimalBase : MonoBehaviour
             Ragdoll();
         }
 
-        Debug.Log(animalData.animalName + " is down!");
+        //Debug.Log(animalData.animalName + " is down!");
     }
 
     protected virtual void Ragdoll()
@@ -495,12 +532,12 @@ public class AnimalBase : MonoBehaviour
     // Sound Function
     private void PlayCrySound()
     {
-        SoundsManagerScript.instance.PlaySFX(source, animalData.crySoundData.PickClip());
+        SoundsManagerScript.instance.PlaySFX(sourceCry, crySoundData.PickClip());
     }
 
     private void PlayDyingSound()
     {
-
+        SoundsManagerScript.instance.PlaySFX(sourceDie, dyingSoundData.PickClip());
     }
 
     private void PlayFootstepsSound(float speed)
@@ -513,10 +550,12 @@ public class AnimalBase : MonoBehaviour
 
         distanceSinceLastStep += speed * Time.deltaTime;
 
-        if (distanceSinceLastStep >= animalData.stepDistance)
+        if (distanceSinceLastStep >= stepDistance)
         {
-            distanceSinceLastStep -= animalData.stepDistance;
-            FootStepsManager.instance.SurfaceDetection(transform.position, source);
+            distanceSinceLastStep -= stepDistance;
+            int rand = Random.Range(0, walkingSoundData.Clips.Length);
+            SoundsManagerScript.instance.PlaySFX(sourceWalk, walkingSoundData.Clips[rand]);
+            //Debug.Log(animalData.walkingSoundData.Clips[rand]);
         }
     }
 

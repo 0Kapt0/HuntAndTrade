@@ -56,6 +56,10 @@ MonoBehaviour:
   animator: {fileID: 7417598414760910555}
   turnSharpness: 8
   deathPush: 2
+  walkingSoundData: {fileID: 11400000, guid: c7dc39a236e81f44bba816a099e0d0a4, type: 2}
+  crySoundData: {fileID: 11400000, guid: e3431b4449499fd4d80b39ba8ee4f47e, type: 2}
+  dyingSoundData: {fileID: 11400000, guid: 7dc037d11b642ce419eccd5de82c331c, type: 2}
+  stepDistance: 0.1
 --- !u!114 &2641660093507788063
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -68,7 +72,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf27512020bc9ef47b27d139e9866e2d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShootableAnimal
-  currentHealth: 3
+  currentHealth: 2
 --- !u!114 &-807581254351838074
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -81,6 +85,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 617840f45a7ce854fb9b8c579bb197f5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnimalInteractable
+  animalName: 6
 --- !u!195 &7836850718337978756
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -125,10 +130,10 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
+  m_UseGravity: 0
   m_IsKinematic: 1
   m_Interpolate: 0
-  m_Constraints: 0
+  m_Constraints: 64
   m_CollisionDetection: 0
 --- !u!65 &1805998501819945439
 BoxCollider:

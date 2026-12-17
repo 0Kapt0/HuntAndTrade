@@ -31,11 +31,4 @@ public class AnimalData : ScriptableObject
     public float closeReactionTime;
     public float stunDuration;
     public bool isLarge = false;
-
-    [Header("Sounds")]
-    public SoundData walkingSoundData;
-    public SoundData crySoundData;
-    public SoundData dyingSoundData;
-    public float stepDistance = 0.1f; // pour la distance entre les sons des bruits de pas
-
 }
