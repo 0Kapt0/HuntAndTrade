@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AnimalData
   animalName: Racoon
   animalType: 3
-  animalPrefab: {fileID: 946400034973962226, guid: eb084f1d6c16b554f8845dc0e63ec159, type: 3}
+  animalPrefab: {fileID: 8205449095474921955, guid: 24cf925e14fa53c45999eeac426e5056, type: 3}
   spawnBiomes: 01000000
   reactionTime: 0.9
   runSpeed: 4

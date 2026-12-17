@@ -5,6 +5,7 @@ using UnityEngine.UI;
 public class Clock : MonoBehaviour
 {
     [Header("clock")]
+    public static Clock Instance;
     [SerializeField] private Image dayNightCircle;
     [SerializeField] private TMP_Text timeText;
 
@@ -28,9 +29,27 @@ public class Clock : MonoBehaviour
     [Header("days")]
     [SerializeField] private int totalDays = 6;
     [SerializeField] private EndScreen endScreen;
+    [SerializeField] private DodoEffect dodoEffect;
 
     private float elapsed;
     private int currentDay;
+    public float GameHoursPerSecond => (endHour - startHour) / dayDuration;
+
+    private void Awake()
+    {
+        Instance = this;
+    }
+
+    public float RealSecondsToGameMinutes(float realSeconds)
+    {
+        return realSeconds * GameHoursPerSecond * 60f;
+    }
+
+    public string FormatAsGameTime(float realSeconds)
+    {
+        int gameMinutes = Mathf.FloorToInt(RealSecondsToGameMinutes(realSeconds));
+        return (gameMinutes / 60) + ":" + (gameMinutes % 60).ToString("00");
+    }
 
     private float GetHour()
     {
@@ -110,6 +129,7 @@ public class Clock : MonoBehaviour
             currentDay++;
             StartDay();
             UpdateDayText();
+            dodoEffect.StartDodoEffect();
         }
         else
         {

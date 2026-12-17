@@ -141,4 +141,14 @@ public class HorseController : MonoBehaviour
         Vector3 forwardVelocity = transform.forward * currentSpeed;
         body.linearVelocity = new Vector3(forwardVelocity.x, body.linearVelocity.y, forwardVelocity.z);
     }
+
+    public void StopImmediately()
+    {
+        currentSpeed = 0f;
+        moveInput = Vector2.zero;
+        horseAnimator.SetFloat("Speed", 0f);
+
+        body.linearVelocity = Vector3.zero;
+        body.angularVelocity = Vector3.zero;
+    }
 }
