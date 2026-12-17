@@ -75,7 +75,7 @@ public class EndScreen : MonoBehaviour
         Cursor.visible = true;
     }
 
-    public bool GetTalkedButcher => talkedToButcher;
+    public void SetTalkedButcher(bool newState) { talkedToButcher = newState; }
 
     public void Restart()
     {

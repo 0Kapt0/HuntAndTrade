@@ -308,4 +308,6 @@ public class PlayerShooting : MonoBehaviour
 
         ChickChick();
     }
+
+    public WeaponAmmo WeaponAmmo => weaponAmmo;
 }

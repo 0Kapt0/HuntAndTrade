@@ -73,8 +73,25 @@ MonoBehaviour:
   animalName: 11
   animator: {fileID: 896864464329138777}
   questManager: {fileID: 0}
+  playerShoot: {fileID: 0}
   loopDialogue: You do not have unlimited, I advise you to start hunting.
   headTarget: {fileID: 7933276417567884306}
+  playerAmmoDialogue: I need more rounds.
+  ammoDialogue: Here you go. Take your time with the next shots.
+  endGameDialogues:
+  - dialogue: Every order filled. I never had to cross a thing off the list.
+    playerDialogue: 0
+  - dialogue: "I\u2019m glad I took my time."
+    playerDialogue: 1
+  - dialogue: A few customers had to leave without their orders, but you got enough
+      of them out on time. Good work.
+    playerDialogue: 0
+  - dialogue: "I\u2019m glad I could help."
+    playerDialogue: 1
+  - dialogue: Too many orders missed their pickup. Some customers went home empty-handed.
+    playerDialogue: 0
+  - dialogue: "I\u2019ll plan the trips better next time."
+    playerDialogue: 1
 --- !u!136 &8748398165892177220
 CapsuleCollider:
   m_ObjectHideFlags: 0
