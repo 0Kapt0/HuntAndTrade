@@ -383,7 +383,7 @@ public class AnimalBase : MonoBehaviour
         return away.normalized;
     }
 
-    // ---------- Carrying (added by the team) ----------
+    // ---------- Carrying // ----------
 
     public void AttachTo(Transform parent)
     {
