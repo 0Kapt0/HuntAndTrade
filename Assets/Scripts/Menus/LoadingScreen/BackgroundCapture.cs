@@ -1,8 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
-using System.IO;
-using UnityEditor.Toolbars;
 
 public class BackgroundCapture : MonoBehaviour
 {
@@ -18,7 +16,9 @@ public class BackgroundCapture : MonoBehaviour
     private IEnumerator CaptureScreen()
     {
         mainMenu.SetActive(false);
+        Debug.Log("Menu disparait");
         yield return new WaitForEndOfFrame();
+        Debug.Log("Image Faite");
 
         Texture2D rawTexture = ScreenCapture.CaptureScreenshotAsTexture();
 
