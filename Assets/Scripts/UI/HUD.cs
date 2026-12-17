@@ -420,7 +420,8 @@ public class HUD : MonoBehaviour
 
             var quest = questManager.CurrentQuest;
             bool warning = quest != null && quest.Definition.HasTimeLimit && quest.TimeRemaining <= 60f;
-            Color color = (warning && Mathf.Repeat(Time.time, 0.5f) < 0.25f) ? Color.red : Color.white;
+            Color normalColor = new Color32(255, 250, 189, 255);
+            Color color = (warning && Mathf.Repeat(Time.time, 0.5f) < 0.25f) ? Color.red : normalColor;
 
             if (questTitle1 != null)
                 questTitle1.color = color;
