@@ -363,6 +363,7 @@ MonoBehaviour:
   buttonText: {fileID: 0}
   hoverColor: {r: 0.13333334, g: 0.21176471, b: 0.105882354, a: 1}
   normalColor: {r: 1, g: 1, b: 1, a: 1}
+  soundData: {fileID: 0}
 --- !u!114 &865057404613968634
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1325,6 +1326,7 @@ MonoBehaviour:
   buttonText: {fileID: 7562013357625592511}
   hoverColor: {r: 0.13333334, g: 0.21176471, b: 0.105882354, a: 1}
   normalColor: {r: 1, g: 1, b: 1, a: 1}
+  soundData: {fileID: 0}
 --- !u!114 &8526027469552359510
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1764,6 +1766,7 @@ MonoBehaviour:
   buttonText: {fileID: 0}
   hoverColor: {r: 0.13333334, g: 0.21176471, b: 0.105882354, a: 1}
   normalColor: {r: 1, g: 1, b: 1, a: 1}
+  soundData: {fileID: 0}
 --- !u!114 &4435442611920372709
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1900,12 +1903,13 @@ MonoBehaviour:
   markersTransform: {fileID: 896500937867937746}
   image: {fileID: 2036620387454210977}
   ReferenceObject: {fileID: 0}
-  Objects: []
+  Objects:
+  - {fileID: 0}
   MarkerPrefab: {fileID: 8807578186190473387, guid: 4e797ceaee6b14310b0af14c0ca77cc1, type: 3}
   CompassSize: {x: 500, y: 40}
   ShownCompassSize: {x: 500, y: 40}
-  MaxRenderDistance: 5
-  MarkerSize: 20
+  MaxRenderDistance: 1000
+  MarkerSize: 40
   MinScale: 0.5
   MaxScale: 2
 --- !u!222 &4122370699822113906
@@ -4436,6 +4440,7 @@ MonoBehaviour:
   buttonText: {fileID: 5767763398207845482}
   hoverColor: {r: 0.13333334, g: 0.21176471, b: 0.105882354, a: 1}
   normalColor: {r: 1, g: 1, b: 1, a: 1}
+  soundData: {fileID: 0}
 --- !u!114 &934198754741092508
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6088,6 +6093,7 @@ MonoBehaviour:
   questManager: {fileID: 0}
   totalDays: 6
   endScreen: {fileID: 995258306534204169}
+  dodoEffect: {fileID: 0}
 --- !u!114 &995258306534204169
 MonoBehaviour:
   m_ObjectHideFlags: 0
