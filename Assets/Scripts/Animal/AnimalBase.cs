@@ -1,5 +1,5 @@
 using UnityEngine;
-using UnityEngine.AI;
+using UnityEngine.AI;   // NEW: for NavMeshAgent
 
 public enum AnimalState
 {
@@ -40,7 +40,7 @@ public class AnimalBase : MonoBehaviour
     private GameObject playerObject;
     private IPlayerInfo playerInfo;      // optional: given by the player side
 
-    private NavMeshAgent agent;     // optional: roaming goes around obstacles if present
+    private NavMeshAgent agent;          // NEW: optional, roaming goes around obstacles if present
 
     // true only if the prefab really has an animation to play
     private bool HasAnimation
@@ -129,19 +129,20 @@ public class AnimalBase : MonoBehaviour
             body.isKinematic = true;
         }
 
+        // NEW: the agent only walks the roaming; our scripts handle the rotation
+        agent = GetComponent<NavMeshAgent>();
+        if (agent != null)
+        {
+            agent.updateRotation = false;
+            agent.speed = animalData.walkSpeed;
+        }
+
         lastPosition = transform.position;
         spawnPosition = transform.position;
 
         if (HasAnimation)
         {
             animator.SetBool("IsDead", false);
-        }
-
-        agent = GetComponent<NavMeshAgent>();
-        if (agent != null)
-        {
-            agent.updateRotation = false;   // our FaceDirection handles the rotation
-            agent.speed = animalData.walkSpeed;
         }
     }
 
@@ -156,8 +157,8 @@ public class AnimalBase : MonoBehaviour
             if (CheckTrigger())
             {
                 currentState = AnimalState.Alert;
-                ReleaseAgent();
                 alertTimer = 0f;
+                ReleaseAgent();     // NEW: from now on our scripts move the animal
                 Debug.Log(animalData.animalName + " is now alert!");
             }
             else
@@ -218,7 +219,7 @@ public class AnimalBase : MonoBehaviour
             return;
         }
 
-        // with a NavMesh: the agent walks around obstacles
+        // NEW: with a NavMesh, the agent walks around obstacles
         if (agent != null && agent.enabled && agent.isOnNavMesh)
         {
             RoamWithAgent();
@@ -244,6 +245,7 @@ public class AnimalBase : MonoBehaviour
         }
     }
 
+    // NEW
     private void RoamWithAgent()
     {
         if (!hasRoamTarget)
@@ -269,12 +271,16 @@ public class AnimalBase : MonoBehaviour
             roamPauseTimer = animalData.roamPauseTime;
         }
     }
-    // Gives the movement back to our scripts (flee, ragdoll).
+
+    // NEW: gives the movement back to our scripts (flee, ragdoll)
     private void ReleaseAgent()
     {
         if (agent != null && agent.enabled)
         {
-            agent.ResetPath();
+            if (agent.isOnNavMesh)
+            {
+                agent.ResetPath();
+            }
             agent.enabled = false;
         }
     }
@@ -426,7 +432,7 @@ public class AnimalBase : MonoBehaviour
         if (currentState == AnimalState.Down) return;
 
         currentState = AnimalState.Down;
-        ReleaseAgent();
+        ReleaseAgent();     // NEW: the agent must not fight the physics
 
         // animation if the prefab has one, ragdoll otherwise
         if (HasAnimation)
@@ -461,14 +467,14 @@ public class AnimalBase : MonoBehaviour
 
         if (ragdollBodies.Length > 0)
         {
-            // CASE 1: the model has a real ragdoll (Rigidbody on its bones): wake them up
+            // CASE 1: Rigidbody on the root and/or on the bones: wake them up
             foreach (Rigidbody body in ragdollBodies)
             {
                 body.isKinematic = false;
             }
             ragdollBodies[0].AddForce(push, ForceMode.Impulse);
-            
-            // a single body (no bones): tip it over, like the simple-model case
+
+            // NEW: a single body (no bones): tip it over
             if (ragdollBodies.Length == 1)
             {
                 ragdollBodies[0].AddTorque(Random.insideUnitSphere * deathPush, ForceMode.Impulse);
@@ -476,7 +482,7 @@ public class AnimalBase : MonoBehaviour
         }
         else
         {
-            // CASE 2: simple model (cube, sphere...): the whole object becomes a physics body
+            // CASE 2: no Rigidbody at all: the whole object becomes a physics body
             if (GetComponentInChildren<Collider>() == null)
             {
                 Debug.LogWarning(animalData.animalName + " has no Collider: it will fall through the floor.");
