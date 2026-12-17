@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class ButcherScript : MonoBehaviour, IInteractable
 {
+    [SerializeField] private InteractableData.AnimalName animalName = InteractableData.AnimalName.None;
     private static readonly int TalkHash = Animator.StringToHash("Talk");
 
     [SerializeField] private Animator animator;
@@ -36,10 +37,7 @@ public class ButcherScript : MonoBehaviour, IInteractable
         return player != null && !isTalking;
     }
 
-    public string GetPrompt(PlayerInteractor player)
-    {
-        return "E Talk to Butcher";
-    }
+    public string GetPrompt(PlayerInteractor player) => InteractableData.ApplyText(animalName);
 
     public void Interact(PlayerInteractor player)
     {
