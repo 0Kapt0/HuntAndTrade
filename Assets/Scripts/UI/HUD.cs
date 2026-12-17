@@ -11,8 +11,7 @@ public class HUD : MonoBehaviour
     public enum CrosshairState
     {
         PlayerUnequipped,
-        PlayerEquipped,
-        Aiming
+        PlayerEquipped
     }
 
     [Header("references")]
@@ -37,7 +36,6 @@ public class HUD : MonoBehaviour
     [Header("crosshair")]
     [SerializeField] private Image crosshairPlayer;
     [SerializeField] private RawImage crosshairHorse;
-    [SerializeField] private RawImage crosshairFocus;
 
     [Header("quests")]
     [SerializeField] private GameObject questPanel;
@@ -101,12 +99,8 @@ public class HUD : MonoBehaviour
     {
         if (playerShooting == null)
             return;
-
-        if (playerShooting.IsAiming)
-        {
-            SetCrosshair(CrosshairState.Aiming);
-        }
-        else if (playerShooting.State != WeaponState.Holstered)
+        
+        if (playerShooting.State != WeaponState.Holstered)
         {
             SetCrosshair(CrosshairState.PlayerEquipped);
         }
@@ -398,9 +392,6 @@ public class HUD : MonoBehaviour
 
         if (crosshairHorse != null)
             crosshairHorse.gameObject.SetActive(state == CrosshairState.PlayerEquipped);
-
-        if (crosshairFocus != null)
-            crosshairFocus.gameObject.SetActive(state == CrosshairState.Aiming);
     }
 
     public void ReloadBindings()
@@ -420,7 +411,8 @@ public class HUD : MonoBehaviour
 
             var quest = questManager.CurrentQuest;
             bool warning = quest != null && quest.Definition.HasTimeLimit && quest.TimeRemaining <= 60f;
-            Color color = (warning && Mathf.Repeat(Time.time, 0.5f) < 0.25f) ? Color.red : Color.white;
+            Color normalColor = new Color32(255, 250, 189, 255);
+            Color color = (warning && Mathf.Repeat(Time.time, 0.5f) < 0.25f) ? Color.red : normalColor;
 
             if (questTitle1 != null)
                 questTitle1.color = color;

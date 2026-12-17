@@ -1647,8 +1647,12 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 778382830}
     - target: {fileID: 6877710529956904227, guid: ee769706712df53499ae0c5c601bfa8e, type: 3}
+      propertyPath: fastTurnSpeed
+      value: 80
+      objectReference: {fileID: 0}
+    - target: {fileID: 6877710529956904227, guid: ee769706712df53499ae0c5c601bfa8e, type: 3}
       propertyPath: slowTurnSpeed
-      value: 50
+      value: 80
       objectReference: {fileID: 0}
     - target: {fileID: 7387751075449058744, guid: ee769706712df53499ae0c5c601bfa8e, type: 3}
       propertyPath: animalName

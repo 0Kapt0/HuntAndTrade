@@ -203,11 +203,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HorseControl
   maxForwardSpeed: 12
   maxReverseSpeed: 2
+  walksSpeed: 2
   accelerationDuration: 2.5
   coastDuration: 1
   brakeDeceleration: 8
-  slowTurnSpeed: 50
-  fastTurnSpeed: 45
+  slowTurnSpeed: 80
+  fastTurnSpeed: 80
   horseAnimator: {fileID: 3132970874654633764}
 --- !u!114 &419478225422483130
 MonoBehaviour:
@@ -222,13 +223,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HorseAudio
   horse: {fileID: 6877710529956904227}
-  clipHorseSabot:
-  - {fileID: 8300000, guid: b40b941794b18dd4eba603c9a784b5ef, type: 3}
-  - {fileID: 8300000, guid: ba82099fabe314b4c8889ef9447cd8e8, type: 3}
-  - {fileID: 8300000, guid: c3df54d86fa17ae4083825a80a5033e6, type: 3}
-  - {fileID: 8300000, guid: 9d9af33a8ad9c4e44b23fc2331beab34, type: 3}
-  - {fileID: 8300000, guid: c0100f1e2ffd60f42a1ecad82c125d96, type: 3}
-  - {fileID: 8300000, guid: b50f89271ec2f724da3ed337819cf0bd, type: 3}
+  passiveSoundData: {fileID: 0}
+  stepsSoundData: {fileID: 0}
   minimumSpeedRatio: 0.02
   volumeBySpeedRatio:
     serializedVersion: 2
@@ -279,6 +275,11 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   volumeFadeSpeed: 4
+  stepInterval: 0.4
+  minStepTime: 1
+  maxStepTime: 2
+  minTimePassiveSound: 10
+  maxTimePassiveSound: 25
 --- !u!1 &5989288858917666202
 GameObject:
   m_ObjectHideFlags: 0
