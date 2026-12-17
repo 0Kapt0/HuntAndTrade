@@ -143,12 +143,6 @@ public class Clock : MonoBehaviour
                 EndDay();
         }
 
-        if (timeText != null)
-        {
-            bool warning = isRunning && dayDuration - elapsed <= 60f;
-            timeText.color = (warning && Mathf.Repeat(Time.time, 0.5f) < 0.25f) ? Color.red : Color.white;
-        }
-
         UpdateClockVisual();
         UpdateTimeText();
         UpdateLighting();
