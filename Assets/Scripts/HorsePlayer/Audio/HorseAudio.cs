@@ -18,6 +18,10 @@ public class HorseAudio : MonoBehaviour
     [SerializeField] private float minStepTime = 1f;
     [SerializeField] private float maxStepTime = 2f;
 
+    [Header("Sounds")]
+    [SerializeField] private float minTimePassiveSound = 10;
+    [SerializeField] private float maxTimePassiveSound = 25;
+
     private float stepTimer;
 
     private AudioSource footstepHorseAudioSource;
@@ -90,7 +94,7 @@ public class HorseAudio : MonoBehaviour
     {
         while (true)
         {
-            float randTime = Random.Range(5, 15);
+            float randTime = Random.Range(minTimePassiveSound, maxTimePassiveSound);
             yield return new WaitForSeconds(randTime);
 
             int clipIndex = Random.Range(0, passiveSoundData.Clips.Length);
