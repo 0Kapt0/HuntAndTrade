@@ -4,7 +4,7 @@ public class PlayerCarry : MonoBehaviour
 {
     public Transform carryPoint;
 
-    public AnimalBase Carried { get; private set; }
+    public AnimalBase Carried;
     public bool HasCarried => Carried != null;
 
     public void Carry(AnimalBase animal)
@@ -21,6 +21,12 @@ public class PlayerCarry : MonoBehaviour
         AnimalBase animal = Carried;
         Carried = null;
         return animal;
+    }
+
+    public void Sell()
+    {
+        Object.Destroy(Carried.gameObject);
+        Carried = null;
     }
 
     public void Drop()
