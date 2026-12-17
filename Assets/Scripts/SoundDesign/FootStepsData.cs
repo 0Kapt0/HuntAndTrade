@@ -7,7 +7,8 @@ public class FootStepsData : ScriptableObject
     {
         Meadow,
         PineEdge,
-        ScrubTrail
+        ScrubTrail,
+        Path
     }
 
     [Header("Sounds")]

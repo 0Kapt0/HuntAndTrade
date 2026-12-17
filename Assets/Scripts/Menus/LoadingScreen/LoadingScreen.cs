@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 public class LoadingScreen : MonoBehaviour
 {
     [SerializeField] private float minimumDisplayTime = 1.5f;
-    [SerializeField] private string sceneName = "GameScene";
+    [SerializeField] private string sceneName = "FinalScene";
 
     private bool isLoading;
 

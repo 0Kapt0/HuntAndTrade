@@ -15,7 +15,9 @@ public class PlayerFootsteps : MonoBehaviour
 
     private void Start()
     {
-        source = SoundsManagerScript.instance.InitAudioSource(SoundsManagerScript.instance.SFXGroup);
+        source = gameObject.AddComponent<AudioSource>();
+        source.outputAudioMixerGroup = SoundsManagerScript.instance.SFXGroup;
+
         FootStepsManager.instance.InitFootsteps("Footsteps/");
     }
     private void Update()

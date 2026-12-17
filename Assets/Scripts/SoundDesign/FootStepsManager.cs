@@ -44,6 +44,9 @@ public class FootStepsManager : MonoBehaviour // objet a mettre dans la scene qu
                 case 2:
                     PlayFootstep(source, FootStepsData.SurfaceType.PineEdge);
                     break;
+                case 3:
+                    PlayFootstep(source, FootStepsData.SurfaceType.Path);
+                    break;
                 default:
                     break;
             }
@@ -89,8 +92,7 @@ public class FootStepsManager : MonoBehaviour // objet a mettre dans la scene qu
     public void PlayFootstep(AudioSource source, FootStepsData.SurfaceType surfaceType)
     {
         FootStepsData data = GetFootstepData(surfaceType);
-
-        if (data == null || data.Sounds == null || data.Sounds.Length == 0)
+        if (data == null || data.Sounds == null || data.Sounds.Length == 0) 
             return;
 
         AudioClip clip;

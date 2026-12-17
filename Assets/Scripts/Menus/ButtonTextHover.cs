@@ -6,6 +6,8 @@ public class ButtonTextHover : MonoBehaviour
     [SerializeField] private Color hoverColor = Color.darkGreen;
     [SerializeField] private Color normalColor = Color.white;
 
+    [SerializeField] private SoundData soundData;
+
     private bool highlighted = false;
     private bool selected = false;
 
@@ -28,12 +30,17 @@ public class ButtonTextHover : MonoBehaviour
     {
         highlighted = true;
         buttonText.color = hoverColor;
+        
+        AudioClip clip = soundData.Clips[0];
+        SoundsManagerScript.instance.PlaySFX(SoundsManagerScript.instance.globalSource, clip);
     }
 
     public void OnPointerExit()
     {
         highlighted = false;
-        if(!selected)
+        AudioClip clip = soundData.Clips[1];
+        SoundsManagerScript.instance.PlaySFX(SoundsManagerScript.instance.globalSource, clip);
+        if (!selected)
         buttonText.color = normalColor;
         else buttonText.color = hoverColor;
     }
@@ -42,6 +49,8 @@ public class ButtonTextHover : MonoBehaviour
     {
         selected = true;
         buttonText.color = hoverColor;
+        AudioClip clip = soundData.Clips[2];
+        SoundsManagerScript.instance.PlaySFX(SoundsManagerScript.instance.globalSource, clip);
     }
 
     public void OnDeselect()

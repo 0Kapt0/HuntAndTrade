@@ -21,6 +21,7 @@ public class SoundData : ScriptableObject
 
     [System.NonSerialized] private int lastClipIndex = -1;
 
+    public AudioClip[] Clips => clips;
     public bool HasClips => clips != null && clips.Length > 0;
     public float SpatialBlend => spatialBlend;
     public float MinimumDistance => minimumDistance;
@@ -52,5 +53,14 @@ public class SoundData : ScriptableObject
     public float PickPitch()
     {
         return pitch + Random.Range(-pitchVariation, pitchVariation);
+    }
+
+    public void SetAllDatas(AudioSource source)
+    {
+        source.volume = PickVolume();
+        source.pitch = PickPitch();
+        source.spatialBlend = SpatialBlend;
+        source.minDistance = MinimumDistance;
+        source.maxDistance = MaximumDistance;
     }
 }

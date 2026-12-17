@@ -32,6 +32,7 @@ public class PlayerShooting : MonoBehaviour
     private float nextFireTime;
     private float currentFieldOfView;
     private bool isWaitingForAttackRelease;
+    private bool playOnce = false;
 
     public WeaponState State => state;
     public bool IsAiming => state == WeaponState.Drawn && !playerController.IsSprinting && controls.Player.Aim.IsPressed();
@@ -51,7 +52,8 @@ public class PlayerShooting : MonoBehaviour
 
     private void Start()
     {
-        source = SoundsManagerScript.instance.InitAudioSource(SoundsManagerScript.instance.SFXGroup);
+        source = gameObject.AddComponent<AudioSource>();
+        source.outputAudioMixerGroup = SoundsManagerScript.instance.SFXGroup;
     }
 
     private void OnEnable()
@@ -71,7 +73,7 @@ public class PlayerShooting : MonoBehaviour
 
     private void OnDestroy()
     {
-        controls.Dispose(); // ca fais quoi ?
+        controls.Dispose();
     }
 
     private void Update()
@@ -120,6 +122,11 @@ public class PlayerShooting : MonoBehaviour
         SetState(WeaponState.Holstered);
     }
 
+    private void ChickChick()
+    {
+        PlaySound(weaponData.ChickChickSound);
+    }
+
     private void UpdateDrawTimer()
     {
         if (state != WeaponState.Drawing)
@@ -166,12 +173,25 @@ public class PlayerShooting : MonoBehaviour
 
     private void UpdateAim()
     {
-        //bool isAiming = state == WeaponState.Drawn && controls.Player.Aim.IsPressed();
-        bool isAiming = IsAiming;
+        bool isAiming = state == WeaponState.Drawn && controls.Player.Aim.IsPressed();
+        AimingSound(isAiming);
         float targetFieldOfView = isAiming ? weaponData.AimFieldOfView : weaponData.DefaultFieldOfView;
 
         currentFieldOfView = Mathf.MoveTowards(currentFieldOfView, targetFieldOfView, weaponData.AimTransitionSpeed * Time.deltaTime);
         playerCamera.fieldOfView = currentFieldOfView;
+    }
+
+    private void AimingSound(bool isAiming)
+    {
+        if (isAiming && !playOnce)
+        {
+            PlaySound(weaponData.AimSound);
+            playOnce = true;
+        }
+        else if (!isAiming)
+        {
+            playOnce = false;
+        }
     }
 
     private void HandleFireInput()
@@ -232,6 +252,7 @@ public class PlayerShooting : MonoBehaviour
         nextFireTime = Time.time + weaponData.FireInterval;
         playerController.AddRecoil();
         PlaySound(weaponData.FireSound);
+        StartCoroutine(PlayChickChick());
         StartCoroutine(ShotEffect());
 
         Vector3 rayOrigin = playerCamera.ViewportToWorldPoint(new Vector3(0.5f, 0.5f, 0f));
@@ -267,6 +288,7 @@ public class PlayerShooting : MonoBehaviour
 
     private void PlaySound(SoundData soundData)
     {
+        soundData.SetAllDatas(source);
         SoundsManagerScript.instance.PlaySFX(source, soundData.PickClip());
     }
 
@@ -279,6 +301,12 @@ public class PlayerShooting : MonoBehaviour
     private void ReloadBindings()
     {
         KeyBindingStorage.Load(controls.asset);
+    }
+    private IEnumerator PlayChickChick()
+    {
+        yield return new WaitForSeconds(weaponData.FireInterval - weaponData.ChickChickSound.Clips[0].length);
+
+        ChickChick();
     }
 
     public WeaponAmmo WeaponAmmo => weaponAmmo;
