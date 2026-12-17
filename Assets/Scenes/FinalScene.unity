@@ -172,6 +172,10 @@ PrefabInstance:
       value: QuestManager
       objectReference: {fileID: 0}
     - target: {fileID: 5812894668503892835, guid: aa39b8346a1600a4b946be801a2d2bd9, type: 3}
+      propertyPath: animalManager
+      value: 
+      objectReference: {fileID: 1405711929}
+    - target: {fileID: 5812894668503892835, guid: aa39b8346a1600a4b946be801a2d2bd9, type: 3}
       propertyPath: 'allQuests.Array.data[0]'
       value: 
       objectReference: {fileID: 11400000, guid: f9fcd8874235a0b4d92d868cc8d8582a, type: 2}
