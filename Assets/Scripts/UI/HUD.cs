@@ -139,7 +139,10 @@ public class HUD : MonoBehaviour
 
         bool current = questManager.CurrentQuest != null && questManager.CurrentQuest.Definition == questSO;
         float seconds = current ? questManager.CurrentQuest.TimeRemaining : questSO.TimeLimit;
-        int total = Mathf.CeilToInt(seconds);
+        int total = Mathf.FloorToInt(seconds);
+
+        if (Clock.Instance != null)
+            Clock.Instance.FormatAsGameTime(seconds);
 
         return (total / 60) + ":" + (total % 60).ToString("00");
     }
@@ -157,10 +160,6 @@ public class HUD : MonoBehaviour
 
         if (!questSO.HasTimeLimit)
             return questSO.Title;
-
-        bool current = questManager.CurrentQuest != null && questManager.CurrentQuest.Definition == questSO;
-        float seconds = current ? questManager.CurrentQuest.TimeRemaining : questSO.TimeLimit;
-        int total = Mathf.CeilToInt(seconds);
 
         return questSO.Title + "    " + FormatQuestTime(questSO);
     }
