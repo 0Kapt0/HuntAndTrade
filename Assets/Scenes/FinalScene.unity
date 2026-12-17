@@ -171,6 +171,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: QuestManager
       objectReference: {fileID: 0}
+    - target: {fileID: 5812894668503892835, guid: aa39b8346a1600a4b946be801a2d2bd9, type: 3}
+      propertyPath: animalManager
+      value: 
+      objectReference: {fileID: 1405711929}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1030,6 +1034,10 @@ PrefabInstance:
       objectReference: {fileID: 1171772519}
     - target: {fileID: 2938861613952409219, guid: c715d8e7e7ff7b04088af2c5c9a507bf, type: 3}
       propertyPath: m_Name
+      value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 2938861613952409219, guid: c715d8e7e7ff7b04088af2c5c9a507bf, type: 3}
+      propertyPath: m_TagString
       value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 7933276417567883386, guid: c715d8e7e7ff7b04088af2c5c9a507bf, type: 3}
