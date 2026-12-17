@@ -4,10 +4,10 @@ using UnityEngine.InputSystem;
 
 public class KeyBinding : MonoBehaviour
 {
-    enum Key { MoveForward, MoveBackward, MoveLeft, MoveRight, Shoot, IronSights, DrawHolster, CollectDeliver, MountDesmount, Pause, Reload }
+    enum Key { MoveForward, MoveBackward, MoveLeft, MoveRight, Shoot, IronSights, DrawHolster, CollectDeliver, MountDesmount, Pause, Reload, DisplayQuest, Drop, Sprint, Crouch }
 
     [SerializeField] Key key;
-    [SerializeField] InputActionAsset inputAsset;          // Glisse ici Controls.inputactions
+    [SerializeField] InputActionAsset inputAsset;
     [SerializeField] string actionMapName = "Player";
 
     private TMP_Text keyText;
@@ -20,7 +20,7 @@ public class KeyBinding : MonoBehaviour
     {
         if (keyText == null) { keyText = GetComponentInChildren<TMP_Text>(); }
 
-        // Récupère les touches déjà personnalisées lors d'une session précédente
+        // Load des touches déjà configs par le joueur
         if (inputAsset != null) KeyBindingStorage.Load(inputAsset);
 
         ResolveBinding();
@@ -206,6 +206,10 @@ public class KeyBinding : MonoBehaviour
             case Key.CollectDeliver: return "Interact";
             case Key.MountDesmount: return "Mount/Dismount";
             case Key.Pause: return "Pause";
+            case Key.DisplayQuest: return "DisplayQuest";
+            case Key.Drop: return "Drop";
+            case Key.Sprint: return "Sprint";
+            case Key.Crouch: return "Crouch";
             default: return "";
         }
     }

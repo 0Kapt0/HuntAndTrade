@@ -135,13 +135,18 @@ public class Clock : MonoBehaviour
     // Update is called once per frame
     private void Update()
     {
-
         if (isRunning)
         {
             elapsed = Mathf.Min(elapsed + Time.deltaTime, dayDuration);
 
             if (elapsed >= dayDuration)
                 EndDay();
+        }
+
+        if (timeText != null)
+        {
+            bool warning = isRunning && dayDuration - elapsed <= 60f;
+            timeText.color = (warning && Mathf.Repeat(Time.time, 0.5f) < 0.25f) ? Color.red : Color.white;
         }
 
         UpdateClockVisual();

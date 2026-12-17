@@ -17,13 +17,21 @@ public class PlayerInteractor : MonoBehaviour
     {
         Carry = GetComponent<PlayerCarry>();
         controls = new Controls();
+        KeyBindingStorage.Load(controls.asset);
+        InteractableData.Initialize(controls.asset);
         if (cam == null) cam = Camera.main;
     }
 
-    void OnEnable() => controls.Player.Enable();
+    void OnEnable() 
+    {
+        controls.Player.Enable();
+        KeyBindingStorage.Load(controls.asset);
+        KeyBindingStorage.BindingsChanged += ReloadBindings;
+    } 
 
     void OnDisable()
     {
+        KeyBindingStorage.BindingsChanged -= ReloadBindings;
         controls.Player.Disable();
         current = null;
         if (HUD.Instance != null) HUD.Instance.SetAction("");
@@ -78,5 +86,10 @@ public class PlayerInteractor : MonoBehaviour
     {
         if (HUD.Instance == null) return;
         HUD.Instance.SetAction(current != null ? current.GetPrompt(this) : "");
+    }
+
+    public void ReloadBindings()
+    {
+        KeyBindingStorage.Load(controls.asset);
     }
 }

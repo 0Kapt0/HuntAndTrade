@@ -70,6 +70,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7554acb2ad7d1eb4e8330194cdb95bf5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButcherScript
+  animalName: 11
   animator: {fileID: 896864464329138777}
   questManager: {fileID: 0}
   loopDialogue: You do not have unlimited, I advise you to start hunting.
