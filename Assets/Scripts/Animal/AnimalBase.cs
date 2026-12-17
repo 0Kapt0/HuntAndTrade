@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.AI;   // NEW: for NavMeshAgent
 
 public enum AnimalState
 {
@@ -13,9 +14,11 @@ public class AnimalBase : MonoBehaviour
 {
     public AnimalState currentState = AnimalState.Idle;
     public AnimalData animalData;
-    public Transform player;
+    public Transform player;    // set by the script itself (the detection point)
 
     [SerializeField] private Animator animator;
+    [SerializeField] private float turnSharpness = 8f;   // higher = snappier, lower = heavier
+    [SerializeField] private float deathPush = 2f;       // strength of the shove when the animal dies
 
     protected float alertTimer;
     protected float reactionDelay;
@@ -24,40 +27,120 @@ public class AnimalBase : MonoBehaviour
 
     private Vector3 lastPosition;
 
-
-    private Vector3 spawnPosition;      
-    private Vector3 roamTarget;         
+    private Vector3 spawnPosition;
+    private Vector3 roamTarget;
     private bool hasRoamTarget;
     private float roamPauseTimer;
 
     private Vector3 originalScale;
     private Renderer[] renderers;
+    private Rigidbody[] ragdollBodies;
+
+    private float nextPlayerSearchTime;
+    private GameObject playerObject;
+    private IPlayerInfo playerInfo;      // optional: given by the player side
+
+    private NavMeshAgent agent;          // NEW: optional, roaming goes around obstacles if present
+
+    // true only if the prefab really has an animation to play
+    private bool HasAnimation
+    {
+        get { return animator != null && animator.runtimeAnimatorController != null; }
+    }
 
     public bool CanBeCollected => currentState == AnimalState.Down;
 
-    protected virtual void Start()
-    {
-        originalScale = transform.lossyScale;
-        renderers = GetComponentsInChildren<Renderer>();
+    // ---------- Player link ----------
 
-        if (player == null)
+    protected bool EnsurePlayer()
+    {
+        // 1. link to the player (searches at most twice per second)
+        if (playerObject == null)
         {
-            GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
-            if (playerObject != null)
+            if (player != null)
             {
-                player = playerObject.transform;
+                playerObject = player.gameObject;       // assigned by hand (tests)
             }
+            else
+            {
+                if (Time.time < nextPlayerSearchTime) return false;
+                nextPlayerSearchTime = Time.time + 0.5f;
+
+                playerObject = GameObject.FindGameObjectWithTag("Player");
+                if (playerObject == null) return false;
+            }
+
+            playerInfo = playerObject.GetComponentInChildren<IPlayerInfo>();
         }
 
+        // 2. detection point: the horse when mounted, the player on foot
+        Transform point = playerInfo != null ? playerInfo.DetectionPoint : null;
+        player = point != null ? point : playerObject.transform;
+        return true;
+    }
+
+    protected PlayerStance CurrentStance
+    {
+        get { return playerInfo != null ? playerInfo.Stance : PlayerStance.Mounted; }
+    }
+
+    protected bool RifleUp
+    {
+        get { return playerInfo != null && playerInfo.RifleUp; }
+    }
+
+    protected virtual float GetTriggerDistance()
+    {
+        switch (CurrentStance)
+        {
+            case PlayerStance.Standing: return animalData.StandingTriggerDistance;
+            case PlayerStance.Crouched: return animalData.CrouchedTriggerDistance;
+            default: return animalData.MountedTriggerDistance;
+        }
+    }
+
+    // The GDD rule: on foot = mounted - 3 m, crouched = another -2 m, never under 2 m.
+    protected float AdjustForStance(float mountedDistance)
+    {
+        switch (CurrentStance)
+        {
+            case PlayerStance.Standing: return mountedDistance - 3f;
+            case PlayerStance.Crouched: return Mathf.Max(mountedDistance - 5f, 2f);
+            default: return mountedDistance;
+        }
+    }
+
+    // ---------- Life cycle ----------
+
+    protected virtual void Start()
+    {
         if (animator == null)
         {
             animator = GetComponentInChildren<Animator>();
         }
 
-        lastPosition = transform.position;
-        spawnPosition = transform.position;     
+        originalScale = transform.localScale;
+        renderers = GetComponentsInChildren<Renderer>();
 
-        if (animator != null)
+        // ragdoll bones stay asleep while the animal is alive
+        ragdollBodies = GetComponentsInChildren<Rigidbody>();
+        foreach (Rigidbody body in ragdollBodies)
+        {
+            body.isKinematic = true;
+        }
+
+        // NEW: the agent only walks the roaming; our scripts handle the rotation
+        agent = GetComponent<NavMeshAgent>();
+        if (agent != null)
+        {
+            agent.updateRotation = false;
+            agent.speed = animalData.walkSpeed;
+        }
+
+        lastPosition = transform.position;
+        spawnPosition = transform.position;
+
+        if (HasAnimation)
         {
             animator.SetBool("IsDead", false);
         }
@@ -66,6 +149,7 @@ public class AnimalBase : MonoBehaviour
     void Update()
     {
         if (currentState == AnimalState.Down) return;
+        if (!EnsurePlayer()) return;    // wait until the generated player exists
 
         // IDLE: roam around, and wait for a trigger
         if (currentState == AnimalState.Idle)
@@ -74,17 +158,19 @@ public class AnimalBase : MonoBehaviour
             {
                 currentState = AnimalState.Alert;
                 alertTimer = 0f;
+                ReleaseAgent();     // NEW: from now on our scripts move the animal
                 Debug.Log(animalData.animalName + " is now alert!");
             }
             else
             {
-                Roam();     
+                Roam();
             }
         }
 
         // ALERT: reaction time countdown
         if (currentState == AnimalState.Alert)
         {
+            FaceDirection(player.position - transform.position);
             WhileAlert();
 
             alertTimer += Time.deltaTime;
@@ -111,15 +197,17 @@ public class AnimalBase : MonoBehaviour
             }
         }
 
-        UpdateAnimator();
+        UpdateMovementEffects();
     }
-    
+
+    // ---------- Roaming ----------
+
     // Default: roam around the spawn point. Children can replace it.
     protected virtual Vector3 GetRoamCenter()
     {
         return spawnPosition;
     }
-    
+
     protected virtual void Roam()
     {
         if (animalData.roamRadius <= 0f) return;    // roaming disabled for this animal
@@ -131,7 +219,14 @@ public class AnimalBase : MonoBehaviour
             return;
         }
 
-        // pick a new random point in the circle
+        // NEW: with a NavMesh, the agent walks around obstacles
+        if (agent != null && agent.enabled && agent.isOnNavMesh)
+        {
+            RoamWithAgent();
+            return;
+        }
+
+        // without a NavMesh: straight walk (the old behaviour)
         if (!hasRoamTarget)
         {
             Vector2 offset = Random.insideUnitCircle * animalData.roamRadius;
@@ -140,36 +235,91 @@ public class AnimalBase : MonoBehaviour
             hasRoamTarget = true;
         }
 
-        // walk toward it (never beyond it)
         transform.position = Vector3.MoveTowards(
             transform.position, roamTarget, animalData.walkSpeed * Time.deltaTime);
 
-        // face the direction of travel
-        Vector3 direction = roamTarget - transform.position;
-        if (direction.sqrMagnitude > 0.001f)
-        {
-            transform.rotation = Quaternion.LookRotation(direction);
-        }
-
-        // arrived: rest, then choose a new point next time
         if (Vector3.Distance(transform.position, roamTarget) < 0.1f)
         {
             hasRoamTarget = false;
             roamPauseTimer = animalData.roamPauseTime;
         }
     }
-    
-    private void UpdateAnimator()
+
+    // NEW
+    private void RoamWithAgent()
     {
-        if (animator == null || Time.deltaTime <= 0f) return;
+        if (!hasRoamTarget)
+        {
+            Vector2 offset = Random.insideUnitCircle * animalData.roamRadius;
+            Vector3 wanted = GetRoamCenter() + new Vector3(offset.x, 0f, offset.y);
+
+            // snap the wanted point onto the NavMesh
+            if (NavMesh.SamplePosition(wanted, out NavMeshHit hit, 5f, NavMesh.AllAreas))
+            {
+                agent.speed = animalData.walkSpeed;
+                agent.SetDestination(hit.position);
+                hasRoamTarget = true;
+            }
+            return;
+        }
+
+        // arrived (or the path is impossible): rest, then choose a new point
+        bool arrived = !agent.pathPending && agent.remainingDistance <= agent.stoppingDistance + 0.1f;
+        if (arrived || agent.pathStatus == NavMeshPathStatus.PathInvalid)
+        {
+            hasRoamTarget = false;
+            roamPauseTimer = animalData.roamPauseTime;
+        }
+    }
+
+    // NEW: gives the movement back to our scripts (flee, ragdoll)
+    private void ReleaseAgent()
+    {
+        if (agent != null && agent.enabled)
+        {
+            if (agent.isOnNavMesh)
+            {
+                agent.ResetPath();
+            }
+            agent.enabled = false;
+        }
+    }
+
+    // ---------- Movement effects ----------
+
+    protected void FaceDirection(Vector3 direction)
+    {
+        direction.y = 0f;
+        if (direction.sqrMagnitude < 0.0001f) return;   // no direction, no rotation
+
+        Quaternion target = Quaternion.LookRotation(direction);
+        float t = 1f - Mathf.Exp(-turnSharpness * Time.deltaTime);
+        transform.rotation = Quaternion.Slerp(transform.rotation, target, t);
+    }
+
+    private void UpdateMovementEffects()
+    {
+        if (Time.deltaTime <= 0f) return;
 
         Vector3 moved = transform.position - lastPosition;
         moved.y = 0f;
-        float currentSpeed = moved.magnitude / Time.deltaTime;
+        float speed = moved.magnitude / Time.deltaTime;
 
-        animator.SetFloat("Speed", currentSpeed);
+        // turn toward the direction of travel, only when really moving
+        if (speed > 0.1f)
+        {
+            FaceDirection(moved);
+        }
+
+        if (HasAnimation)
+        {
+            animator.SetFloat("Speed", speed);
+        }
+
         lastPosition = transform.position;
     }
+
+    // ---------- Helpers ----------
 
     protected float DistanceToPlayer()
     {
@@ -181,10 +331,41 @@ public class AnimalBase : MonoBehaviour
         GameObject marker = GameObject.Find(markerName);
         return marker != null ? marker.transform : null;
     }
-    
+
+    // Finds the closest object with a tag, within maxDistance. Returns null if none.
+    protected Transform FindNearestWithTag(string tagName, float maxDistance)
+    {
+        GameObject[] candidates;
+        try
+        {
+            candidates = GameObject.FindGameObjectsWithTag(tagName);
+        }
+        catch (UnityException)
+        {
+            // Unity throws this error when the tag does not exist yet
+            Debug.LogWarning("The tag '" + tagName + "' does not exist (create it in the Tag dropdown).");
+            return null;
+        }
+
+        Transform nearest = null;
+        float best = maxDistance;
+        foreach (GameObject candidate in candidates)
+        {
+            float distance = Vector3.Distance(transform.position, candidate.transform.position);
+            if (distance < best)
+            {
+                best = distance;
+                nearest = candidate.transform;
+            }
+        }
+        return nearest;
+    }
+
+    // ---------- Behaviour hooks (children can replace them) ----------
+
     protected virtual bool CheckTrigger()
     {
-        if (DistanceToPlayer() <= animalData.triggerDistance)
+        if (DistanceToPlayer() <= GetTriggerDistance())
         {
             reactionDelay = animalData.reactionTime;
             return true;
@@ -208,6 +389,8 @@ public class AnimalBase : MonoBehaviour
         away.y = 0f;
         return away.normalized;
     }
+
+    // ---------- Carrying (added by the team) ----------
 
     public void AttachTo(Transform parent)
     {
@@ -238,22 +421,77 @@ public class AnimalBase : MonoBehaviour
         foreach (Collider c in GetComponentsInChildren<Collider>())
             c.enabled = enabled;
 
-        Rigidbody rb = GetComponent<Rigidbody>();
-        if (rb != null) rb.isKinematic = !enabled;
+        foreach (Rigidbody rb in GetComponentsInChildren<Rigidbody>())
+            rb.isKinematic = !enabled;
     }
+
+    // ---------- Hit and death ----------
 
     public void Hit()
     {
         if (currentState == AnimalState.Down) return;
 
         currentState = AnimalState.Down;
+        ReleaseAgent();     // NEW: the agent must not fight the physics
 
-        if (animator != null)
+        // animation if the prefab has one, ragdoll otherwise
+        if (HasAnimation)
         {
             animator.SetBool("IsDead", true);
         }
+        else
+        {
+            Ragdoll();
+        }
 
         Debug.Log(animalData.animalName + " is down!");
+    }
+
+    protected virtual void Ragdoll()
+    {
+        // an Animator would keep controlling the bones and fight the physics
+        if (animator != null)
+        {
+            animator.enabled = false;
+        }
+
+        // a shove away from the player, with a little lift
+        Vector3 push = Vector3.up * 0.5f;
+        if (player != null)
+        {
+            Vector3 away = transform.position - player.position;
+            away.y = 0f;
+            push += away.normalized;
+        }
+        push *= deathPush;
+
+        if (ragdollBodies.Length > 0)
+        {
+            // CASE 1: Rigidbody on the root and/or on the bones: wake them up
+            foreach (Rigidbody body in ragdollBodies)
+            {
+                body.isKinematic = false;
+            }
+            ragdollBodies[0].AddForce(push, ForceMode.Impulse);
+
+            // NEW: a single body (no bones): tip it over
+            if (ragdollBodies.Length == 1)
+            {
+                ragdollBodies[0].AddTorque(Random.insideUnitSphere * deathPush, ForceMode.Impulse);
+            }
+        }
+        else
+        {
+            // CASE 2: no Rigidbody at all: the whole object becomes a physics body
+            if (GetComponentInChildren<Collider>() == null)
+            {
+                Debug.LogWarning(animalData.animalName + " has no Collider: it will fall through the floor.");
+            }
+
+            Rigidbody body = gameObject.AddComponent<Rigidbody>();
+            body.AddForce(push, ForceMode.Impulse);
+            body.AddTorque(Random.insideUnitSphere * deathPush, ForceMode.Impulse);
+        }
     }
 
     public void Collect()

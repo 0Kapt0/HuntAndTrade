@@ -21,4 +21,10 @@ public class MapNavMeshBuilder : MonoBehaviour
         surface.BuildNavMesh();
         Debug.Log("NavMesh construit en " + (Time.realtimeSinceStartup - startTime).ToString("0.00") + " s");
     }
+
+    // The map generator calls this at the very end of the generation
+    public void Build()
+    {
+        surface.BuildNavMesh();
+    }
 }
