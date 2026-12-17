@@ -281,6 +281,7 @@ GameObject:
   - component: {fileID: 6800356293229332167}
   - component: {fileID: 1730973995677282742}
   - component: {fileID: 6908617618572796976}
+  - component: {fileID: 720810490693512191}
   m_Layer: 0
   m_Name: SM_Prop_Stonewall_Small_01
   m_TagString: Untagged
@@ -354,3 +355,23 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 3.2534575, y: 1.2419906, z: 1}
   m_Center: {x: 1.126729, y: 0.45976758, z: 0}
+--- !u!114 &720810490693512191
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6130640064842472573}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshModifier
+  m_SerializedVersion: 0
+  m_OverrideArea: 1
+  m_Area: 1
+  m_OverrideGenerateLinks: 0
+  m_GenerateLinks: 0
+  m_IgnoreFromBuild: 0
+  m_ApplyToChildren: 1
+  m_AffectedAgents: ffffffff

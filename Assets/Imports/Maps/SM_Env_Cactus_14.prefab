@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 33139406650563422}
   - component: {fileID: 23839686649543438}
   - component: {fileID: 865410644466457634}
+  - component: {fileID: 6723349825045357270}
   m_Layer: 0
   m_Name: SM_Env_Cactus_14
   m_TagString: Untagged
@@ -112,3 +113,23 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.38944626, y: 2.6028137, z: 0.38194847}
   m_Center: {x: -0.057575226, y: 1.3014069, z: -0.017260551}
+--- !u!114 &6723349825045357270
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1791331725749018}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshModifier
+  m_SerializedVersion: 0
+  m_OverrideArea: 1
+  m_Area: 1
+  m_OverrideGenerateLinks: 0
+  m_GenerateLinks: 0
+  m_IgnoreFromBuild: 0
+  m_ApplyToChildren: 1
+  m_AffectedAgents: ffffffff

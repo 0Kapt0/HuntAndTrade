@@ -10,6 +10,7 @@ public class ButcherScript : MonoBehaviour, IInteractable
     [SerializeField] private Animator animator;
     [SerializeField] private QuestManager questManager;
     [SerializeField] private PlayerShooting playerShoot;
+    [SerializeField] private PlayerCarry playerCarry;
 
     [Tooltip("Said when a quest is running, or when there is no quest left to give.")]
     [SerializeField, TextArea] private string loopDialogue;
@@ -81,7 +82,13 @@ public class ButcherScript : MonoBehaviour, IInteractable
         // Safety net in case Interact is called without going through CanInteract
         if (isTalking) return;
 
-        if (playerNeedsAmmo)
+        if(playerCarry.Carried != null)
+        {
+            questManager.ReportHunt(playerCarry.Carried.animalData.animalType);
+            playerCarry.Sell();
+            return;
+        }
+        else if (playerNeedsAmmo)
         {
             // The player needs ammo: provide it
             SayAmmo();

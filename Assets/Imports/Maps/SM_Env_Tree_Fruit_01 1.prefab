@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 2973149261809905399}
   - component: {fileID: 8005324435968645510}
   - component: {fileID: -8666624606447786365}
+  - component: {fileID: 5622810361903747030}
   m_Layer: 0
   m_Name: SM_Env_Tree_Fruit_01 1
   m_TagString: Untagged
@@ -84,6 +85,26 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.63198066, y: 2.227057, z: 0.7966255}
   m_Center: {x: -0.033089995, y: 0.6135287, z: -0.08265746}
+--- !u!114 &5622810361903747030
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2452613710419899469}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshModifier
+  m_SerializedVersion: 0
+  m_OverrideArea: 1
+  m_Area: 1
+  m_OverrideGenerateLinks: 0
+  m_GenerateLinks: 0
+  m_IgnoreFromBuild: 0
+  m_ApplyToChildren: 1
+  m_AffectedAgents: ffffffff
 --- !u!1 &2657905270868901799
 GameObject:
   m_ObjectHideFlags: 0
