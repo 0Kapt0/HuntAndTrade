@@ -37,8 +37,12 @@ public class AnimalBase : MonoBehaviour
     private GameObject playerObject;
     private IPlayerInfo playerInfo;      
 
-    private NavMeshAgent agent;          
-    
+    private NavMeshAgent agent;
+
+    // Sound Part
+    [HideInInspector] public AudioSource source;
+    private float distanceSinceLastStep;
+
     private bool HasAnimation
     {
         get { return animator != null && animator.runtimeAnimatorController != null; }
@@ -302,6 +306,7 @@ public class AnimalBase : MonoBehaviour
         if (speed > 0.1f)
         {
             FaceDirection(moved);
+            PlayFootstepsSound(speed);
         }
 
         if (HasAnimation)
@@ -484,6 +489,34 @@ public class AnimalBase : MonoBehaviour
             Rigidbody body = gameObject.AddComponent<Rigidbody>();
             body.AddForce(push, ForceMode.Impulse);
             body.AddTorque(Random.insideUnitSphere * deathPush, ForceMode.Impulse);
+        }
+    }
+
+    // Sound Function
+    private void PlayCrySound()
+    {
+        SoundsManagerScript.instance.PlaySFX(source, animalData.crySoundData.PickClip());
+    }
+
+    private void PlayDyingSound()
+    {
+
+    }
+
+    private void PlayFootstepsSound(float speed)
+    {
+        if (speed < 0.1f)
+        {
+            distanceSinceLastStep = 0f;
+            return;
+        }
+
+        distanceSinceLastStep += speed * Time.deltaTime;
+
+        if (distanceSinceLastStep >= animalData.stepDistance)
+        {
+            distanceSinceLastStep -= animalData.stepDistance;
+            FootStepsManager.instance.SurfaceDetection(transform.position, source);
         }
     }
 

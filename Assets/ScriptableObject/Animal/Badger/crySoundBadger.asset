@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9518e0c8e97de1142838dfd1d6999864, type: 3}
+  m_Name: crySoundBadger
+  m_EditorClassIdentifier: Assembly-CSharp::SoundData
+  clips:
+  - {fileID: 8300000, guid: 9c074f729f6766b4ba184cd9f2bbd3d7, type: 3}
+  - {fileID: 8300000, guid: 23ced0202c077af45b4c221a4d6cf6be, type: 3}
+  - {fileID: 8300000, guid: c93fbd11577ebc645a1d972f23e1bb7b, type: 3}
+  - {fileID: 8300000, guid: 727ad344575c5534cbcd93627032dfec, type: 3}
+  - {fileID: 8300000, guid: 8d7852411078f12498d1c3bf23aa290d, type: 3}
+  - {fileID: 8300000, guid: b9f2ea534fa386345be433477c20feb6, type: 3}
+  volume: 0.2
+  volumeVariation: 0.1
+  pitch: 1
+  pitchVariation: 0.2
+  spatialBlend: 1
+  minimumDistance: 1
+  maximumDistance: 30
