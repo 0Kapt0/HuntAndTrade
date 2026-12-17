@@ -121,10 +121,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DodoEffect
   blackImage: {fileID: 8449882243178073058}
-  duration: 6
-  blackDuration: 1
-  player: {fileID: 0}
-  horse: {fileID: 0}
+  duration: 2
+  blackDuration: 0.6
+  mountController: {fileID: 0}
+  playerSpawnPoint: {fileID: 0}
+  horseSpawnPoint: {fileID: 0}
+  scriptsToPause:
+  - {fileID: 0}
+  - {fileID: 0}
   dodo: 1
 --- !u!1 &6597191661608826489
 GameObject:

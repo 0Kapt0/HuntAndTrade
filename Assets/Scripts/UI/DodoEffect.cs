@@ -1,59 +1,116 @@
-
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class DodoEffect : MonoBehaviour
 {
+    [Header("Fade")]
     [SerializeField] private Image blackImage;
     [SerializeField] private float duration = 4f;
     [SerializeField] private float blackDuration = 1f;
-    [SerializeField] GameObject player;
-    [SerializeField] GameObject horse;
+
+    [Header("Teleport")]
+    [SerializeField] private MountController mountController;
+    [SerializeField] private Transform playerSpawnPoint;
+    [SerializeField] private Transform horseSpawnPoint;
+
+    [Header("Pause")]
+    [SerializeField] private List<MonoBehaviour> scriptsToPause = new List<MonoBehaviour>();
 
     public bool dodo = true;
 
-    private bool isPlaying = false;
+    private readonly List<MonoBehaviour> pausedScripts = new List<MonoBehaviour>();
+    private bool canStartDodo;
 
     private void OnEnable()
     {
-        StopAllCoroutines();
-
-        isPlaying = false;
+        canStartDodo = false;
         SetAlpha(1f);
-
         StartCoroutine(InitialFade());
     }
 
-    private IEnumerator InitialFade()
+    private void OnDisable()
     {
-        yield return StartCoroutine(Fade(0f));
-        isPlaying = true;
+        StopAllCoroutines();
+        ResumeScripts();
+    }
+
+    private void Start()
+    {
+        AddClockToPause();
+    }
+
+    private void AddClockToPause()
+    {
+        Clock clock = FindAnyObjectByType<Clock>(FindObjectsInactive.Include);
+
+        if (clock == null)
+        {
+            Debug.LogWarning("Clock introuvable dans la scène");
+            return;
+        }
+
+        scriptsToPause.Add(clock);
     }
 
     public void StartDodoEffect()
     {
-        if (isPlaying)
+        if (!canStartDodo)
         {
-            StartCoroutine(DodoCycle());
-            isPlaying = false;
+            return;
         }
+
+        canStartDodo = false;
+        StartCoroutine(DodoCycle());
+    }
+
+    private IEnumerator InitialFade()
+    {
+        yield return Fade(0f);
+        canStartDodo = true;
     }
 
     private IEnumerator DodoCycle()
     {
-        // Transparent vers noir
-        yield return StartCoroutine(Fade(1f));
-        ResetPlayer();
-        // Attente écran noir
+        PauseScripts();
+        mountController.StopMovement();
+
+        yield return Fade(1f);
+
+        mountController.TeleportToSpawn(playerSpawnPoint, horseSpawnPoint);
         yield return new WaitForSeconds(blackDuration);
-        
 
-        // Noir vers transparent
-        yield return StartCoroutine(Fade(0f));
+        yield return Fade(0f);
 
+        ResumeScripts();
         dodo = true;
-        isPlaying = true;
+        canStartDodo = true;
+    }
+
+    private void PauseScripts()
+    {
+        foreach (MonoBehaviour script in scriptsToPause)
+        {
+            if (script != null && script.enabled)
+            {
+                script.enabled = false;
+                pausedScripts.Add(script);
+            }
+        }
+    }
+
+    private void ResumeScripts()
+    {
+        foreach (MonoBehaviour script in pausedScripts)
+        {
+            if (script != null)
+            {
+                script.enabled = true;
+            }
+        }
+
+        pausedScripts.Clear();
     }
 
     private IEnumerator Fade(float targetAlpha)
@@ -64,14 +121,7 @@ public class DodoEffect : MonoBehaviour
         while (elapsed < duration)
         {
             elapsed += Time.deltaTime;
-
-            float alpha = Mathf.Lerp(
-                startAlpha,
-                targetAlpha,
-                Mathf.Clamp01(elapsed / duration)
-            );
-
-            SetAlpha(alpha);
+            SetAlpha(Mathf.Lerp(startAlpha, targetAlpha, elapsed / duration));
             yield return null;
         }
 
@@ -83,11 +133,5 @@ public class DodoEffect : MonoBehaviour
         Color color = blackImage.color;
         color.a = alpha;
         blackImage.color = color;
-    }
-
-    void ResetPlayer()
-    {
-        player.transform.position = new Vector3(82.36f, 46.22f, 124.76f);
-        horse.transform.position = new Vector3(79.95f, 46.35f, 118f);
     }
 }
