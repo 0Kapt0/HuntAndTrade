@@ -33,6 +33,48 @@ AudioMixerGroupController:
   m_Mute: 0
   m_Solo: 0
   m_BypassEffects: 0
+--- !u!244 &-1814860861477362007
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: bdf45acc7b46a6645b70525d796174fd
+  m_EffectName: SFX Reverb
+  m_MixLevel: 5cfa4d5e73f932842930f9df87031cac
+  m_Parameters:
+  - m_ParameterName: Dry Level
+    m_GUID: f4c8cb88ddd61ef448263b4730d25f79
+  - m_ParameterName: Room
+    m_GUID: 64cd0ee6209211c4f94c756bc7c1406c
+  - m_ParameterName: Room HF
+    m_GUID: 1f7000cd970776f4e993b8fe573f55b2
+  - m_ParameterName: Decay Time
+    m_GUID: 30af9c061d30dd94b93c7e97baf499a7
+  - m_ParameterName: Decay HF Ratio
+    m_GUID: 02318b71ea385194a8838045789090ef
+  - m_ParameterName: Reflections
+    m_GUID: 6c414318aed27d746afaee3ba399cb18
+  - m_ParameterName: Reflect Delay
+    m_GUID: 947416e49f1d4c14bb1e70c66cf2e6a8
+  - m_ParameterName: Reverb
+    m_GUID: 2e33141b8ad77fa44ab56183a0c1d698
+  - m_ParameterName: Reverb Delay
+    m_GUID: 8a1989819f5a19c42a1047e55b8039a2
+  - m_ParameterName: Diffusion
+    m_GUID: 08f21a8253de7b0418e4c57ed0808bd8
+  - m_ParameterName: Density
+    m_GUID: f88649cc9d12cfa47bcdb4547668f14a
+  - m_ParameterName: HF Reference
+    m_GUID: 5a1ef7afa6534024e88858ca7d54f909
+  - m_ParameterName: Room LF
+    m_GUID: 66ca68fbe66ec4d4f9f787f00380d04e
+  - m_ParameterName: LF Reference
+    m_GUID: 9f8ef76e1936f3c4caaf502da17687d4
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
 --- !u!241 &24100000
 AudioMixerController:
   m_ObjectHideFlags: 0
@@ -113,6 +155,11 @@ AudioMixerSnapshotController:
   m_SnapshotID: 394795b3691bc8241942a07f8ef99ce0
   m_FloatValues:
     57214630e036e1a40b224e115ebece5b: 0
+    947416e49f1d4c14bb1e70c66cf2e6a8: 0.05
+    9166d476376c6524dbf953dd58597c65: 1
+    6c414318aed27d746afaee3ba399cb18: -8000
+    2e33141b8ad77fa44ab56183a0c1d698: 100
+    ac4d4d7b898131745bca095cf9edaeba: 0
   m_TransitionOverrides: {}
 --- !u!244 &2755170107009295333
 AudioMixerEffectController:
@@ -176,6 +223,7 @@ AudioMixerGroupController:
   m_Send: 00000000000000000000000000000000
   m_Effects:
   - {fileID: 4907928537870061033}
+  - {fileID: -1814860861477362007}
   m_UserColorIndex: 1
   m_Mute: 0
   m_Solo: 0

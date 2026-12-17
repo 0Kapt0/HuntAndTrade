@@ -34,32 +34,44 @@ public class PlayerShooting : MonoBehaviour
     private bool isWaitingForAttackRelease;
 
     public WeaponState State => state;
-    public bool IsAiming => state == WeaponState.Drawn && controls.Player.Aim.IsPressed();
+    public bool IsAiming => state == WeaponState.Drawn && !playerController.IsSprinting && controls.Player.Aim.IsPressed();
     public WeaponData Data => weaponData;
     public WeaponAmmo Ammo => weaponAmmo;
+
+    private AudioSource source;
 
     private void Awake()
     {
         controls = new Controls();
+        KeyBindingStorage.Load(controls.asset);
         shotEffectWait = new WaitForSeconds(weaponData.ShotEffectDuration);
         currentFieldOfView = weaponData.DefaultFieldOfView;
         weaponAmmo.Initialize(weaponData);
     }
 
+    private void Start()
+    {
+        source = SoundsManagerScript.instance.InitAudioSource(SoundsManagerScript.instance.SFXGroup);
+    }
+
     private void OnEnable()
     {
+        KeyBindingStorage.Load(controls.asset);
+        KeyBindingStorage.BindingsChanged += ReloadBindings;
+
         controls.Player.Enable();
         isWaitingForAttackRelease = true;
     }
 
     private void OnDisable()
     {
+        KeyBindingStorage.BindingsChanged -= ReloadBindings;
         controls.Player.Disable();
     }
 
     private void OnDestroy()
     {
-        controls.Dispose();
+        controls.Dispose(); // ca fais quoi ?
     }
 
     private void Update()
@@ -154,7 +166,8 @@ public class PlayerShooting : MonoBehaviour
 
     private void UpdateAim()
     {
-        bool isAiming = state == WeaponState.Drawn && controls.Player.Aim.IsPressed();
+        //bool isAiming = state == WeaponState.Drawn && controls.Player.Aim.IsPressed();
+        bool isAiming = IsAiming;
         float targetFieldOfView = isAiming ? weaponData.AimFieldOfView : weaponData.DefaultFieldOfView;
 
         currentFieldOfView = Mathf.MoveTowards(currentFieldOfView, targetFieldOfView, weaponData.AimTransitionSpeed * Time.deltaTime);
@@ -180,7 +193,7 @@ public class PlayerShooting : MonoBehaviour
             return;
         }
 
-        if (state != WeaponState.Drawn || Time.time < nextFireTime)
+        if (state != WeaponState.Drawn || playerController.IsSprinting || Time.time < nextFireTime)
         {
             return;
         }
@@ -254,7 +267,7 @@ public class PlayerShooting : MonoBehaviour
 
     private void PlaySound(SoundData soundData)
     {
-        SoundManager.Play(soundData, gunEnd.position);
+        SoundsManagerScript.instance.PlaySFX(source, soundData.PickClip());
     }
 
     private IEnumerator ShotEffect()
@@ -262,5 +275,9 @@ public class PlayerShooting : MonoBehaviour
         laserLine.enabled = true;
         yield return shotEffectWait;
         laserLine.enabled = false;
+    }
+    private void ReloadBindings()
+    {
+        KeyBindingStorage.Load(controls.asset);
     }
 }

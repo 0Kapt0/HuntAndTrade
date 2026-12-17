@@ -1,5 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.InputSystem;
+using System.Collections.Generic;
 using TMPro;
 
 public class HUD : MonoBehaviour
@@ -22,10 +24,15 @@ public class HUD : MonoBehaviour
     [Header("weapon")]
     [SerializeField] private TMP_Text weaponNameText;
     [SerializeField] private TMP_Text ammoText;
+    [SerializeField] private GameObject weaponIcon;
+    [SerializeField] private GameObject ammoIcon;
+    [SerializeField] private GameObject nameIcon;
 
-    [Header("status")]
-    [SerializeField] private GameObject playerStunnedIcon;
-    [SerializeField] private GameObject horseStunnedIcon;
+    [Header("stun")]
+    [SerializeField] private CanvasGroup stunPanel;
+    [SerializeField] private float fadeSpeed = 4f;
+    [SerializeField] private float pluseSpeed = 4f;
+    [SerializeField] private float pulseStrength = 0.1f;
 
     [Header("crosshair")]
     [SerializeField] private Image crosshairPlayer;
@@ -33,21 +40,34 @@ public class HUD : MonoBehaviour
     [SerializeField] private RawImage crosshairFocus;
 
     [Header("quests")]
+    [SerializeField] private GameObject questPanel;
     [SerializeField] private TMP_Text questTitle1;
     [SerializeField] private TMP_Text animal1;
-    [SerializeField] private TMP_Text questTitle2;
-    [SerializeField] private TMP_Text animal2;
     [SerializeField] private TMP_Text daysLeft;
+    [SerializeField] private GameObject infoPanel;
+    [SerializeField] private TMP_Text infoText;
 
     [Header("action")]
     [SerializeField] private Image backgroundAction;
     [SerializeField] private TMP_Text action;
 
-    [Header("stealth")]
-    [SerializeField] private RawImage eye;
-
     private RuntimeQuestData observedQuest;
     private int currentDay = 1;
+    private HashSet<QuestSO> failedQuests = new();
+
+    private Controls controls;
+
+    private void ToggleQuestPanel()
+    {
+        if (questPanel == null || Keyboard.current == null)
+            return;
+
+        if (controls.Player.DisplayQuest.WasPressedThisFrame())
+        {
+            questPanel.SetActive(!questPanel.activeSelf);
+            infoPanel.SetActive(!infoPanel.activeSelf);
+        }
+    }
 
     private void Awake()
     {
@@ -58,6 +78,15 @@ public class HUD : MonoBehaviour
         }
 
         Instance = this;
+
+        controls = new Controls();
+        KeyBindingStorage.Load(controls.asset);
+        InteractableData.Initialize(controls.asset);
+    }
+
+    private void OnDestroy()
+    {
+        controls.Dispose();
     }
 
     private void RefreshAmmo(int magazineAmmo, int reserveAmmo)
@@ -89,6 +118,18 @@ public class HUD : MonoBehaviour
 
     private void RefreshWeaponState(WeaponState weaponState)
     {
+        if (ammoText != null)
+            ammoText.gameObject.SetActive(weaponState != WeaponState.Holstered);
+
+        if (weaponIcon  != null)
+            weaponIcon.gameObject.SetActive(weaponState != WeaponState.Holstered);
+
+        if (ammoIcon != null)
+            ammoIcon.gameObject.SetActive(weaponState != WeaponState.Holstered);
+
+        if (nameIcon != null)
+            nameIcon.gameObject.SetActive(weaponState != WeaponState.Holstered);
+
         if (weaponNameText != null && playerShooting != null && playerShooting.Data != null)
         {
             weaponNameText.text = weaponState == WeaponState.Holstered ? "" : playerShooting.Data.DisplayName;
@@ -97,44 +138,81 @@ public class HUD : MonoBehaviour
         UpdateCrosshair();
     }
 
-    private QuestSO GetQuestForDay(int day, int slotIndex)
+    private string FormatQuestTime(QuestSO questSO)
     {
-        int index = (day -1) * 2 + slotIndex;
+        if (questSO == null || !questSO.HasTimeLimit)
+            return "";
 
-        if (index < 0 || index >= questManager.AllQuests.Count)
-            return null;
+        bool current = questManager.CurrentQuest != null && questManager.CurrentQuest.Definition == questSO;
+        float seconds = current ? questManager.CurrentQuest.TimeRemaining : questSO.TimeLimit;
+        int total = Mathf.CeilToInt(seconds);
 
-        return questManager.AllQuests[index];
+        return (total / 60) + ":" + (total % 60).ToString("00");
+    }
+
+    private string FormatQuestTitle(QuestSO questSO)
+    {
+        if (questSO == null)
+            return "";
+
+        if (questManager.IsCompleted(questSO))
+            return questSO.Title + "    Done";
+
+        if (failedQuests.Contains(questSO))
+            return questSO.Title + "    Failed";
+
+        if (!questSO.HasTimeLimit)
+            return questSO.Title;
+
+        bool current = questManager.CurrentQuest != null && questManager.CurrentQuest.Definition == questSO;
+        float seconds = current ? questManager.CurrentQuest.TimeRemaining : questSO.TimeLimit;
+        int total = Mathf.CeilToInt(seconds);
+
+        return questSO.Title + "    " + FormatQuestTime(questSO);
     }
 
     private string FormatQuestProgress(QuestSO questSO)
     {
+        if (questSO == null)
+            return "";
+
+        string text = "";
+
         if (questManager.CurrentQuest != null && questManager.CurrentQuest.Definition == questSO)
         {
-            var activeObj = questManager.CurrentQuest.Objectives[0];
-            return activeObj.Animal + ": " + activeObj.Current + "/" + activeObj.Required;
+            foreach (var obj in questManager.CurrentQuest.Objectives)
+                text += "- " + obj.Animal + " " + obj.Current + " / " + obj.Required + "\n";
+        }
+        else
+        {
+            bool done = questManager.IsCompleted(questSO);
+
+            foreach (var obj in questSO.Objectives)
+                text += "- " + obj.Animal + " " + (done ? obj.Count : 0) + " / " + obj.Count + "\n";
         }
 
-        var baseObj = questSO.Objectives[0];
-
-        if (questManager.IsCompleted(questSO))
-            return baseObj.Animal + ": " + baseObj.Count + "/" + baseObj.Count;
-
-        return baseObj.Animal + ": 0 / " + baseObj.Count;
+        return text.TrimEnd();
     }
 
     private void RefreshQuestUI()
     {
-        QuestSO quest1 = GetQuestForDay(currentDay, 0);
-        QuestSO quest2 = GetQuestForDay(currentDay, 1);
+        QuestSO current = questManager != null ? questManager.CurrentQuest?.Definition : null;
 
-        string title1 = quest1 != null ? quest1.Title : "";
-        string progress1 = FormatQuestProgress(quest1);
+        SetQuests(FormatQuestTitle(current), FormatQuestProgress(current), "", "");
 
-        string title2 = quest2 != null ? quest2.Title : "";
-        string progress2 = FormatQuestProgress(quest2);
-
-        SetQuests(title1, progress1, title2, progress2);
+        if (infoText != null)
+        {
+            if (current != null)
+            {
+                string time = FormatQuestTime(current);
+                infoText.text = current.Title + "   " + (time != "" ? time + "  " : "") + "      Day " + currentDay;
+            }
+            else
+            {
+                infoText.text = "No active quest    " + "      Day " + currentDay;
+            }
+        }
+            
     }
 
     private void HandleObjectiveProgressed(RuntimeQuestData quest, RuntimeObjective objective)
@@ -166,6 +244,9 @@ public class HUD : MonoBehaviour
 
     private void HandleQuestFinished(RuntimeQuestData quest)
     {
+        if (quest.State == QuestState.Failed)
+            failedQuests.Add(quest.Definition);
+
         if (observedQuest == quest)
         {
             UnsubscribeObjectiveEvents();
@@ -193,6 +274,11 @@ public class HUD : MonoBehaviour
             questManager.QuestFailed += HandleQuestFinished;
             questManager.QuestAbandoned += HandleQuestFinished;
         }
+
+        KeyBindingStorage.Load(controls.asset);
+        KeyBindingStorage.BindingsChanged += ReloadBindings;
+
+        controls.Player.Enable();
     }
 
     private void OnDisable()
@@ -216,26 +302,41 @@ public class HUD : MonoBehaviour
         }
 
         UnsubscribeObjectiveEvents();
+
+        KeyBindingStorage.BindingsChanged -= ReloadBindings;
+
+        controls.Player.Disable();
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
     {
+        if (questPanel != null)
+        {
+            questPanel.SetActive(false);
+            infoPanel.SetActive(true);
+        }
+
         SetAction("");
         RefreshAll();
     }
 
-    private void UpdateStatusIcon()
+    private void UpdateStun()
     {
-        if (playerStunnedIcon != null && playerController != null)
+        if (stunPanel == null)
+            return;
+
+        bool stunned = (playerController != null && playerController.IsStunned) || (horseController != null && horseController.IsStunned) ;
+
+        float target = 0f;
+
+        if (stunned)
         {
-            playerStunnedIcon.SetActive(playerController.IsStunned);
+            float wave = Mathf.Sin(Time.unscaledTime * pluseSpeed);
+            target = 1f - Mathf.Abs(wave) * pulseStrength;
         }
 
-        if (horseStunnedIcon != null && horseController != null)
-        {
-            horseStunnedIcon.SetActive(horseController.IsStunned);
-        }
+        stunPanel.alpha = Mathf.MoveTowards(stunPanel.alpha, target, fadeSpeed * Time.unscaledDeltaTime);
     }
 
     private void RefreshAll()
@@ -258,8 +359,6 @@ public class HUD : MonoBehaviour
         {
             SetQuests("", "", "", "");
         }
-
-        UpdateStatusIcon();
     }
 
     public void SetDay(int day, int totalDays)
@@ -279,12 +378,6 @@ public class HUD : MonoBehaviour
 
         if (animal1 != null)
             animal1.text = progress1;
-
-        if (questTitle2 != null)
-            questTitle2.text = title2;
-
-        if (animal2 != null)
-            animal2.text = progress2;
     }
 
     public void SetAction(string text)
@@ -310,10 +403,30 @@ public class HUD : MonoBehaviour
             crosshairFocus.gameObject.SetActive(state == CrosshairState.Aiming);
     }
 
+    public void ReloadBindings()
+    {
+        KeyBindingStorage.Load(controls.asset);
+    }
+
     // Update is called once per frame
     private void Update()
     {
-        UpdateCrosshair();
-        UpdateStatusIcon();
+        ToggleQuestPanel();
+        UpdateStun();
+
+        if (questManager != null)
+        {
+            RefreshQuestUI();
+
+            var quest = questManager.CurrentQuest;
+            bool warning = quest != null && quest.Definition.HasTimeLimit && quest.TimeRemaining <= 60f;
+            Color color = (warning && Mathf.Repeat(Time.time, 0.5f) < 0.25f) ? Color.red : Color.white;
+
+            if (questTitle1 != null)
+                questTitle1.color = color;
+
+            if (infoText != null)
+                infoText.color = color;
+        }
     }
 }

@@ -1,18 +1,25 @@
 using UnityEngine;
+using UnityEngine.Events;
 
-public class Interactable : MonoBehaviour
+public class Interactable : MonoBehaviour, IInteractable
 {
-    [SerializeField] private string actionText;
-    
-    public void ShowAction()
+    [SerializeField] private InteractableData.AnimalName animalName = InteractableData.AnimalName.None;
+    [SerializeField] private UnityEvent onInteract;
+
+    private void Awake()
     {
-        if (HUD.Instance != null)
-            HUD.Instance.SetAction(actionText);
+        if (animalName == InteractableData.AnimalName.None)
+        {
+            Debug.LogError($"Erreur: aucun nom d'animal saisi pour le pop up de commande de l'HUD. Erreur déclenchée par {gameObject.name}", this);
+        }
     }
 
-    public void HideAction()
+    public virtual bool CanInteract(PlayerInteractor player) => !player.Carry.HasCarried;
+
+    public virtual string GetPrompt(PlayerInteractor player) => InteractableData.ApplyText(animalName);
+
+    public virtual void Interact(PlayerInteractor player)
     {
-        if (HUD.Instance != null)
-            HUD.Instance.SetAction("");
+        onInteract?.Invoke();
     }
 }
