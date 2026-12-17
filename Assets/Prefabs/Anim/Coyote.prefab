@@ -56,6 +56,7 @@ MonoBehaviour:
   animator: {fileID: 8029702117368363147}
   turnSharpness: 8
   deathPush: 2
+  roamAfterFleeDelay: 2
   dartRight: 1
   turnAngle: 90
 --- !u!114 &5632085624478568672
@@ -70,7 +71,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf27512020bc9ef47b27d139e9866e2d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShootableAnimal
-  currentHealth: 3
+  currentHealth: 1
 --- !u!114 &-7074066616212128765
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -83,6 +84,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 617840f45a7ce854fb9b8c579bb197f5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnimalInteractable
+  animalName: 0
 --- !u!195 &1583342422925880022
 NavMeshAgent:
   m_ObjectHideFlags: 0
