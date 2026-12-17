@@ -48,8 +48,6 @@ public class AnimalBase : MonoBehaviour
 
     private NavMeshAgent agent;
 
-    private NavMeshAgent agent;
-
     [Header("Sounds")]
     private AudioSource sourceCry;
     private AudioSource sourceDie;

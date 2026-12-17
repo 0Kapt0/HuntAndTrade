@@ -56,10 +56,11 @@ MonoBehaviour:
   animator: {fileID: 0}
   turnSharpness: 8
   deathPush: 2
+  roamAfterFleeDelay: 2
   walkingSoundData: {fileID: 11400000, guid: bb690ca959e362d4eb5f30722cdb85de, type: 2}
   crySoundData: {fileID: 11400000, guid: e188a4cfef32cb346a9b9c8134d42070, type: 2}
   dyingSoundData: {fileID: 11400000, guid: 8a3c251f8cb190e448e875fc553ee64e, type: 2}
-  stepDistance: 0.1
+  stepDistance: 1
 --- !u!114 &-8958485001260982521
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -130,7 +131,7 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 0
+  m_UseGravity: 1
   m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 64

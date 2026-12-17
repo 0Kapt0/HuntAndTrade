@@ -122,12 +122,15 @@ public class FootStepsManager : MonoBehaviour // objet a mettre dans la scene qu
         return null;
     }
 
-    public void InitAudioSource(AudioSource source, FootStepsData data)
+    public void InitAudioSource(AudioSource source)
     {
-        source.volume = data.Volume;
-        source.pitch = data.Pitch;
-        source.spatialBlend = data.SpatialBlend;
-        source.minDistance = data.MinDistance;
-        source.maxDistance = data.MaxDistance;
+        foreach (FootStepsData data in footStepsDatas)
+        {
+            source.volume = data.Volume;
+            source.pitch = data.Pitch;
+            source.spatialBlend = data.SpatialBlend;
+            source.minDistance = data.MinDistance;
+            source.maxDistance = data.MaxDistance;
+        }
     }
 }
