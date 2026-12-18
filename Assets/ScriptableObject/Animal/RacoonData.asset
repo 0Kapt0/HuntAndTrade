@@ -29,4 +29,4 @@ MonoBehaviour:
   closeTriggerDistance: 0
   closeReactionTime: 0
   stunDuration: 0
-  isLarge: 0
+  isLarge: 1
