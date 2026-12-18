@@ -3429,6 +3429,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Map Fusion
       objectReference: {fileID: 0}
+    - target: {fileID: 6905684348122492870, guid: 24cf6e3fb22ad8948a28f1bddd8e2022, type: 3}
+      propertyPath: m_DetailObjectDistance
+      value: 125
+      objectReference: {fileID: 0}
     - target: {fileID: 7724273205642688616, guid: 24cf6e3fb22ad8948a28f1bddd8e2022, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -3479,6 +3483,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6484534895098069406, guid: 24cf6e3fb22ad8948a28f1bddd8e2022, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2126205140}
+    - targetCorrespondingSourceObject: {fileID: 6484534895098069406, guid: 24cf6e3fb22ad8948a28f1bddd8e2022, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2126205146}
   m_SourcePrefab: {fileID: 100100000, guid: 24cf6e3fb22ad8948a28f1bddd8e2022, type: 3}
 --- !u!4 &2126205133 stripped
 Transform:
@@ -3541,6 +3548,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MapNavMeshBuilder
   surface: {fileID: 2126205140}
+--- !u!114 &2126205146
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1554609756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8f3a722a6cfcb24b8f88adb1c040f12, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TerrainEdgeFlattener
+  terrainGenerator: {fileID: 1121362545}
+  edgeFlatWidth: 40
+  groundMaterial: {fileID: 2100000, guid: 4c720fde458d14948a65fdcd0c27af25, type: 2}
+  groundSize: 256
+  fadeStart: 0.1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

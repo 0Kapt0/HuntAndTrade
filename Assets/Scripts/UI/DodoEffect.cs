@@ -122,7 +122,6 @@ public class DodoEffect : MonoBehaviour
         {
             elapsed += Time.deltaTime;
             SetAlpha(Mathf.Lerp(startAlpha, targetAlpha, elapsed / duration));
-            SoundsManagerScript.instance.SetMasterVolume(Mathf.Lerp(0, SoundsManagerScript.instance.currentAudioMixerValue * 100, elapsed / duration));
             yield return null;
         }
 

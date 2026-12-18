@@ -27,8 +27,6 @@ public class SoundsManagerScript : MonoBehaviour
         globalSource = gameObject.AddComponent<AudioSource>();
         globalSource.outputAudioMixerGroup = SFXGroup;
 
-        currentAudioMixerValue = GetMasterVolume();
-
         StartCoroutine(PreloadAllSounds());
     }
 
@@ -57,13 +55,6 @@ public class SoundsManagerScript : MonoBehaviour
     {
         audioMixer.SetFloat("MasterVolume", Mathf.Log10(Mathf.Max(level, 0.0001f)) * 20); // calcul qui permet de convertir une valeur Slider en décibels (car le volume est en decibel sur Unity)
     }
-
-    //public float SetCurrentVolume()
-    //{
-    //    currentAudioMixerValue = GetMasterVolume();
-    //    Debug.Log("current : " +  currentAudioMixerValue);
-    //    return currentAudioMixerValue;
-    //}
 
     public void SetSFXVolume(float level)
     {

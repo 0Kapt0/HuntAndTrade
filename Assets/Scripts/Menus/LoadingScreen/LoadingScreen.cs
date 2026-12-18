@@ -24,11 +24,6 @@ public class LoadingScreen : MonoBehaviour
 
         isLoading = true;
 
-        //float current = SoundsManagerScript.instance.SetCurrentVolume();
-        //Debug.Log("Before : " + current);
-
-        SoundsManagerScript.instance.SetMasterVolume(0);
-
         AsyncOperation operation = SceneManager.LoadSceneAsync(sceneName);
  
         operation.allowSceneActivation = false;
