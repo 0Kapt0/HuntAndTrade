@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Audio;
 
@@ -25,6 +26,8 @@ public class SoundsManagerScript : MonoBehaviour
 
         globalSource = gameObject.AddComponent<AudioSource>();
         globalSource.outputAudioMixerGroup = SFXGroup;
+
+        StartCoroutine(PreloadAllSounds());
     }
 
     public void PlayMusic(AudioSource source, AudioClip clip, bool isLooping = true)
@@ -55,7 +58,7 @@ public class SoundsManagerScript : MonoBehaviour
 
     public void SetSFXVolume(float level)
     {
-        audioMixer.SetFloat("SFX_Volume", Mathf.Log10(Mathf.Max(level, 0.0001f)) * 20); 
+        audioMixer.SetFloat("SFX_Volume", Mathf.Log10(Mathf.Max(level, 0.0001f)) * 20);
     }
 
     public void SetMusicsVolume(float level)
@@ -90,5 +93,38 @@ public class SoundsManagerScript : MonoBehaviour
     {
         audioMixer.GetFloat("Ambience_Volume", out float volume);
         return Mathf.Pow(10, volume / 20f) * 100f;
+    }
+
+    private IEnumerator PreloadAllSounds()
+    {
+        AudioClip[] allClips = Resources.LoadAll<AudioClip>("");
+
+        // Demande le chargement de tous les sons
+        foreach (AudioClip clip in allClips)
+        {
+            clip.LoadAudioData();
+        }
+
+        // Attend que tous les sons soient chargés
+        bool allLoaded = false;
+
+        while (!allLoaded)
+        {
+            allLoaded = true;
+
+            foreach (AudioClip clip in allClips)
+            {
+                if (clip.loadState == AudioDataLoadState.Loading ||
+                    clip.loadState == AudioDataLoadState.Unloaded)
+                {
+                    allLoaded = false;
+                    break;
+                }
+            }
+
+            yield return null;
+        }
+
+        Debug.Log($"Préchargement terminé : {allClips.Length} sons.");
     }
 }

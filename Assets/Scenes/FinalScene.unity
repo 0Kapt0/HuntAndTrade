@@ -359,6 +359,18 @@ PrefabInstance:
       propertyPath: ReferenceObject
       value: 
       objectReference: {fileID: 1410826528}
+    - target: {fileID: 4714163477338127309, guid: db926b4c2d980584c9109b4bd72442b8, type: 3}
+      propertyPath: Objects.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4714163477338127309, guid: db926b4c2d980584c9109b4bd72442b8, type: 3}
+      propertyPath: 'Objects.Array.data[0]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4714163477338127309, guid: db926b4c2d980584c9109b4bd72442b8, type: 3}
+      propertyPath: 'Objects.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1932747276}
     - target: {fileID: 6754021845456046288, guid: db926b4c2d980584c9109b4bd72442b8, type: 3}
       propertyPath: questManager
       value: 
@@ -2538,7 +2550,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5473590414815852174, guid: 6bfb9c7cd6eb6f347b8f63a94cbcaa7c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 46.07083
+      value: 44.22
       objectReference: {fileID: 0}
     - target: {fileID: 5473590414815852174, guid: 6bfb9c7cd6eb6f347b8f63a94cbcaa7c, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2671,6 +2683,10 @@ PrefabInstance:
     - target: {fileID: 193264306008528008, guid: ee769706712df53499ae0c5c601bfa8e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0.000038946353
+      objectReference: {fileID: 0}
+    - target: {fileID: 306212501151421160, guid: ee769706712df53499ae0c5c601bfa8e, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 343434357597765629, guid: ee769706712df53499ae0c5c601bfa8e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -2931,6 +2947,10 @@ PrefabInstance:
     - target: {fileID: 3697859532573267773, guid: ee769706712df53499ae0c5c601bfa8e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 179.99986
+      objectReference: {fileID: 0}
+    - target: {fileID: 3699974231389696052, guid: ee769706712df53499ae0c5c601bfa8e, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 3727817734613742472, guid: ee769706712df53499ae0c5c601bfa8e, type: 3}
       propertyPath: m_Name
@@ -3325,6 +3345,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8761883613948039933, guid: ee769706712df53499ae0c5c601bfa8e, type: 3}
   m_PrefabInstance: {fileID: 1651294941}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1932747276 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2526637100671636788, guid: c715d8e7e7ff7b04088af2c5c9a507bf, type: 3}
+  m_PrefabInstance: {fileID: 1171772518}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8cd079535c66d444285c085774f3b43f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::QuantumTek.QuantumTravel.QT_MapObject
 --- !u!1001 &2126205132
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3368,6 +3399,10 @@ PrefabInstance:
     - target: {fileID: 5060002972470899443, guid: 24cf6e3fb22ad8948a28f1bddd8e2022, type: 3}
       propertyPath: biomeZones.Array.data[3].groundLayerIndex
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5216364179225453636, guid: 24cf6e3fb22ad8948a28f1bddd8e2022, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5744846660364923642, guid: 24cf6e3fb22ad8948a28f1bddd8e2022, type: 3}
       propertyPath: m_Name
@@ -3462,8 +3497,8 @@ MonoBehaviour:
   m_Center: {x: 0, y: 2, z: 0}
   m_LayerMask:
     serializedVersion: 2
-    m_Bits: 4294967295
-  m_UseGeometry: 0
+    m_Bits: 127
+  m_UseGeometry: 1
   m_DefaultArea: 0
   m_GenerateLinks: 0
   m_IgnoreNavMeshAgent: 1
@@ -3473,7 +3508,7 @@ MonoBehaviour:
   m_OverrideVoxelSize: 0
   m_VoxelSize: 0.16666667
   m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 23800000, guid: c9a83df718f37f54c83614803a9677ac, type: 2}
+  m_NavMeshData: {fileID: 23800000, guid: 6f984da65b5cdd245bb1ab796108ea0b, type: 2}
   m_BuildHeightMesh: 0
 --- !u!114 &2126205145
 MonoBehaviour:

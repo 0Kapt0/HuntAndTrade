@@ -43,15 +43,15 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 7510932363503164189, guid: 5929d17945dcd5443ab6f9a9f1e1483f, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 5c275a042eb1ff347a98052c9c0d8a1e, type: 3}
+  m_Resource: {fileID: 8300000, guid: 7cec07f82aee37a4db651d93bf34f17d, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.3
+  m_Volume: 0.1
   m_Pitch: 1
   Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
-  Priority: 200
+  Priority: 128
   DopplerLevel: 1
   MinDistance: 1
   MaxDistance: 500
