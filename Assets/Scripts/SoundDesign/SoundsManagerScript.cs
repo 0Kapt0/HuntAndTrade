@@ -11,8 +11,8 @@ public class SoundsManagerScript : MonoBehaviour
     public AudioMixerGroup musicGroup;
     public AudioMixerGroup SFXGroup;
     public AudioMixerGroup ambienceGroup;
-
     [HideInInspector] public AudioSource globalSource;
+    [HideInInspector] public float currentAudioMixerValue;
 
     void Awake()
     {

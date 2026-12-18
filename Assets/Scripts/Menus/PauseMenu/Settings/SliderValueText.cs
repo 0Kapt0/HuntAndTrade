@@ -1,7 +1,7 @@
 using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
-using UnityEngine.Audio;
+using UnityEngine.SceneManagement;
 
 public class SliderValueText : MonoBehaviour
 {
@@ -66,8 +66,6 @@ public class SliderValueText : MonoBehaviour
         valueTextString = (int)sliderValueF + "%";
         valueText.text = valueTextString;
         sliderValue.value = sliderValueF;
-
-
     }
 
     public void UpdateValue()

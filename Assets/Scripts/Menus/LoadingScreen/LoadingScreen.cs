@@ -25,7 +25,7 @@ public class LoadingScreen : MonoBehaviour
         isLoading = true;
 
         AsyncOperation operation = SceneManager.LoadSceneAsync(sceneName);
-
+ 
         operation.allowSceneActivation = false;
 
         while (operation.progress < 0.9f)
@@ -38,6 +38,9 @@ public class LoadingScreen : MonoBehaviour
         );
 
         operation.allowSceneActivation = true;
+
+        //SoundsManagerScript.instance.currentAudioMixerValue = current;
+        //Debug.Log("After : " + current);
     }
     
 }
