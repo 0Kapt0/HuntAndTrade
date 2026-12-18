@@ -57,6 +57,10 @@ MonoBehaviour:
   turnSharpness: 8
   deathPush: 2
   roamAfterFleeDelay: 2
+  walkingSoundData: {fileID: 11400000, guid: 0d2bdb10be3a7a44fba5a1193e2a486c, type: 2}
+  crySoundData: {fileID: 11400000, guid: e612a4b90b82b9c44a6efa71159fbdcc, type: 2}
+  dyingSoundData: {fileID: 11400000, guid: 25422d323c9a89f48b41071a29354c2f, type: 2}
+  stepDistance: 0.3
   dartRight: 1
   turnAngle: 90
 --- !u!114 &-7482781282894860606
@@ -84,7 +88,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 617840f45a7ce854fb9b8c579bb197f5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnimalInteractable
-  animalName: 0
+  animalName: 7
 --- !u!195 &-7886204733441889428
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -132,7 +136,7 @@ Rigidbody:
   m_UseGravity: 1
   m_IsKinematic: 1
   m_Interpolate: 0
-  m_Constraints: 0
+  m_Constraints: 64
   m_CollisionDetection: 0
 --- !u!65 &-6745497120964855974
 BoxCollider:

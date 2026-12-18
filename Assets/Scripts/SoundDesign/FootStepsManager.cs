@@ -1,4 +1,5 @@
 using UnityEngine;
+using static Unity.VisualScripting.Member;
 
 public class FootStepsManager : MonoBehaviour // objet a mettre dans la scene qui pourrait récupérer tout les animaux présents et leur attribuer leurs son automatiquement
 {
@@ -91,7 +92,7 @@ public class FootStepsManager : MonoBehaviour // objet a mettre dans la scene qu
 
     public void PlayFootstep(AudioSource source, FootStepsData.SurfaceType surfaceType)
     {
-        FootStepsData data = GetFootstepData(surfaceType);
+        FootStepsData data = GetFootstepData(source, surfaceType);
         if (data == null || data.Sounds == null || data.Sounds.Length == 0) 
             return;
 
@@ -105,17 +106,10 @@ public class FootStepsManager : MonoBehaviour // objet a mettre dans la scene qu
         {
             clip = data.Sounds[0];
         }
-
-        source.volume = data.Volume;
-        source.pitch = data.Pitch;
-        source.spatialBlend = data.SpatialBlend;
-        source.minDistance = data.MinDistance;
-        source.maxDistance = data.MaxDistance;
-
         source.PlayOneShot(clip);
     }
 
-    public FootStepsData GetFootstepData(FootStepsData.SurfaceType surfaceType)
+    public FootStepsData GetFootstepData(AudioSource source, FootStepsData.SurfaceType surfaceType)
     {
         foreach (FootStepsData data in footStepsDatas)
         {
@@ -126,5 +120,17 @@ public class FootStepsManager : MonoBehaviour // objet a mettre dans la scene qu
         }
 
         return null;
+    }
+
+    public void InitAudioSource(AudioSource source)
+    {
+        foreach (FootStepsData data in footStepsDatas)
+        {
+            source.volume = data.Volume;
+            source.pitch = data.Pitch;
+            source.spatialBlend = data.SpatialBlend;
+            source.minDistance = data.MinDistance;
+            source.maxDistance = data.MaxDistance;
+        }
     }
 }

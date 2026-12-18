@@ -415,17 +415,17 @@ LODGroup:
   m_AnimateCrossFading: 0
   m_LastLODIsBillboard: 0
   m_LODs:
-  - screenRelativeHeight: 0.3086958
+  - screenRelativeHeight: 0.4478124
     fadeTransitionWidth: 0.1
     renderers:
     - renderer: {fileID: 1403973500466302098}
     - renderer: {fileID: 4029566444554595018}
-  - screenRelativeHeight: 0.125
+  - screenRelativeHeight: 0.19944641
     fadeTransitionWidth: 0.1
     renderers:
     - renderer: {fileID: 2354010896675923003}
     - renderer: {fileID: 2152519761844161922}
-  - screenRelativeHeight: 0.03917076
+  - screenRelativeHeight: 0.04984583
     fadeTransitionWidth: 0.1
     renderers:
     - renderer: {fileID: 4949552330193500568}

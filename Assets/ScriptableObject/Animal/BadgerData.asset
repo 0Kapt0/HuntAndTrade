@@ -30,3 +30,7 @@ MonoBehaviour:
   closeReactionTime: 0
   stunDuration: 0
   isLarge: 0
+  walkingSoundData: {fileID: 11400000, guid: 920642f5f3ec64a4b8b85788d166aaf1, type: 2}
+  crySoundData: {fileID: 11400000, guid: 2787a6667a13bfb4c8368f26f8204779, type: 2}
+  dyingSoundData: {fileID: 11400000, guid: 52aae71e0424bf54889f65636833cda8, type: 2}
+  stepDistance: 0.1

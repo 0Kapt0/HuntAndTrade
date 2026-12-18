@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9518e0c8e97de1142838dfd1d6999864, type: 3}
+  m_Name: WildBoarWalkingData
+  m_EditorClassIdentifier: Assembly-CSharp::SoundData
+  clips:
+  - {fileID: 8300000, guid: c285eddafbc446140916bbb169a04746, type: 3}
+  - {fileID: 8300000, guid: 4f0d086d519d34a49a2e965316cef827, type: 3}
+  - {fileID: 8300000, guid: dee3b7471817a2346bcf4fcf59f2d4b2, type: 3}
+  - {fileID: 8300000, guid: 706d396d2b7c6764187cf48b4c9ef523, type: 3}
+  - {fileID: 8300000, guid: f3cb8d1dd7055c248aa4ae508badc226, type: 3}
+  volume: 1
+  volumeVariation: 0.05
+  pitch: 3
+  pitchVariation: 0
+  spatialBlend: 1
+  minimumDistance: 10
+  maximumDistance: 80

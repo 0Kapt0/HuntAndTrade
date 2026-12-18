@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using Unity.AI.Navigation;
-[DefaultExecutionOrder(360)]
+[DefaultExecutionOrder(1000)]
 public class MapNavMeshBuilder : MonoBehaviour
 {
     [SerializeField] private NavMeshSurface surface;

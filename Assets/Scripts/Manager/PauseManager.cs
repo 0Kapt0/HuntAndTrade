@@ -75,7 +75,7 @@ public class PauseManager : MonoBehaviour
         IsPaused = true;
         DisableBehaviours();
         Time.timeScale = 0f;
-        AudioListener.pause = true;
+        //AudioListener.pause = true;
         UnlockCursor();
         SetPauseMenuVisible(true);
         PauseChanged?.Invoke(true);
@@ -90,7 +90,7 @@ public class PauseManager : MonoBehaviour
 
         IsPaused = false;
         Time.timeScale = 1f;
-        AudioListener.pause = false;
+        //AudioListener.pause = false;
         RestoreBehaviours();
         LockCursor();
         SetPauseMenuVisible(false);
@@ -114,7 +114,7 @@ public class PauseManager : MonoBehaviour
     {
         IsPaused = false;
         Time.timeScale = 1f;
-        AudioListener.pause = false;
+        //AudioListener.pause = false;
     }
 
     private void HandlePauseInput()

@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9518e0c8e97de1142838dfd1d6999864, type: 3}
+  m_Name: FoxWalkingData
+  m_EditorClassIdentifier: Assembly-CSharp::SoundData
+  clips:
+  - {fileID: 8300000, guid: 297867f9963243742912a7a208bc6497, type: 3}
+  - {fileID: 8300000, guid: 20e86075eb2fc1a4bb9d3b31ce08cd6c, type: 3}
+  - {fileID: 8300000, guid: ead78aa0d49e6ed4191b3630299aa75e, type: 3}
+  - {fileID: 8300000, guid: aa73ce0fbf77c7d45bf8fd36d42c3d43, type: 3}
+  - {fileID: 8300000, guid: d9228b0f34813f0438d4c7e20d758463, type: 3}
+  volume: 1
+  volumeVariation: 0.05
+  pitch: 2
+  pitchVariation: 0.2
+  spatialBlend: 1
+  minimumDistance: 10
+  maximumDistance: 60

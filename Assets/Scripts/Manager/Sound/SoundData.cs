@@ -1,4 +1,5 @@
 using UnityEngine;
+using static Unity.VisualScripting.Member;
 
 [CreateAssetMenu(fileName = "NewSoundData", menuName = "Scriptable Objects/Sound Data")]
 public class SoundData : ScriptableObject
