@@ -361,12 +361,12 @@ PrefabInstance:
       objectReference: {fileID: 1410826528}
     - target: {fileID: 4714163477338127309, guid: db926b4c2d980584c9109b4bd72442b8, type: 3}
       propertyPath: Objects.Array.size
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4714163477338127309, guid: db926b4c2d980584c9109b4bd72442b8, type: 3}
       propertyPath: 'Objects.Array.data[0]'
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 390569408}
     - target: {fileID: 4714163477338127309, guid: db926b4c2d980584c9109b4bd72442b8, type: 3}
       propertyPath: 'Objects.Array.data[1]'
       value: 
@@ -498,13 +498,34 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2938861613952409219, guid: 92f0eb4da0dd5e84e8dc0d6081e669f5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 390569408}
   m_SourcePrefab: {fileID: 100100000, guid: 92f0eb4da0dd5e84e8dc0d6081e669f5, type: 3}
 --- !u!54 &390569406 stripped
 Rigidbody:
   m_CorrespondingSourceObject: {fileID: 5243875042500642591, guid: 92f0eb4da0dd5e84e8dc0d6081e669f5, type: 3}
   m_PrefabInstance: {fileID: 390569405}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &390569407 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2938861613952409219, guid: 92f0eb4da0dd5e84e8dc0d6081e669f5, type: 3}
+  m_PrefabInstance: {fileID: 390569405}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &390569408
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 390569407}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8cd079535c66d444285c085774f3b43f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::QuantumTek.QuantumTravel.QT_MapObject
+  Data: {fileID: 11400000, guid: bd72524102c6e5d439c2a1b186036e89, type: 2}
 --- !u!1001 &398135704
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3458,9 +3479,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6484534895098069406, guid: 24cf6e3fb22ad8948a28f1bddd8e2022, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2126205140}
-    - targetCorrespondingSourceObject: {fileID: 8401727936655444745, guid: 24cf6e3fb22ad8948a28f1bddd8e2022, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 24cf6e3fb22ad8948a28f1bddd8e2022, type: 3}
 --- !u!4 &2126205133 stripped
 Transform:

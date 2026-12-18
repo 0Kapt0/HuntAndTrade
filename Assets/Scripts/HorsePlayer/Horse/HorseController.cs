@@ -118,7 +118,7 @@ public class HorseController : MonoBehaviour
             else if (moveInput.y < -0.1f)
             {
                 float rate = currentSpeed > 0f ? brakeDeceleration : reverseAcceleration;
-                currentSpeed = Mathf.MoveTowards(currentSpeed, walksSpeed, rate * step);
+                currentSpeed = Mathf.MoveTowards(currentSpeed, -walksSpeed, rate * step);
             }
             else
             {
