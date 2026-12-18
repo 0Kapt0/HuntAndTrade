@@ -101,7 +101,7 @@ public class ButcherScript : MonoBehaviour, IInteractable
         // Safety net in case Interact is called without going through CanInteract
         if (isTalking) return;
 
-        if(playerCarry.Carried != null)
+        if (playerCarry.Carried != null)
         {
             questManager.ReportHunt(playerCarry.Carried.animalData.animalType);
             playerCarry.Sell();
@@ -125,20 +125,22 @@ public class ButcherScript : MonoBehaviour, IInteractable
                 return;
             }
         }
-
-        // The butcher gives every quest of the catalogue, in order
-        QuestSO next = questManager.GetNextQuest();
-
-        if (next == null)
+        else
         {
-            // No quest left to give
-            isEndDialogue = true;
-            SayEndDialogue();
-            return;
-        }
+            // The butcher gives every quest of the catalogue, in order
+            QuestSO next = questManager.GetNextQuest();
 
-        // The quest starts only once the player has read the whole offer
-        Talk(next.OfferDialogues, () => questManager.TryStartQuest(next));
+            if (next == null)
+            {
+                // No quest left to give
+                isEndDialogue = true;
+                SayEndDialogue();
+                return;
+            }
+
+            // The quest starts only once the player has read the whole offer
+            Talk(next.OfferDialogues, () => questManager.TryStartQuest(next));
+        }
     }
 
     private void SayAmmo()
