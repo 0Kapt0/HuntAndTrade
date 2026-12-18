@@ -700,6 +700,22 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 877549937250769113, guid: a058fed985e466443a7b49bc792a0187, type: 3}
+      propertyPath: inset
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 877549937250769113, guid: a058fed985e466443a7b49bc792a0187, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 877549937250769113, guid: a058fed985e466443a7b49bc792a0187, type: 3}
+      propertyPath: treeDensity
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 877549937250769113, guid: a058fed985e466443a7b49bc792a0187, type: 3}
+      propertyPath: insideMargin
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 877549937250769113, guid: a058fed985e466443a7b49bc792a0187, type: 3}
       propertyPath: terrainGenerator
       value: 
       objectReference: {fileID: 1121362545}
