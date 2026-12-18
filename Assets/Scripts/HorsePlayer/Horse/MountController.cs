@@ -16,6 +16,7 @@ public class MountController : MonoBehaviour
     private Controls controls;
     private Rigidbody playerBody;
     public bool isMounted;
+    private bool startFixPos = true;
 
     private void Awake()
     {
@@ -49,6 +50,7 @@ public class MountController : MonoBehaviour
 
     private void Start()
     {
+        startFixPos = true;
         SetMounted(startMounted);
     }
 
@@ -93,6 +95,7 @@ public class MountController : MonoBehaviour
 
     private void TryMount()
     {
+        startFixPos = false;
         if (player.IsStunned)
         {
             return;
@@ -123,7 +126,7 @@ public class MountController : MonoBehaviour
 
             player.transform.SetPositionAndRotation(saddlePoint.position, saddlePoint.rotation);
         }
-        else
+        else if (!startFixPos)
         {
             player.SetMounted(false);
 
