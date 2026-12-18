@@ -440,6 +440,10 @@ PrefabInstance:
       value: Butcher
       objectReference: {fileID: 0}
     - target: {fileID: 6219381278916130722, guid: 92f0eb4da0dd5e84e8dc0d6081e669f5, type: 3}
+      propertyPath: clock
+      value: 
+      objectReference: {fileID: 1602429019}
+    - target: {fileID: 6219381278916130722, guid: 92f0eb4da0dd5e84e8dc0d6081e669f5, type: 3}
       propertyPath: endScreen
       value: 
       objectReference: {fileID: 273439722}
@@ -2685,6 +2689,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 6484534895098069406, guid: 24cf6e3fb22ad8948a28f1bddd8e2022, type: 3}
   m_PrefabInstance: {fileID: 2126205132}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1602429019 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8513262105139945371, guid: db926b4c2d980584c9109b4bd72442b8, type: 3}
+  m_PrefabInstance: {fileID: 273439721}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4914d54c8288dd245a0fa665d5de6195, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Clock
 --- !u!1001 &1651294941
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -119,7 +119,7 @@ public class Clock : MonoBehaviour
         isRunning = true;
     }
 
-    private void EndDay()
+    public void EndDay()
     {
         if (questManager != null)
             questManager.AbandonCurrentQuest();

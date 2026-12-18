@@ -9,6 +9,7 @@ public class ButcherScript : MonoBehaviour, IInteractable
 
     [SerializeField] private Animator animator;
     [SerializeField] private QuestManager questManager;
+    [SerializeField] private Clock clock;
     [SerializeField] private PlayerShooting playerShoot;
     [SerializeField] private PlayerCarry playerCarry;
 
@@ -31,6 +32,8 @@ public class ButcherScript : MonoBehaviour, IInteractable
     private bool playerNeedsAmmo = false;
     private bool isEndDialogue = false;
 
+    private int dailyQuestCount = 0;
+
     private bool isTalking;
     private PlayerDialogueLock playerLock;
 
@@ -44,11 +47,17 @@ public class ButcherScript : MonoBehaviour, IInteractable
     private void OnEnable()
     {
         playerShoot.WeaponAmmo.AmmoChanged += HandleAmmoChanged;
+        questManager.QuestCompleted += HandleQuestCompleted;
+        questManager.QuestFailed += HandleQuestCompleted;
+        questManager.QuestAbandoned += HandleQuestCompleted;
     }
 
     private void OnDisable()
     {
         playerShoot.WeaponAmmo.AmmoChanged -= HandleAmmoChanged;
+        questManager.QuestCompleted -= HandleQuestCompleted;
+        questManager.QuestFailed -= HandleQuestCompleted;
+        questManager.QuestAbandoned -= HandleQuestCompleted;
         DialogueUI.lineStarted -= HandleLineStarted;
     }
 
@@ -71,6 +80,16 @@ public class ButcherScript : MonoBehaviour, IInteractable
     {
         // The player needs ammo if they have none left in their magazine and reserve
         playerNeedsAmmo = reserve <= 0;
+    }
+
+    private void HandleQuestCompleted(RuntimeQuestData quest)
+    {
+        dailyQuestCount++;
+        if (dailyQuestCount == 2)
+        {
+            dailyQuestCount = 0;
+            clock.EndDay();
+        }
     }
 
     /// <summary>
@@ -109,6 +128,7 @@ public class ButcherScript : MonoBehaviour, IInteractable
 
         // The butcher gives every quest of the catalogue, in order
         QuestSO next = questManager.GetNextQuest();
+
         if (next == null)
         {
             // No quest left to give
