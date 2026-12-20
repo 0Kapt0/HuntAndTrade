@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30473d6ef2e787f41b62df4bdde24bb6, type: 3}
+  m_Name: New Day 6 Quest 1
+  m_EditorClassIdentifier: Assembly-CSharp::QuestSO
+  questId: 11
+  title: Last Light
+  description: 
+  offerDialogues:
+  - dialogue: Morning butch yesterday was crazy, better be harder, these animals
+      have nothing on me.
+    playerDialogue: 1
+  - dialogue: Last day buddy. Bring me three rabbits, two foxies and two turkies
+      from the Meadow in five minutes. The market cart needs them for its first run.
+    playerDialogue: 0
+  - dialogue: "That's one hell of a time limit butch, but I\u2019ll get the Meadow
+      order started."
+    playerDialogue: 1
+  objectives:
+  - animal: 0
+    count: 3
+    biome: 0
+  - animal: 6
+    count: 2
+    biome: 0
+  - animal: 1
+    count: 2
+    biome: 0
+  timeLimit: 480

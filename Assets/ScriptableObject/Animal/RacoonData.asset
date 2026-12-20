@@ -23,7 +23,7 @@ MonoBehaviour:
   MountedTriggerDistance: 6
   StandingTriggerDistance: 3
   CrouchedTriggerDistance: 2
-  roamRadius: 3
+  roamRadius: 5
   walkSpeed: 1.5
   roamPauseTime: 2
   closeTriggerDistance: 0

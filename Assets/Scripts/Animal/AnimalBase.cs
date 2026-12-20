@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.Audio;
 
 public enum AnimalState
 {
@@ -143,11 +144,11 @@ public class AnimalBase : MonoBehaviour
 
     // ---------- Life cycle ----------
 
-    private AudioSource InitSounds(SoundData data)
+    private AudioSource InitSounds(SoundData data, AudioMixerGroup group)
     {
         AudioSource source = gameObject.AddComponent<AudioSource>();
 
-        source.outputAudioMixerGroup = SoundsManagerScript.instance.SFXGroup;
+        source.outputAudioMixerGroup = group;
         data.SetAllDatas(source);
 
         return source;
@@ -155,9 +156,9 @@ public class AnimalBase : MonoBehaviour
 
     protected virtual void Start()
     {
-        sourceCry = InitSounds(crySoundData);
-        sourceDie = InitSounds(dyingSoundData);
-        sourceWalk = InitSounds(walkingSoundData);
+        sourceCry = InitSounds(crySoundData, SoundsManagerScript.instance.ambienceGroup);
+        sourceDie = InitSounds(dyingSoundData, SoundsManagerScript.instance.ambienceGroup);
+        sourceWalk = InitSounds(walkingSoundData, SoundsManagerScript.instance.ambienceGroup);
 
         nextCryDelay = Random.Range(5f, 15f);
 
@@ -241,7 +242,7 @@ public class AnimalBase : MonoBehaviour
                 roamingAfterFlee = false;
                 isPanicking = false;
 
-                Debug.Log(animalData.animalName + " starts moving!");
+                //Debug.Log(animalData.animalName + " starts moving!");
             }
         }
 

@@ -7,22 +7,35 @@ public struct Biomes
     public BiomeType type;
     public List<Transform> spawnPoints;
 }
+
 public class AnimalManager : MonoBehaviour
 {
+    [Header("References")]
     [SerializeField] private QuestManager questManager;
+
+    [Header("Animal Data")]
     [SerializeField] private List<AnimalData> animalsDataList;
+
+    [Header("Biome Spawn Points")]
     [SerializeField] private List<Biomes> biomeList;
 
-    private List<GameObject> spawnedAnimals = new List<GameObject>();
+    private readonly Dictionary<HuntedAnimal, AnimalData> animalsByType = new();
 
-    private readonly Dictionary<HuntedAnimal, AnimalData> animalsByType = new Dictionary<HuntedAnimal, AnimalData>();
-    private readonly Dictionary<BiomeType, List<Transform>> spawnPointsByBiome = new Dictionary<BiomeType, List<Transform>>();
+    private readonly Dictionary<BiomeType, List<Transform>> spawnPointsByBiome = new();
 
-    // Index the animal data by type and merge the spawn points of each biome
+    // Associe chaque animal à son Spawn Point.
+    private readonly Dictionary<GameObject, Transform> animalSpawnPoints = new();
+
+    // Contient tous les Spawn Points actuellement occupés.
+    private readonly HashSet<Transform> occupiedSpawnPoints = new();
+
     private void Awake()
     {
         foreach (var data in animalsDataList)
-            animalsByType[data.animalType] = data;
+        {
+            if (data != null)
+                animalsByType[data.animalType] = data;
+        }
 
         foreach (var biome in biomeList)
         {
@@ -31,6 +44,7 @@ public class AnimalManager : MonoBehaviour
                 points = new List<Transform>();
                 spawnPointsByBiome[biome.type] = points;
             }
+
             points.AddRange(biome.spawnPoints);
         }
     }
@@ -45,41 +59,114 @@ public class AnimalManager : MonoBehaviour
         questManager.QuestStarted -= HandleQuestStarted;
     }
 
-    /// <summary>Spawns the animals of every objective in the biome imposed by that objective.</summary>
     private void HandleQuestStarted(RuntimeQuestData quest)
     {
+        // Libère les points dont les animaux ont été détruits.
+        CleanDestroyedAnimals();
+
         foreach (var objective in quest.Objectives)
         {
-            // Each objective has its own biome, so look the spawn points up per objective
-            if (!spawnPointsByBiome.TryGetValue(objective.Biome, out var points) || points.Count == 0)
+            if (!animalsByType.TryGetValue(objective.Animal, out var data))
             {
-                Debug.LogWarning($"No spawn point found for biome {objective.Biome}");
+                Debug.LogWarning($"No AnimalData found for {objective.Animal}");
+                continue;
+            }
+
+            // Vérifie que l'animal peut apparaître dans ce biome.
+            if (data.spawnBiomes == null || !data.spawnBiomes.Contains(objective.Biome))
+            {
+                Debug.LogWarning(
+                    $"{data.animalName} cannot spawn in biome {objective.Biome}"
+                );
+                continue;
+            }
+
+            if (!spawnPointsByBiome.TryGetValue(objective.Biome, out var points))
+            {
+                Debug.LogWarning($"No spawn points found for biome {objective.Biome}");
                 continue;
             }
 
             for (int i = 0; i < objective.Required + 2; i++)
-                SpawnAnimal(objective.Animal, points);
+            {
+                if (!SpawnAnimal(data, points))
+                {
+                    Debug.LogWarning(
+                        $"Not enough available spawn points for {data.animalName} in {objective.Biome}"
+                    );
+                    break;
+                }
+            }
         }
     }
 
-    /// <summary>Spawns one animal on a random spawn point of the given list.</summary>
-    private void SpawnAnimal(HuntedAnimal animal, List<Transform> points)
+    private bool SpawnAnimal(AnimalData data, List<Transform> points)
     {
-        if (!animalsByType.TryGetValue(animal, out var data))
+        // Récupère uniquement les points encore disponibles.
+        List<Transform> availablePoints = new();
+
+        foreach (Transform point in points)
         {
-            Debug.LogWarning($"No AnimalData found for {animal}");
-            return;
+            if (point != null && !occupiedSpawnPoints.Contains(point))
+                availablePoints.Add(point);
         }
 
-        Transform point = points[Random.Range(0, points.Count)];
-        GameObject animalOBJ = Instantiate(data.animalPrefab, point.position, point.rotation);
-        spawnedAnimals.Add(animalOBJ);
+        if (availablePoints.Count == 0)
+            return false;
+
+        if (data.animalPrefab == null)
+        {
+            Debug.LogWarning($"No prefab assigned to {data.animalName}");
+            return false;
+        }
+
+        // Sélectionne un point disponible au hasard.
+        Transform pointSelected = availablePoints[Random.Range(0, availablePoints.Count)];
+
+        GameObject animalOBJ = Instantiate(
+            data.animalPrefab,
+            pointSelected.position,
+            pointSelected.rotation
+        );
+
+        if (animalOBJ == null)
+            return false;
+
+        // Enregistre l'occupation du point.
+        occupiedSpawnPoints.Add(pointSelected);
+        animalSpawnPoints.Add(animalOBJ, pointSelected);
+
+        return true;
+    }
+
+    private void CleanDestroyedAnimals()
+    {
+        List<GameObject> destroyedAnimals = new();
+
+        foreach (var pair in animalSpawnPoints)
+        {
+            if (pair.Key == null)
+                destroyedAnimals.Add(pair.Key);
+        }
+
+        foreach (GameObject animal in destroyedAnimals)
+        {
+            if (animalSpawnPoints.TryGetValue(animal, out Transform point))
+                occupiedSpawnPoints.Remove(point);
+
+            animalSpawnPoints.Remove(animal);
+        }
     }
 
     public void DestroyAnimals()
     {
-        foreach (var animal in spawnedAnimals)
-            Destroy(animal);
-        spawnedAnimals.Clear();
+        foreach (var animal in animalSpawnPoints.Keys)
+        {
+            if (animal != null)
+                Destroy(animal);
+        }
+
+        animalSpawnPoints.Clear();
+        occupiedSpawnPoints.Clear();
     }
 }

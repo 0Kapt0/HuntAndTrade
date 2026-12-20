@@ -10,7 +10,7 @@ public class AnimalSpawnGenerator : MonoBehaviour
     public class SpawnZone
     {
         public BiomeType biomeType;
-        public Transform pointsParent; // chaque enfant est un point de spawn
+        public Transform pointsParent; // chaque enfant est un point de spawn 
     }
 
     [SerializeField] private TerrainGeneratorScript terrainGenerator;

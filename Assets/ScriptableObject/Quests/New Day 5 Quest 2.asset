@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30473d6ef2e787f41b62df4bdde24bb6, type: 3}
+  m_Name: New Day 5 Quest 2
+  m_EditorClassIdentifier: Assembly-CSharp::QuestSO
+  questId: 10
+  title: Trail Pair
+  description: 
+  offerDialogues:
+  - dialogue: Here you go butch got them for ya.
+    playerDialogue: 1
+  - dialogue: "Bring me three badgers and two coyotes from Scrub Trail in four minutes.
+      The trader\u2019s cart leaves after that."
+    playerDialogue: 0
+  - dialogue: "Why so serious its a coyote and a badger but I\u2019ll head down the
+      trail."
+    playerDialogue: 1
+  objectives:
+  - animal: 4
+    count: 3
+    biome: 1
+  - animal: 2
+    count: 2
+    biome: 1
+  timeLimit: 420
