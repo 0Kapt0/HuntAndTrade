@@ -150,6 +150,7 @@ public class AnimalBase : MonoBehaviour
 
         source.outputAudioMixerGroup = group;
         data.SetAllDatas(source);
+        data.InitRollOff(source);
 
         return source;
     }

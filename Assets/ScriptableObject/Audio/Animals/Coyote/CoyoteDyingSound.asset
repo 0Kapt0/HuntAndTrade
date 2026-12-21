@@ -21,3 +21,4 @@ MonoBehaviour:
   spatialBlend: 1
   minimumDistance: 10
   maximumDistance: 40
+  rolloff: 1

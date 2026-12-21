@@ -25,4 +25,5 @@ MonoBehaviour:
   pitchVariation: 0.2
   spatialBlend: 1
   minimumDistance: 10
-  maximumDistance: 100
+  maximumDistance: 50
+  rolloff: 1
