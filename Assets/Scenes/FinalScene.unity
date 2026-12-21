@@ -2720,7 +2720,7 @@ MonoBehaviour:
     - {fileID: 1059688475}
     - {fileID: 1059688474}
     - {fileID: 1059688473}
-  - type: 1
+  - type: 2
     spawnPoints:
     - {fileID: 1059688466}
     - {fileID: 1059688465}
@@ -2728,7 +2728,7 @@ MonoBehaviour:
     - {fileID: 1059688463}
     - {fileID: 1059688462}
     - {fileID: 1059688461}
-  - type: 2
+  - type: 1
     spawnPoints:
     - {fileID: 1059688472}
     - {fileID: 1059688471}

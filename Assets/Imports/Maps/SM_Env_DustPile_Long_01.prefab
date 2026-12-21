@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 4689442123040608}
   - component: {fileID: 33398170360151410}
   - component: {fileID: 23615004940733462}
-  - component: {fileID: 880696401609341486}
   - component: {fileID: -5360408564469907293}
   m_Layer: 0
   m_Name: SM_Env_DustPile_Long_01
@@ -92,27 +91,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &880696401609341486
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1445815111663670}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 11.315133, y: 1.1589708, z: 2.931299}
-  m_Center: {x: 0, y: 0.30556324, z: 0}
 --- !u!114 &-5360408564469907293
 MonoBehaviour:
   m_ObjectHideFlags: 0
