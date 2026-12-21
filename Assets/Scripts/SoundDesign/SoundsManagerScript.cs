@@ -24,8 +24,12 @@ public class SoundsManagerScript : MonoBehaviour
 
         instance = this;
 
+        DontDestroyOnLoad(gameObject);
+
         globalSource = gameObject.AddComponent<AudioSource>();
         globalSource.outputAudioMixerGroup = SFXGroup;
+
+        currentAudioMixerValue = 1;
 
         StartCoroutine(PreloadAllSounds());
     }
@@ -48,6 +52,16 @@ public class SoundsManagerScript : MonoBehaviour
     {
         if (source == null) return;
         source.PlayOneShot(clip);
+    }
+
+    public void StopAllSounds()
+    {
+        AudioSource[] sources = GetComponentsInChildren<AudioSource>(true);
+
+        foreach (AudioSource source in sources)
+        {
+            source.Stop();
+        }
     }
 
     // Pour ton super menu romain (touche pas a ceux au dessus c'est pour les AudioClips seuls genre leur réglages de base).

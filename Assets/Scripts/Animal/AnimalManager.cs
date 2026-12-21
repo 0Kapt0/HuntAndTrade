@@ -87,7 +87,7 @@ public class AnimalManager : MonoBehaviour
                 continue;
             }
 
-            for (int i = 0; i < objective.Required + 2; i++)
+            for (int i = 0; i < objective.Required + 3; i++) // ici on vient rajouter des mobs en plus 
             {
                 if (!SpawnAnimal(data, points))
                 {

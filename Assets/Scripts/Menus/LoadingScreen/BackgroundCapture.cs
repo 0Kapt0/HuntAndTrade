@@ -16,9 +16,9 @@ public class BackgroundCapture : MonoBehaviour
     private IEnumerator CaptureScreen()
     {
         mainMenu.SetActive(false);
-        Debug.Log("Menu disparait");
+        //Debug.Log("Menu disparait");
         yield return new WaitForEndOfFrame();
-        Debug.Log("Image Faite");
+        //Debug.Log("Image Faite");
 
         Texture2D rawTexture = ScreenCapture.CaptureScreenshotAsTexture();
 

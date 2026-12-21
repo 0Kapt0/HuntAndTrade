@@ -95,6 +95,7 @@ public class QuestManager : MonoBehaviour
 
     private void HandleCompleted(RuntimeQuestData quest)
     {
+        animalManager.DestroyAnimals();
         completedQuestIds.Add(quest.Definition.QuestId);
         ClearCurrent();
         QuestCompleted?.Invoke(quest);

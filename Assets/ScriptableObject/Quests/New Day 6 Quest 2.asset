@@ -29,7 +29,7 @@ MonoBehaviour:
   - animal: 2
     count: 2
     biome: 1
-  - animal: 5
+  - animal: 8
     count: 1
     biome: 2
   - animal: 6

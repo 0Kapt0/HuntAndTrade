@@ -24,10 +24,11 @@ MonoBehaviour:
   - dialogue: "Damn twice the payload i see, I\u2019ll take the horse so I can bring
       back two at a time."
     playerDialogue: 1
-  biome: 0
   objectives:
-  - animal: 6
-    count: 2
   - animal: 0
     count: 1
+    biome: 0
+  - animal: 6
+    count: 2
+    biome: 0
   timeLimit: 360

@@ -26,13 +26,13 @@ MonoBehaviour:
       order started."
     playerDialogue: 1
   objectives:
-  - animal: 0
+  - animal: 5
     count: 3
-    biome: 0
+    biome: 2
   - animal: 6
     count: 2
     biome: 0
-  - animal: 1
+  - animal: 3
     count: 2
-    biome: 0
+    biome: 1
   timeLimit: 480

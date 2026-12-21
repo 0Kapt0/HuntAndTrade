@@ -20,10 +20,10 @@ MonoBehaviour:
   runSpeed: 5
   runDistance: 15
   turnDistance: 0
-  MountedTriggerDistance: 12
-  StandingTriggerDistance: 9
-  CrouchedTriggerDistance: 7
-  roamRadius: 25
+  MountedTriggerDistance: 24
+  StandingTriggerDistance: 18
+  CrouchedTriggerDistance: 14
+  roamRadius: 15
   walkSpeed: 2
   roamPauseTime: 2
   closeTriggerDistance: 0

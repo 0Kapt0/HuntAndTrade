@@ -18,6 +18,7 @@ public class DodoEffect : MonoBehaviour
     [Header("Pause")]
     [SerializeField] private List<MonoBehaviour> scriptsToPause = new List<MonoBehaviour>();
 
+    [SerializeField] private Clock clock;
     public bool dodo = true;
 
     private readonly List<MonoBehaviour> pausedScripts = new List<MonoBehaviour>();
@@ -110,6 +111,8 @@ public class DodoEffect : MonoBehaviour
             }
         }
 
+        clock.endOfDay = false;
+        Debug.Log(clock.endOfDay);
         pausedScripts.Clear();
     }
 
@@ -122,6 +125,7 @@ public class DodoEffect : MonoBehaviour
         {
             elapsed += Time.deltaTime;
             SetAlpha(Mathf.Lerp(startAlpha, targetAlpha, elapsed / duration));
+            SoundsManagerScript.instance.SetMasterVolume(Mathf.Lerp(0, SoundsManagerScript.instance.currentAudioMixerValue, elapsed / duration));
             yield return null;
         }
 
