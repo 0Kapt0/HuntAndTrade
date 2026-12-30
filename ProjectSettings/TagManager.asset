@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Path
   - Outpost
+  - Rock
   layers:
   - Default
   - TransparentFX

@@ -33,6 +33,8 @@ public class Clock : MonoBehaviour
 
     private float elapsed;
     private int currentDay;
+
+    [HideInInspector] public bool endOfDay = false;
     public float GameHoursPerSecond => (endHour - startHour) / dayDuration;
 
     private void Awake()

@@ -95,20 +95,20 @@ public class HUD : MonoBehaviour
         }
     }
 
-    private void UpdateCrosshair()
-    {
-        if (playerShooting == null)
-            return;
+    //private void UpdateCrosshair()
+    //{
+    //    if (playerShooting == null)
+    //        return;
         
-        if (playerShooting.State != WeaponState.Holstered)
-        {
-            SetCrosshair(CrosshairState.PlayerEquipped);
-        }
-        else
-        {
-            SetCrosshair(CrosshairState.PlayerUnequipped);
-        }
-    }
+    //    if (playerShooting.State != WeaponState.Holstered)
+    //    {
+    //        SetCrosshair(CrosshairState.PlayerEquipped);
+    //    }
+    //    else
+    //    {
+    //        SetCrosshair(CrosshairState.PlayerUnequipped);
+    //    }
+    //}
 
     private void RefreshWeaponState(WeaponState weaponState)
     {
@@ -129,7 +129,7 @@ public class HUD : MonoBehaviour
             weaponNameText.text = weaponState == WeaponState.Holstered ? "" : playerShooting.Data.DisplayName;
         }
 
-        UpdateCrosshair();
+        //UpdateCrosshair();
     }
 
     private string FormatQuestTime(QuestSO questSO)
@@ -384,14 +384,14 @@ public class HUD : MonoBehaviour
             backgroundAction.gameObject.SetActive(hasAction);
     }
 
-    public void SetCrosshair(CrosshairState state)
-    {
-        if (crosshairPlayer != null)
-            crosshairPlayer.gameObject.SetActive(state == CrosshairState.PlayerUnequipped);
+    //public void SetCrosshair(CrosshairState state)
+    //{
+    //    if (crosshairPlayer != null)
+    //        crosshairPlayer.gameObject.SetActive(state == CrosshairState.PlayerUnequipped);
 
-        if (crosshairHorse != null)
-            crosshairHorse.gameObject.SetActive(state == CrosshairState.PlayerEquipped);
-    }
+    //    if (crosshairHorse != null)
+    //        crosshairHorse.gameObject.SetActive(state == CrosshairState.PlayerEquipped);
+    //}
 
     public void ReloadBindings()
     {

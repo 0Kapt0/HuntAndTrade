@@ -65,7 +65,7 @@ public class SliderValueText : MonoBehaviour
         }
         valueTextString = (int)sliderValueF + "%";
         valueText.text = valueTextString;
-        sliderValue.value = sliderValueF;
+        sliderValue.SetValueWithoutNotify(sliderValueF);
     }
 
     public void UpdateValue()
@@ -96,6 +96,8 @@ public class SliderValueText : MonoBehaviour
         else if (settingType == SettingType.Master && SoundsManagerScript.instance != null)
         {
             SoundsManagerScript.instance.SetMasterVolume(sliderValueF/100f);
+            SoundsManagerScript.instance.currentAudioMixerValue = sliderValueF / 100f;
+            Debug.Log(SoundsManagerScript.instance.currentAudioMixerValue);
             if (DebugMode)
                 Debug.Log("Master volume modifié: " + sliderValueF);
             return;

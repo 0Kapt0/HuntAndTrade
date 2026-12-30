@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30473d6ef2e787f41b62df4bdde24bb6, type: 3}
+  m_Name: New Day 2 Quest 2
+  m_EditorClassIdentifier: Assembly-CSharp::QuestSO
+  questId: 4
+  title: Rock Dwellers
+  description: 
+  offerDialogues:
+  - dialogue: Got ya those coyotes, Almost took a hand of me.
+    playerDialogue: 1
+  - dialogue: Now bring me a raccoon and a badger from Scrub Trail in four minutes.
+      The trader collecting those hides is already on his route.
+    playerDialogue: 0
+  - dialogue: "Ahhh those smelly animals, I\u2019ll look around the rocks."
+    playerDialogue: 1
+  objectives:
+  - animal: 3
+    count: 1
+    biome: 1
+  - animal: 4
+    count: 1
+    biome: 1
+  timeLimit: 300

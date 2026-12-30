@@ -41,7 +41,7 @@ public class PauseHandler : MonoBehaviour
             if(TitleScreen != null)
             {
                 TitleScreen.SetActive(true);
-                Debug.Log("TitleScreen affiché");
+                //Debug.Log("TitleScreen affiché");
             }
         }
     }

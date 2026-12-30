@@ -71,9 +71,12 @@ public class ButcherScript : MonoBehaviour, IInteractable
 
     public void Interact(PlayerInteractor player)
     {
-        // The lock component lives on the player
-        playerLock = player.GetComponent<PlayerDialogueLock>();
-        Interact();
+        if(!clock.endOfDay)
+        {
+            // The lock component lives on the player
+            playerLock = player.GetComponent<PlayerDialogueLock>();
+            Interact();
+        }
     }
 
     private void HandleAmmoChanged(int magazine, int reserve)
@@ -88,6 +91,7 @@ public class ButcherScript : MonoBehaviour, IInteractable
         if (dailyQuestCount == 2)
         {
             dailyQuestCount = 0;
+            clock.endOfDay = true;
             clock.EndDay();
         }
     }

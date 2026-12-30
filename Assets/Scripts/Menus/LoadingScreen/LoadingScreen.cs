@@ -38,9 +38,7 @@ public class LoadingScreen : MonoBehaviour
         );
 
         operation.allowSceneActivation = true;
-
-        //SoundsManagerScript.instance.currentAudioMixerValue = current;
-        //Debug.Log("After : " + current);
+        SoundsManagerScript.instance.StopAllSounds();
+        SoundsManagerScript.instance.SetMasterVolume(0);
     }
-    
 }

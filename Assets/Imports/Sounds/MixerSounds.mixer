@@ -93,6 +93,8 @@ AudioMixerController:
   m_ExposedParameters:
   - guid: ac4d4d7b898131745bca095cf9edaeba
     name: Ambience_Volume
+  - guid: 67a074a950909d04497fb93cb2dbff87
+    name: CutoffAmbience
   - guid: 3b88af88bb3b0614391b6e28af265284
     name: MasterVolume
   - guid: 57214630e036e1a40b224e115ebece5b
@@ -155,12 +157,16 @@ AudioMixerSnapshotController:
   m_SnapshotID: 394795b3691bc8241942a07f8ef99ce0
   m_FloatValues:
     57214630e036e1a40b224e115ebece5b: 0
+    08f21a8253de7b0418e4c57ed0808bd8: 100
     947416e49f1d4c14bb1e70c66cf2e6a8: 0.05
     9166d476376c6524dbf953dd58597c65: 1
     6c414318aed27d746afaee3ba399cb18: -8000
-    2e33141b8ad77fa44ab56183a0c1d698: 100
+    f4c8cb88ddd61ef448263b4730d25f79: 0
+    2e33141b8ad77fa44ab56183a0c1d698: 200
     ac4d4d7b898131745bca095cf9edaeba: 0
-  m_TransitionOverrides: {}
+    f88649cc9d12cfa47bcdb4547668f14a: 100
+  m_TransitionOverrides:
+    67a074a950909d04497fb93cb2dbff87: 1
 --- !u!244 &2755170107009295333
 AudioMixerEffectController:
   m_ObjectHideFlags: 3
@@ -172,6 +178,22 @@ AudioMixerEffectController:
   m_EffectName: Attenuation
   m_MixLevel: 1c7bac4cf6dc1c8429bfe53209a38b77
   m_Parameters: []
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
+--- !u!244 &3669584524693899452
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: 1aca10c01d6f0c949abac56ddbc6c383
+  m_EffectName: Lowpass Simple
+  m_MixLevel: c37cd90b78e3bbe4a9005c1f94df94a1
+  m_Parameters:
+  - m_ParameterName: Cutoff freq
+    m_GUID: 67a074a950909d04497fb93cb2dbff87
   m_SendTarget: {fileID: 0}
   m_EnableWetMix: 0
   m_Bypass: 0
@@ -224,6 +246,7 @@ AudioMixerGroupController:
   m_Effects:
   - {fileID: 4907928537870061033}
   - {fileID: -1814860861477362007}
+  - {fileID: 3669584524693899452}
   m_UserColorIndex: 1
   m_Mute: 0
   m_Solo: 0

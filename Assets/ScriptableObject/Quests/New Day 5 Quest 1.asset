@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30473d6ef2e787f41b62df4bdde24bb6, type: 3}
+  m_Name: New Day 5 Quest 1
+  m_EditorClassIdentifier: Assembly-CSharp::QuestSO
+  questId: 9
+  title: Deep in the Pines
+  description: 
+  offerDialogues:
+  - dialogue: "Nothing better than waking up to hunt nature\u2019s wild beasts. Hit
+      me butch what you got for me."
+    playerDialogue: 1
+  - dialogue: Two wild boars from Pine Edge, one rabbit and one fox from Weadow in
+      five minutes. The outlaws has a large supper order, and they need time to prepare
+      it.
+    playerDialogue: 0
+  - dialogue: "Oh they aint inviting hunters over? Hahaha, I\u2019ll start at Pine
+      Edge."
+    playerDialogue: 1
+  objectives:
+  - animal: 7
+    count: 2
+    biome: 2
+  - animal: 6
+    count: 1
+    biome: 0
+  - animal: 0
+    count: 1
+    biome: 0
+  timeLimit: 420

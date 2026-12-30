@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 
 public class WeaponViewModel : MonoBehaviour
 {
@@ -25,6 +27,10 @@ public class WeaponViewModel : MonoBehaviour
         new Keyframe(0.8f, 1f),
         new Keyframe(1f, 0f));
 
+    private Volume globalVolume;
+    private LensDistortion lensDistortion;
+    private ChromaticAberration chromaticAberration;
+
     private Vector3 drawnLocalPosition;
     private Quaternion drawnLocalRotation;
     private Vector3 aimLocalOffset;
@@ -41,6 +47,14 @@ public class WeaponViewModel : MonoBehaviour
         aimLocalOffset = ComputeAimLocalOffset();
         ApplyPose();
         weaponModel.gameObject.SetActive(false);
+    }
+
+    private void Start()
+    {
+        globalVolume = FindFirstObjectByType<Volume>();
+
+        globalVolume.profile.TryGet(out lensDistortion);
+        globalVolume.profile.TryGet(out chromaticAberration);
     }
 
     private void OnEnable()
@@ -94,6 +108,8 @@ public class WeaponViewModel : MonoBehaviour
         float targetAimProgress = playerShooting.IsAiming ? 1f : 0f;
         float aimSpeed = Time.deltaTime / aimTransitionDuration;
         aimProgress = Mathf.MoveTowards(aimProgress, targetAimProgress, aimSpeed);
+        lensDistortion.intensity.value = Mathf.Lerp(0.05f, 0.3f, aimProgress);
+        chromaticAberration.intensity.value = Mathf.Lerp(0.05f, 0.3f, aimProgress);
     }
 
     private void ApplyPose()

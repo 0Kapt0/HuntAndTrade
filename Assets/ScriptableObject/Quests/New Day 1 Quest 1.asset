@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30473d6ef2e787f41b62df4bdde24bb6, type: 3}
+  m_Name: New Day 1 Quest 1
+  m_EditorClassIdentifier: Assembly-CSharp::QuestSO
+  questId: 1
+  title: First Hunt
+  description: 
+  offerDialogues:
+  - dialogue: Howdy there partner, what type of quests you got for me today?
+    playerDialogue: 1
+  - dialogue: Morning. Bring me one elk from the Pine Edge in four minutes. The outlaw
+      is picking them up for lunch.
+    playerDialogue: 0
+  - dialogue: "You bet, I\u2019ll start in the PineEdge."
+    playerDialogue: 1
+  objectives:
+  - animal: 8
+    count: 1
+    biome: 2
+  timeLimit: 240

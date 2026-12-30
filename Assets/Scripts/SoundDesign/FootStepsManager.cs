@@ -8,6 +8,7 @@ public class FootStepsManager : MonoBehaviour // objet a mettre dans la scene qu
     [Header("General")]
     public FootStepsData[] footStepsDatas;
     public TerrainGeneratorScript terrainGeneratorScript;
+    public Collider outpost;
 
     private void Awake()
     {
@@ -30,7 +31,11 @@ public class FootStepsManager : MonoBehaviour // objet a mettre dans la scene qu
 
     public void SurfaceDetection(Vector3 position, AudioSource source)
     {
-        if (Physics.Raycast(position, Vector3.down, out RaycastHit hit, 200f) && hit.collider == terrainGeneratorScript.terrainCollider)
+        if (Physics.Raycast(position, Vector3.down, out RaycastHit hitF, 200f) && hitF.collider == outpost)
+        {
+            PlayFootstep(source, FootStepsData.SurfaceType.Default);
+        }
+        else if (Physics.Raycast(position, Vector3.down, out RaycastHit hit, 200f) && hit.collider == terrainGeneratorScript.terrainCollider)
         {
             int textureIndex = GetTerrainTextureIndex(hit.point);
 

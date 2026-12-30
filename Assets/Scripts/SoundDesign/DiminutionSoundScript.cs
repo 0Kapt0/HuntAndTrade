@@ -1,4 +1,6 @@
+
 using UnityEngine;
+using UnityEngine.Audio;
 
 public class DiminutionSoundScript : MonoBehaviour
 {
@@ -10,6 +12,9 @@ public class DiminutionSoundScript : MonoBehaviour
     [SerializeField] private float transitionSpeed = 2f;
 
     private bool isInside;
+
+    private float currentVolume = 0f;
+    private float currentCutoff = 22000f;
 
     private void OnTriggerEnter(Collider other)
     {
@@ -30,6 +35,19 @@ public class DiminutionSoundScript : MonoBehaviour
         float targetVolume = isInside ? volumeInside : 0f;
         float targetCutoff = isInside ? cutoffInside : 22000f;
 
-        // Les paramètres seront progressivement modifiés ici.
+        currentVolume = Mathf.MoveTowards(
+            currentVolume,
+            targetVolume,
+            transitionSpeed * 10f * Time.deltaTime
+        );
+
+        currentCutoff = Mathf.MoveTowards(
+            currentCutoff,
+            targetCutoff,
+            transitionSpeed * 10000f * Time.deltaTime
+        );
+
+        SoundsManagerScript.instance.audioMixer.SetFloat("Ambience_Volume", currentVolume);
+        SoundsManagerScript.instance.audioMixer.SetFloat("CutoffAmbience", currentCutoff);
     }
 }

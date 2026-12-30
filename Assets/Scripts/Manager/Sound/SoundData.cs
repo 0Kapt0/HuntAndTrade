@@ -1,5 +1,5 @@
 using UnityEngine;
-using static Unity.VisualScripting.Member;
+using UnityEngine.Audio;
 
 [CreateAssetMenu(fileName = "NewSoundData", menuName = "Scriptable Objects/Sound Data")]
 public class SoundData : ScriptableObject
@@ -20,6 +20,9 @@ public class SoundData : ScriptableObject
     [SerializeField] private float minimumDistance = 1f;
     [SerializeField] private float maximumDistance = 30f;
 
+    public enum Rolloff { Logarithmic, Linear, Custom }
+    public Rolloff rolloff;
+
     [System.NonSerialized] private int lastClipIndex = -1;
 
     public AudioClip[] Clips => clips;
@@ -27,6 +30,25 @@ public class SoundData : ScriptableObject
     public float SpatialBlend => spatialBlend;
     public float MinimumDistance => minimumDistance;
     public float MaximumDistance => maximumDistance;
+
+    public void InitRollOff(AudioSource source)
+    {
+        switch(rolloff)
+        {
+            case Rolloff.Logarithmic:
+                source.rolloffMode = AudioRolloffMode.Logarithmic;
+                break;
+            case Rolloff.Linear:
+                source.rolloffMode = AudioRolloffMode.Linear;
+                break;
+            case Rolloff.Custom:
+                source.rolloffMode = AudioRolloffMode.Custom;
+                break;
+            default:
+                source.rolloffMode = AudioRolloffMode.Logarithmic;
+                break;
+        }
+    }
 
     public AudioClip PickClip()
     {

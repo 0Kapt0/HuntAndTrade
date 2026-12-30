@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30473d6ef2e787f41b62df4bdde24bb6, type: 3}
+  m_Name: New Day 1 Quest 2
+  m_EditorClassIdentifier: Assembly-CSharp::QuestSO
+  questId: 2
+  title: Tall Grass
+  description: 
+  offerDialogues:
+  - dialogue: Hey there, got you the elk, this animal was not easy to catch.
+    playerDialogue: 1
+  - dialogue: Thanks for the elk. I need a turkey from the Meadow in three minutes.
+      The cook needs time to get it in the oven.
+    playerDialogue: 0
+  - dialogue: "Yeah sure, I\u2019ll go to the Meadow."
+    playerDialogue: 1
+  objectives:
+  - animal: 1
+    count: 1
+    biome: 0
+  timeLimit: 240
